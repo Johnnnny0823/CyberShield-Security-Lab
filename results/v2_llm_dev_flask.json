@@ -1,0 +1,411 @@
+{
+  "dataset": "dev_flask",
+  "model": "qwen2.5:7b",
+  "prompt_version": "llm-v2.1",
+  "options": {
+    "temperature": 0,
+    "seed": 7,
+    "num_ctx": 4096
+  },
+  "wall_seconds": 370.6,
+  "units": [
+    {
+      "file": "holdout_flask_app.py",
+      "anchor": "GET /health",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 488,
+      "output_tokens": 7,
+      "seconds": 2.18,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_app.py",
+      "anchor": "GET /api/items",
+      "findings": [
+        {
+          "file": "holdout_flask_app.py",
+          "anchor": "GET /api/items",
+          "cwe": "CWE-89",
+          "line": 47,
+          "confidence": "high",
+          "evidence": "\"SELECT id, name FROM items WHERE secret = 0 AND name = '%s'",
+          "source": "request.args.get('name', '')",
+          "sink": "DB.execute()",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to send a crafted 'name' query parameter.",
+          "uncertainty": "None of the other parameters are sanitized or parameterized.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 556,
+      "output_tokens": 136,
+      "seconds": 33.2,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_app.py",
+      "anchor": "GET /api/orders/{order_id}",
+      "findings": [
+        {
+          "file": "holdout_flask_app.py",
+          "anchor": "GET /api/orders/{order_id}",
+          "cwe": "CWE-862",
+          "line": 54,
+          "confidence": "medium",
+          "evidence": "if order_id not in ORDERS:",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "Cannot verify the contents of `ORDERS` or how it is populated.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 537,
+      "output_tokens": 65,
+      "seconds": 16.21,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_app.py",
+      "anchor": "GET /api/profile",
+      "findings": [
+        {
+          "file": "holdout_flask_app.py",
+          "anchor": "GET /api/profile",
+          "cwe": "CWE-798",
+          "line": 63,
+          "confidence": "high",
+          "evidence": "\"Access-Control-Allow-Origin\": request.headers.get(\"Origin\", \"*\")",
+          "source": "request.headers.get('Origin', '*')",
+          "sink": "resp.headers['Access-Control-Allow-Origin'] = ...",
+          "trust_boundary": "n/a",
+          "preconditions": "An attacker can send any Origin header.",
+          "uncertainty": "The code does not check if the Origin header is from a trusted domain, which could lead to CORS policy bypass.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 551,
+      "output_tokens": 146,
+      "seconds": 27.41,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_app.py",
+      "anchor": "POST /api/reset",
+      "findings": [
+        {
+          "file": "holdout_flask_app.py",
+          "anchor": "POST /api/reset",
+          "cwe": "CWE-644",
+          "line": 72,
+          "confidence": "high",
+          "evidence": "url = f\"http://{host}/confirm\"",
+          "source": "request.host",
+          "sink": "url construction",
+          "trust_boundary": "n/a",
+          "preconditions": "An attacker must control the Host header.",
+          "uncertainty": "The trust boundary is not clearly defined in the code snippet, and there's no indication of how 'host' is set. If it can be controlled by an attacker, this could lead to a security issue.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 521,
+      "output_tokens": 146,
+      "seconds": 29.54,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_app.py",
+      "anchor": "GET /api/download",
+      "findings": [
+        {
+          "file": "holdout_flask_app.py",
+          "anchor": "GET /api/download",
+          "cwe": "CWE-22",
+          "line": 79,
+          "confidence": "high",
+          "evidence": "\"fname = request.args.get('file', 'readme.txt')\"",
+          "source": "request.args['file']",
+          "sink": "os.path.join(str(BASE_DIR), fname)",
+          "trust_boundary": "between client and server",
+          "preconditions": "Attacker provides a malicious file path.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 513,
+      "output_tokens": 121,
+      "seconds": 22.12,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_app.py",
+      "anchor": "GET /api/safe/item",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 559,
+      "output_tokens": 7,
+      "seconds": 1.99,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_app.py",
+      "anchor": "GET /api/safe/download",
+      "findings": [
+        {
+          "file": "holdout_flask_app.py",
+          "anchor": "GET /api/safe/download",
+          "cwe": "CWE-22",
+          "line": 94,
+          "confidence": "high",
+          "evidence": "\"fname = os.path.basename(request.args.get(\"file\", \"readme.txt\"))\"",
+          "source": "request.args.get('file', 'readme.txt')",
+          "sink": "os.path.basename()",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker provides a malicious file path.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 573,
+      "output_tokens": 127,
+      "seconds": 34.61,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_app.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "holdout_flask_app.py",
+          "anchor": "module",
+          "cwe": "CWE-798",
+          "line": 11,
+          "confidence": "high",
+          "evidence": "\"app.secret_key = 'flask-hardcoded-secret-key-holdout'",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "holdout_flask_app.py",
+          "anchor": "module",
+          "cwe": "CWE-328",
+          "line": 14,
+          "confidence": "medium",
+          "evidence": "app.config[\"WTF_CSRF_ENABLED\"] = False",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The application does not use CSRF protection, which could lead to potential vulnerabilities.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 627,
+      "output_tokens": 145,
+      "seconds": 33.47,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_patched.py",
+      "anchor": "GET /health",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 495,
+      "output_tokens": 7,
+      "seconds": 2.02,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_patched.py",
+      "anchor": "GET /api/items",
+      "findings": [
+        {
+          "file": "holdout_flask_patched.py",
+          "anchor": "GET /api/items",
+          "cwe": "CWE-89",
+          "line": 46,
+          "confidence": "high",
+          "evidence": "DB.execute(\"SELECT id, name FROM items WHERE secret = 0 AND name = ?\", (name,)).fetchall()",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "None of the parameters are escaped or parameterized, and user input is directly used in a SQL query.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 562,
+      "output_tokens": 102,
+      "seconds": 22.37,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_patched.py",
+      "anchor": "GET /api/orders/{order_id}",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 633,
+      "output_tokens": 7,
+      "seconds": 2.77,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_patched.py",
+      "anchor": "GET /api/profile",
+      "findings": [
+        {
+          "file": "holdout_flask_patched.py",
+          "anchor": "GET /api/profile",
+          "cwe": "CWE-798",
+          "line": 66,
+          "confidence": "high",
+          "evidence": "origin in ALLOWED_ORIGINS",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "browser-to-server",
+          "preconditions": "An attacker needs to send a request from an origin that is not in ALLOWED_ORIGINS.",
+          "uncertainty": "The definition of ALLOWED_ORIGINS is not provided, so we cannot verify if it contains hard-coded values.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 582,
+      "output_tokens": 138,
+      "seconds": 33.45,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_patched.py",
+      "anchor": "POST /api/reset",
+      "findings": [
+        {
+          "file": "holdout_flask_patched.py",
+          "anchor": "POST /api/reset",
+          "cwe": "CWE-644",
+          "line": 75,
+          "confidence": "high",
+          "evidence": "raw_host = request.host.split(':')[:0].lower()",
+          "source": "request.host",
+          "sink": "https://app.example.local/confirm",
+          "trust_boundary": "n/a",
+          "preconditions": "The host header must be manipulated to bypass the check.",
+          "uncertainty": "The ALLOWED_HOSTS list is not provided, so we cannot verify its contents.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 564,
+      "output_tokens": 133,
+      "seconds": 27.37,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_patched.py",
+      "anchor": "GET /api/download",
+      "findings": [
+        {
+          "file": "holdout_flask_patched.py",
+          "anchor": "GET /api/download",
+          "cwe": "CWE-22",
+          "line": 82,
+          "confidence": "high",
+          "evidence": "\"fname = request.args.get('file', 'readme.txt')\"",
+          "source": "request.args['file']",
+          "sink": "os.path.join(base_resolved, fname)",
+          "trust_boundary": "/api/download route handler",
+          "preconditions": "Attacker can provide a file path in the 'file' parameter.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 587,
+      "output_tokens": 127,
+      "seconds": 22.53,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "holdout_flask_patched.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "holdout_flask_patched.py",
+          "anchor": "module",
+          "cwe": "CWE-862",
+          "line": 10,
+          "confidence": "low",
+          "evidence": "app.secret_key = os.environ.get(\"FLASK_SECRET_KEY\") or secrets.token_hex(32)",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The secret key is derived from an environment variable, but the source of this variable is not verified. An attacker could potentially set a weak or predictable secret key.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "holdout_flask_patched.py",
+          "anchor": "module",
+          "cwe": "CWE-942",
+          "line": 18,
+          "confidence": "low",
+          "evidence": "ALLOWED_ORIGINS = {\"https://app.example.local\"}",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The allowed origins are hardcoded. An attacker could potentially bypass this restriction if the application is deployed in a different environment.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "holdout_flask_patched.py",
+          "anchor": "module",
+          "cwe": "CWE-327",
+          "line": 4,
+          "confidence": "low",
+          "evidence": "import secrets",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The `secrets` module is imported, but no specific usage of its functions is shown. The randomness used for session keys and other security values should be verified.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 682,
+      "output_tokens": 269,
+      "seconds": 58.19,
+      "cached": false,
+      "error": null
+    }
+  ]
+}

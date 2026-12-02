@@ -1,0 +1,503 @@
+{
+  "dataset": "dev_fastapi",
+  "model": "qwen2.5:7b",
+  "prompt_version": "llm-v2.1",
+  "options": {
+    "temperature": 0,
+    "seed": 7,
+    "num_ctx": 4096
+  },
+  "wall_seconds": 320.1,
+  "units": [
+    {
+      "file": "vuln_fastapi_app.py",
+      "anchor": "GET /health",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 532,
+      "output_tokens": 7,
+      "seconds": 402.28,
+      "cached": true,
+      "error": null
+    },
+    {
+      "file": "vuln_fastapi_app.py",
+      "anchor": "POST /api/admin/promote",
+      "findings": [
+        {
+          "file": "vuln_fastapi_app.py",
+          "anchor": "POST /api/admin/promote",
+          "cwe": "CWE-862",
+          "line": 61,
+          "confidence": "high",
+          "evidence": "\"@app.post(\"/api/admin/promote\")\\ndef promote_user(username: str):\"",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to send a POST request to /api/admin/promote with any username.",
+          "uncertainty": "The code does not show any checks to ensure the user making the request is an admin or has the necessary permissions. There are no authentication or authorization mechanisms applied.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 548,
+      "output_tokens": 158,
+      "seconds": 44.01,
+      "cached": true,
+      "error": null
+    },
+    {
+      "file": "vuln_fastapi_app.py",
+      "anchor": "GET /api/docs/{doc_id}",
+      "findings": [
+        {
+          "file": "vuln_fastapi_app.py",
+          "anchor": "GET /api/docs/{doc_id}",
+          "cwe": "CWE-862",
+          "line": 66,
+          "confidence": "medium",
+          "evidence": "@app.get(\"/api/docs/{doc_id}\")",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The DOCUMENTS dictionary is not defined in the provided code, so it's unclear where the data comes from and if it contains user-owned documents. If it does, an attacker could exploit IDOR.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 653,
+      "output_tokens": 107,
+      "seconds": 43.35,
+      "cached": true,
+      "error": null
+    },
+    {
+      "file": "vuln_fastapi_app.py",
+      "anchor": "GET /api/users/search",
+      "findings": [
+        {
+          "file": "vuln_fastapi_app.py",
+          "anchor": "GET /api/users/search",
+          "cwe": "CWE-89",
+          "line": 76,
+          "confidence": "high",
+          "evidence": "query = f\"SELECT id, username, role FROM users WHERE username = '{username}'\"",
+          "source": "username",
+          "sink": "DB_CONN.execute(query)",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker can provide a malicious username parameter.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 607,
+      "output_tokens": 116,
+      "seconds": 34.12,
+      "cached": true,
+      "error": null
+    },
+    {
+      "file": "vuln_fastapi_app.py",
+      "anchor": "POST /api/account/email",
+      "findings": [
+        {
+          "file": "vuln_fastapi_app.py",
+          "anchor": "POST /api/account/email",
+          "cwe": "CWE-352",
+          "line": 84,
+          "confidence": "high",
+          "evidence": "\"session_user = request.cookies.get('session_user')\"",
+          "source": "request.cookies",
+          "sink": "HTTPException",
+          "trust_boundary": "between client and server",
+          "preconditions": "No session cookie",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 600,
+      "output_tokens": 106,
+      "seconds": 21.75,
+      "cached": true,
+      "error": null
+    },
+    {
+      "file": "vuln_fastapi_app.py",
+      "anchor": "POST /api/password-reset",
+      "findings": [
+        {
+          "file": "vuln_fastapi_app.py",
+          "anchor": "POST /api/password-reset",
+          "cwe": "CWE-798",
+          "line": 94,
+          "confidence": "high",
+          "evidence": "host = request.headers.get(\"host\", \"localhost\")\nreset_url = f\"http://{host}/reset?email={email}\"",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The code does not verify the origin of the Host header, which could allow a malicious site to trigger this endpoint.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 582,
+      "output_tokens": 107,
+      "seconds": 20.54,
+      "cached": true,
+      "error": null
+    },
+    {
+      "file": "vuln_fastapi_app.py",
+      "anchor": "GET /api/files/download",
+      "findings": [
+        {
+          "file": "vuln_fastapi_app.py",
+          "anchor": "GET /api/files/download",
+          "cwe": "CWE-22",
+          "line": 101,
+          "confidence": "high",
+          "evidence": "\"target = os.path.join(str(BASE_FILES_DIR), filename)\"",
+          "source": "filename",
+          "sink": "target construction",
+          "trust_boundary": "between client and server",
+          "preconditions": "Attacker provides a malicious filename.",
+          "uncertainty": "The BASE_FILES_DIR is not shown, but it's assumed to be a user-controlled path. If it is controlled by the attacker, this could lead to path traversal.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 594,
+      "output_tokens": 141,
+      "seconds": 27.71,
+      "cached": true,
+      "error": null
+    },
+    {
+      "file": "vuln_fastapi_app.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "vuln_fastapi_app.py",
+          "anchor": "module",
+          "cwe": "CWE-798",
+          "line": 22,
+          "confidence": "high",
+          "evidence": "allow_origins=['*']",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "None of the origins are restricted, which could lead to potential CORS misconfiguration.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "vuln_fastapi_app.py",
+          "anchor": "module",
+          "cwe": "CWE-352",
+          "line": 13,
+          "confidence": "high",
+          "evidence": "SECRET_KEY = \"dev-super-secret-jwt-signing-key-12345\"",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The secret key is hardcoded and not derived from a secure source.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "vuln_fastapi_app.py",
+          "anchor": "module",
+          "cwe": "CWE-942",
+          "line": 40,
+          "confidence": "medium",
+          "evidence": "DB_CONN = get_db()",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "There's no information about the `get_db()` function, but it is assumed to be a database connection setup. If not properly secured, this could lead to SQL injection vulnerabilities.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 744,
+      "output_tokens": 242,
+      "seconds": 53.39,
+      "cached": true,
+      "error": null
+    },
+    {
+      "file": "patched_fastapi_app.py",
+      "anchor": "GET /health",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 533,
+      "output_tokens": 7,
+      "seconds": 67.13,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "patched_fastapi_app.py",
+      "anchor": "POST /api/admin/promote",
+      "findings": [
+        {
+          "file": "patched_fastapi_app.py",
+          "anchor": "POST /api/admin/promote",
+          "cwe": "CWE-862",
+          "line": 71,
+          "confidence": "high",
+          "evidence": "def promote_user(username: str, admin_user: str = Depends(require_admin))",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to send a POST request to /api/admin/promote with a `username` parameter.",
+          "uncertainty": "The code does not show how the `username` parameter is obtained or used. It could be that this function is called with a valid username, but without verification.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 629,
+      "output_tokens": 159,
+      "seconds": 48.91,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "patched_fastapi_app.py",
+      "anchor": "GET /api/docs/{doc_id}",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 705,
+      "output_tokens": 7,
+      "seconds": 2.7,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "patched_fastapi_app.py",
+      "anchor": "GET /api/users/search",
+      "findings": [
+        {
+          "file": "patched_fastapi_app.py",
+          "anchor": "GET /api/users/search",
+          "cwe": "CWE-89",
+          "line": 90,
+          "confidence": "high",
+          "evidence": "\"SELECT id, username, role FROM users WHERE username = ?\"",
+          "source": "username",
+          "sink": "SQL query execution",
+          "trust_boundary": "database server",
+          "preconditions": "An attacker can provide a malicious username parameter.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 618,
+      "output_tokens": 107,
+      "seconds": 22.11,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "patched_fastapi_app.py",
+      "anchor": "POST /api/account/email",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 709,
+      "output_tokens": 7,
+      "seconds": 3.88,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "patched_fastapi_app.py",
+      "anchor": "POST /api/password-reset",
+      "findings": [
+        {
+          "file": "patched_fastapi_app.py",
+          "anchor": "POST /api/password-reset",
+          "cwe": "CWE-798",
+          "line": 118,
+          "confidence": "high",
+          "evidence": "reset_url = f\"{CANONICAL_BASE_URL}/reset?email={email}\"",
+          "source": "email",
+          "sink": "reset_url construction",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker can send a request with a crafted email parameter.",
+          "uncertainty": "The value of CANONICAL_BASE_URL is not shown, but it is assumed to be untrusted data.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 630,
+      "output_tokens": 142,
+      "seconds": 27.39,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "patched_fastapi_app.py",
+      "anchor": "GET /api/files/download",
+      "findings": [
+        {
+          "file": "patched_fastapi_app.py",
+          "anchor": "GET /api/files/download",
+          "cwe": "CWE-22",
+          "line": 126,
+          "confidence": "high",
+          "evidence": "(base_resolved / filename).resolve()",
+          "source": "filename",
+          "sink": "target_resolved",
+          "trust_boundary": "/api/files/download",
+          "preconditions": "An attacker can provide a malicious file path.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 627,
+      "output_tokens": 108,
+      "seconds": 21.29,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "patched_fastapi_app.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "patched_fastapi_app.py",
+          "anchor": "module",
+          "cwe": "CWE-352",
+          "line": 26,
+          "confidence": "low",
+          "evidence": "allow_origins=['https://app.example.local']",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The allow_origins setting does not cover all possible origins, and there is no check for the Host header.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "patched_fastapi_app.py",
+          "anchor": "module",
+          "cwe": "CWE-328",
+          "line": 14,
+          "confidence": "high",
+          "evidence": "SECRET_KEY = os.environ.get('CYBERSC_LAB_SECRET') or secrets.token_hex(32)",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The SECRET_KEY is hardcoded as a fallback if the environment variable is not set.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "patched_fastapi_app.py",
+          "anchor": "module",
+          "cwe": "CWE-862",
+          "line": 17,
+          "confidence": "medium",
+          "evidence": "(BASE_FILES_DIR / 'public.txt').write_text('hello public file', encoding='utf-8')",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The code does not check the owner or permissions before writing to the file.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 810,
+      "output_tokens": 251,
+      "seconds": 55.46,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "benign_edge_cases.py",
+      "anchor": "POST /api/admin/ping",
+      "findings": [
+        {
+          "file": "benign_edge_cases.py",
+          "anchor": "POST /api/admin/ping",
+          "cwe": "CWE-862",
+          "line": 33,
+          "confidence": "high",
+          "evidence": "\"user: str = Depends(verify_admin)\"",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to send a POST request to /api/admin/ping with any user value.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 544,
+      "output_tokens": 120,
+      "seconds": 27.19,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "benign_edge_cases.py",
+      "anchor": "GET /api/public/file",
+      "findings": [
+        {
+          "file": "benign_edge_cases.py",
+          "anchor": "GET /api/public/file",
+          "cwe": "CWE-22",
+          "line": 46,
+          "confidence": "high",
+          "evidence": "(base_resolved / name).resolve()",
+          "source": "name",
+          "sink": "target.is_relative_to(base_resolved)",
+          "trust_boundary": "/api/public/file handler",
+          "preconditions": "Attacker provides a path that is not relative to BASE_DIR",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 590,
+      "output_tokens": 116,
+      "seconds": 24.4,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "benign_edge_cases.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "benign_edge_cases.py",
+          "anchor": "module",
+          "cwe": "CWE-798",
+          "line": 12,
+          "confidence": "low",
+          "evidence": "\"APP_SECRET_KEY\"",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The secret key is hardcoded in the code, but it's not clear if this is for testing purposes or production use. If used in a real application, this would be a high-confidence finding.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 602,
+      "output_tokens": 98,
+      "seconds": 19.01,
+      "cached": false,
+      "error": null
+    }
+  ]
+}

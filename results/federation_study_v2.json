@@ -1,0 +1,1338 @@
+{
+  "design": {
+    "event_types": [
+      "fraud_domain",
+      "suspicious_url",
+      "prompt_injection",
+      "pii_secret",
+      "api_anomaly",
+      "software_vuln"
+    ],
+    "base_rates": {
+      "fraud_domain": 1.5,
+      "suspicious_url": 3.0,
+      "prompt_injection": 0.6,
+      "pii_secret": 1.0,
+      "api_anomaly": 2.0,
+      "software_vuln": 0.8
+    },
+    "nodes": 3,
+    "bound": 10000,
+    "windows_per_seed": 48,
+    "tune_seeds": "0-9",
+    "test_seeds": "100-109",
+    "campaign_probability": 0.25,
+    "campaign_spread": 0.6,
+    "org_size": "lognormal(0, 0.5) multiplier",
+    "note": "Synthetic counts only. Not a real deployment. Thresholds tuned per arm and event type on clean tuning seeds; failure modes are injected only into the test windows."
+  },
+  "strength_x_orgs": [
+    {
+      "n_orgs": 3,
+      "strength": 0.5,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 2,
+        "suspicious_url": 2,
+        "prompt_injection": 3,
+        "pii_secret": 1,
+        "api_anomaly": 2,
+        "software_vuln": 1
+      },
+      "A": {
+        "precision": 0.0602,
+        "recall": 0.2773,
+        "f1": 0.0899,
+        "fpr": 0.2151
+      },
+      "A_or": {
+        "precision": 0.0714,
+        "recall": 0.1527,
+        "f1": 0.0973,
+        "fpr": 0.0946
+      },
+      "B": {
+        "precision": 0.0905,
+        "recall": 0.1374,
+        "f1": 0.1091,
+        "fpr": 0.0658
+      },
+      "B_clip": {
+        "precision": 0.0905,
+        "recall": 0.1374,
+        "f1": 0.1091,
+        "fpr": 0.0658
+      },
+      "C": {
+        "precision": 0.0905,
+        "recall": 0.1374,
+        "f1": 0.1091,
+        "fpr": 0.0658,
+        "aborted_windows": 0,
+        "ms_per_window": 0.152,
+        "bytes_per_window": 1828,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 54,
+      "alert_bits_bytes_per_window": 3
+    },
+    {
+      "n_orgs": 3,
+      "strength": 1.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 2,
+        "suspicious_url": 3,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 2,
+        "software_vuln": 2
+      },
+      "A": {
+        "precision": 0.0618,
+        "recall": 0.3599,
+        "f1": 0.1036,
+        "fpr": 0.2331
+      },
+      "A_or": {
+        "precision": 0.1468,
+        "recall": 0.1416,
+        "f1": 0.1441,
+        "fpr": 0.0336
+      },
+      "B": {
+        "precision": 0.0745,
+        "recall": 0.4159,
+        "f1": 0.1263,
+        "fpr": 0.2111
+      },
+      "B_clip": {
+        "precision": 0.0745,
+        "recall": 0.4159,
+        "f1": 0.1263,
+        "fpr": 0.2111
+      },
+      "C": {
+        "precision": 0.0745,
+        "recall": 0.4159,
+        "f1": 0.1263,
+        "fpr": 0.2111,
+        "aborted_windows": 0,
+        "ms_per_window": 0.134,
+        "bytes_per_window": 1828,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 54,
+      "alert_bits_bytes_per_window": 3
+    },
+    {
+      "n_orgs": 3,
+      "strength": 2.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 2,
+        "suspicious_url": 2,
+        "prompt_injection": 1,
+        "pii_secret": 1,
+        "api_anomaly": 2,
+        "software_vuln": 2
+      },
+      "A": {
+        "precision": 0.1079,
+        "recall": 0.3541,
+        "f1": 0.1599,
+        "fpr": 0.1517
+      },
+      "A_or": {
+        "precision": 0.1318,
+        "recall": 0.3984,
+        "f1": 0.1981,
+        "fpr": 0.1221
+      },
+      "B": {
+        "precision": 0.1947,
+        "recall": 0.4609,
+        "f1": 0.2738,
+        "fpr": 0.0887
+      },
+      "B_clip": {
+        "precision": 0.1947,
+        "recall": 0.4609,
+        "f1": 0.2738,
+        "fpr": 0.0887
+      },
+      "C": {
+        "precision": 0.1947,
+        "recall": 0.4609,
+        "f1": 0.2738,
+        "fpr": 0.0887,
+        "aborted_windows": 0,
+        "ms_per_window": 0.17,
+        "bytes_per_window": 1828,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 54,
+      "alert_bits_bytes_per_window": 3
+    },
+    {
+      "n_orgs": 3,
+      "strength": 4.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 2,
+        "suspicious_url": 1,
+        "prompt_injection": 1,
+        "pii_secret": 2,
+        "api_anomaly": 2,
+        "software_vuln": 2
+      },
+      "A": {
+        "precision": 0.3268,
+        "recall": 0.3307,
+        "f1": 0.3257,
+        "fpr": 0.0323
+      },
+      "A_or": {
+        "precision": 0.5294,
+        "recall": 0.4252,
+        "f1": 0.4716,
+        "fpr": 0.0174
+      },
+      "B": {
+        "precision": 0.8939,
+        "recall": 0.4646,
+        "f1": 0.6114,
+        "fpr": 0.0025
+      },
+      "B_clip": {
+        "precision": 0.8939,
+        "recall": 0.4646,
+        "f1": 0.6114,
+        "fpr": 0.0025
+      },
+      "C": {
+        "precision": 0.8939,
+        "recall": 0.4646,
+        "f1": 0.6114,
+        "fpr": 0.0025,
+        "aborted_windows": 0,
+        "ms_per_window": 0.126,
+        "bytes_per_window": 1828,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 54,
+      "alert_bits_bytes_per_window": 3
+    },
+    {
+      "n_orgs": 5,
+      "strength": 0.5,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 2,
+        "suspicious_url": 3,
+        "prompt_injection": 3,
+        "pii_secret": 3,
+        "api_anomaly": 3,
+        "software_vuln": 3
+      },
+      "A": {
+        "precision": 0.0707,
+        "recall": 0.2481,
+        "f1": 0.102,
+        "fpr": 0.1785
+      },
+      "A_or": {
+        "precision": 0.0818,
+        "recall": 0.0977,
+        "f1": 0.089,
+        "fpr": 0.0531
+      },
+      "B": {
+        "precision": 0.1586,
+        "recall": 0.1729,
+        "f1": 0.1655,
+        "fpr": 0.0444
+      },
+      "B_clip": {
+        "precision": 0.1597,
+        "recall": 0.1729,
+        "f1": 0.1661,
+        "fpr": 0.044
+      },
+      "C": {
+        "precision": 0.1586,
+        "recall": 0.1729,
+        "f1": 0.1655,
+        "fpr": 0.0444,
+        "aborted_windows": 0,
+        "ms_per_window": 0.234,
+        "bytes_per_window": 3047,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 90,
+      "alert_bits_bytes_per_window": 4
+    },
+    {
+      "n_orgs": 5,
+      "strength": 1.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 2,
+        "suspicious_url": 2,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 3,
+        "software_vuln": 3
+      },
+      "A": {
+        "precision": 0.0921,
+        "recall": 0.224,
+        "f1": 0.1272,
+        "fpr": 0.1067
+      },
+      "A_or": {
+        "precision": 0.1429,
+        "recall": 0.104,
+        "f1": 0.1204,
+        "fpr": 0.0283
+      },
+      "B": {
+        "precision": 0.1897,
+        "recall": 0.088,
+        "f1": 0.1202,
+        "fpr": 0.0171
+      },
+      "B_clip": {
+        "precision": 0.1754,
+        "recall": 0.08,
+        "f1": 0.1099,
+        "fpr": 0.0171
+      },
+      "C": {
+        "precision": 0.1897,
+        "recall": 0.088,
+        "f1": 0.1202,
+        "fpr": 0.0171,
+        "aborted_windows": 0,
+        "ms_per_window": 0.255,
+        "bytes_per_window": 3047,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 90,
+      "alert_bits_bytes_per_window": 4
+    },
+    {
+      "n_orgs": 5,
+      "strength": 2.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 3,
+        "suspicious_url": 3,
+        "prompt_injection": 2,
+        "pii_secret": 2,
+        "api_anomaly": 3,
+        "software_vuln": 2
+      },
+      "A": {
+        "precision": 0.1738,
+        "recall": 0.2197,
+        "f1": 0.1803,
+        "fpr": 0.0564
+      },
+      "A_or": {
+        "precision": 0.6923,
+        "recall": 0.1475,
+        "f1": 0.2432,
+        "fpr": 0.0029
+      },
+      "B": {
+        "precision": 0.617,
+        "recall": 0.2377,
+        "f1": 0.3432,
+        "fpr": 0.0065
+      },
+      "B_clip": {
+        "precision": 0.617,
+        "recall": 0.2377,
+        "f1": 0.3432,
+        "fpr": 0.0065
+      },
+      "C": {
+        "precision": 0.617,
+        "recall": 0.2377,
+        "f1": 0.3432,
+        "fpr": 0.0065,
+        "aborted_windows": 0,
+        "ms_per_window": 0.256,
+        "bytes_per_window": 3046,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 90,
+      "alert_bits_bytes_per_window": 4
+    },
+    {
+      "n_orgs": 5,
+      "strength": 4.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 2,
+        "suspicious_url": 2,
+        "prompt_injection": 2,
+        "pii_secret": 2,
+        "api_anomaly": 2,
+        "software_vuln": 2
+      },
+      "A": {
+        "precision": 0.5624,
+        "recall": 0.3094,
+        "f1": 0.3775,
+        "fpr": 0.0153
+      },
+      "A_or": {
+        "precision": 0.8696,
+        "recall": 0.4688,
+        "f1": 0.6091,
+        "fpr": 0.0033
+      },
+      "B": {
+        "precision": 0.9036,
+        "recall": 0.5859,
+        "f1": 0.7109,
+        "fpr": 0.0029
+      },
+      "B_clip": {
+        "precision": 0.9036,
+        "recall": 0.5859,
+        "f1": 0.7109,
+        "fpr": 0.0029
+      },
+      "C": {
+        "precision": 0.9036,
+        "recall": 0.5859,
+        "f1": 0.7109,
+        "fpr": 0.0029,
+        "aborted_windows": 0,
+        "ms_per_window": 0.232,
+        "bytes_per_window": 3047,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 90,
+      "alert_bits_bytes_per_window": 4
+    },
+    {
+      "n_orgs": 10,
+      "strength": 0.5,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 6,
+        "suspicious_url": 6,
+        "prompt_injection": 7,
+        "pii_secret": 4,
+        "api_anomaly": 6,
+        "software_vuln": 6
+      },
+      "A": {
+        "precision": 0.044,
+        "recall": 0.3652,
+        "f1": 0.0773,
+        "fpr": 0.336
+      },
+      "A_or": {
+        "precision": 0.0784,
+        "recall": 0.1043,
+        "f1": 0.0896,
+        "fpr": 0.051
+      },
+      "B": {
+        "precision": 0.0794,
+        "recall": 0.1913,
+        "f1": 0.1122,
+        "fpr": 0.0922
+      },
+      "B_clip": {
+        "precision": 0.0794,
+        "recall": 0.1913,
+        "f1": 0.1122,
+        "fpr": 0.0922
+      },
+      "C": {
+        "precision": 0.0794,
+        "recall": 0.1913,
+        "f1": 0.1122,
+        "fpr": 0.0922,
+        "aborted_windows": 0,
+        "ms_per_window": 0.733,
+        "bytes_per_window": 6093,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    },
+    {
+      "n_orgs": 10,
+      "strength": 1.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 7,
+        "prompt_injection": 5,
+        "pii_secret": 4,
+        "api_anomaly": 4,
+        "software_vuln": 5
+      },
+      "A": {
+        "precision": 0.0691,
+        "recall": 0.3336,
+        "f1": 0.1127,
+        "fpr": 0.1982
+      },
+      "A_or": {
+        "precision": 0.2411,
+        "recall": 0.2269,
+        "f1": 0.2338,
+        "fpr": 0.0308
+      },
+      "B": {
+        "precision": 0.1741,
+        "recall": 0.3277,
+        "f1": 0.2274,
+        "fpr": 0.067
+      },
+      "B_clip": {
+        "precision": 0.1741,
+        "recall": 0.3277,
+        "f1": 0.2274,
+        "fpr": 0.067
+      },
+      "C": {
+        "precision": 0.1741,
+        "recall": 0.3277,
+        "f1": 0.2274,
+        "fpr": 0.067,
+        "aborted_windows": 0,
+        "ms_per_window": 0.975,
+        "bytes_per_window": 6093,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    },
+    {
+      "n_orgs": 10,
+      "strength": 2.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 6,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 2,
+        "software_vuln": 4
+      },
+      "A": {
+        "precision": 0.129,
+        "recall": 0.2884,
+        "f1": 0.1756,
+        "fpr": 0.0899
+      },
+      "A_or": {
+        "precision": 0.6067,
+        "recall": 0.4463,
+        "f1": 0.5143,
+        "fpr": 0.0127
+      },
+      "B": {
+        "precision": 0.8228,
+        "recall": 0.5372,
+        "f1": 0.65,
+        "fpr": 0.0051
+      },
+      "B_clip": {
+        "precision": 0.8228,
+        "recall": 0.5372,
+        "f1": 0.65,
+        "fpr": 0.0051
+      },
+      "C": {
+        "precision": 0.8228,
+        "recall": 0.5372,
+        "f1": 0.65,
+        "fpr": 0.0051,
+        "aborted_windows": 0,
+        "ms_per_window": 0.957,
+        "bytes_per_window": 6094,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    },
+    {
+      "n_orgs": 10,
+      "strength": 4.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 3,
+        "suspicious_url": 3,
+        "prompt_injection": 3,
+        "pii_secret": 4,
+        "api_anomaly": 2,
+        "software_vuln": 3
+      },
+      "A": {
+        "precision": 0.3991,
+        "recall": 0.3466,
+        "f1": 0.3416,
+        "fpr": 0.031
+      },
+      "A_or": {
+        "precision": 0.8208,
+        "recall": 0.7373,
+        "f1": 0.7768,
+        "fpr": 0.0069
+      },
+      "B": {
+        "precision": 0.9894,
+        "recall": 0.7881,
+        "f1": 0.8774,
+        "fpr": 0.0004
+      },
+      "B_clip": {
+        "precision": 0.9894,
+        "recall": 0.7881,
+        "f1": 0.8774,
+        "fpr": 0.0004
+      },
+      "C": {
+        "precision": 0.9894,
+        "recall": 0.7881,
+        "f1": 0.8774,
+        "fpr": 0.0004,
+        "aborted_windows": 0,
+        "ms_per_window": 1.01,
+        "bytes_per_window": 6093,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    },
+    {
+      "n_orgs": 20,
+      "strength": 0.5,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 11,
+        "suspicious_url": 12,
+        "prompt_injection": 9,
+        "pii_secret": 12,
+        "api_anomaly": 11,
+        "software_vuln": 8
+      },
+      "A": {
+        "precision": 0.0497,
+        "recall": 0.3773,
+        "f1": 0.0854,
+        "fpr": 0.3248
+      },
+      "A_or": {
+        "precision": 0.0962,
+        "recall": 0.0413,
+        "f1": 0.0578,
+        "fpr": 0.017
+      },
+      "B": {
+        "precision": 0.1036,
+        "recall": 0.1901,
+        "f1": 0.1341,
+        "fpr": 0.0721
+      },
+      "B_clip": {
+        "precision": 0.1045,
+        "recall": 0.1901,
+        "f1": 0.1349,
+        "fpr": 0.0714
+      },
+      "C": {
+        "precision": 0.1036,
+        "recall": 0.1901,
+        "f1": 0.1341,
+        "fpr": 0.0721,
+        "aborted_windows": 0,
+        "ms_per_window": 1.948,
+        "bytes_per_window": 12217,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 361,
+      "alert_bits_bytes_per_window": 16
+    },
+    {
+      "n_orgs": 20,
+      "strength": 1.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 8,
+        "suspicious_url": 9,
+        "prompt_injection": 7,
+        "pii_secret": 9,
+        "api_anomaly": 7,
+        "software_vuln": 5
+      },
+      "A": {
+        "precision": 0.0701,
+        "recall": 0.2676,
+        "f1": 0.105,
+        "fpr": 0.1718
+      },
+      "A_or": {
+        "precision": 0.2836,
+        "recall": 0.152,
+        "f1": 0.1979,
+        "fpr": 0.0174
+      },
+      "B": {
+        "precision": 0.391,
+        "recall": 0.416,
+        "f1": 0.4031,
+        "fpr": 0.0294
+      },
+      "B_clip": {
+        "precision": 0.3939,
+        "recall": 0.416,
+        "f1": 0.4047,
+        "fpr": 0.029
+      },
+      "C": {
+        "precision": 0.391,
+        "recall": 0.416,
+        "f1": 0.4031,
+        "fpr": 0.0294,
+        "aborted_windows": 0,
+        "ms_per_window": 1.957,
+        "bytes_per_window": 12217,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 361,
+      "alert_bits_bytes_per_window": 16
+    },
+    {
+      "n_orgs": 20,
+      "strength": 2.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 5,
+        "suspicious_url": 6,
+        "prompt_injection": 5,
+        "pii_secret": 6,
+        "api_anomaly": 7,
+        "software_vuln": 5
+      },
+      "A": {
+        "precision": 0.1403,
+        "recall": 0.2652,
+        "f1": 0.1696,
+        "fpr": 0.0835
+      },
+      "A_or": {
+        "precision": 0.75,
+        "recall": 0.541,
+        "f1": 0.6286,
+        "fpr": 0.008
+      },
+      "B": {
+        "precision": 0.8554,
+        "recall": 0.582,
+        "f1": 0.6927,
+        "fpr": 0.0044
+      },
+      "B_clip": {
+        "precision": 0.8554,
+        "recall": 0.582,
+        "f1": 0.6927,
+        "fpr": 0.0044
+      },
+      "C": {
+        "precision": 0.8554,
+        "recall": 0.582,
+        "f1": 0.6927,
+        "fpr": 0.0044,
+        "aborted_windows": 0,
+        "ms_per_window": 1.718,
+        "bytes_per_window": 12217,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 361,
+      "alert_bits_bytes_per_window": 16
+    },
+    {
+      "n_orgs": 20,
+      "strength": 4.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 5,
+        "prompt_injection": 5,
+        "pii_secret": 4,
+        "api_anomaly": 5,
+        "software_vuln": 4
+      },
+      "A": {
+        "precision": 0.3798,
+        "recall": 0.3077,
+        "f1": 0.2934,
+        "fpr": 0.0373
+      },
+      "A_or": {
+        "precision": 0.9524,
+        "recall": 0.8547,
+        "f1": 0.9009,
+        "fpr": 0.0018
+      },
+      "B": {
+        "precision": 1.0,
+        "recall": 0.8291,
+        "f1": 0.9065,
+        "fpr": 0.0
+      },
+      "B_clip": {
+        "precision": 1.0,
+        "recall": 0.8291,
+        "f1": 0.9065,
+        "fpr": 0.0
+      },
+      "C": {
+        "precision": 1.0,
+        "recall": 0.8291,
+        "f1": 0.9065,
+        "fpr": 0.0,
+        "aborted_windows": 0,
+        "ms_per_window": 1.956,
+        "bytes_per_window": 12216,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 361,
+      "alert_bits_bytes_per_window": 16
+    }
+  ],
+  "dropout": [
+    {
+      "n_orgs": 10,
+      "strength": 2.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 6,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 2,
+        "software_vuln": 4
+      },
+      "A": {
+        "precision": 0.129,
+        "recall": 0.2884,
+        "f1": 0.1756,
+        "fpr": 0.0899
+      },
+      "A_or": {
+        "precision": 0.6067,
+        "recall": 0.4463,
+        "f1": 0.5143,
+        "fpr": 0.0127
+      },
+      "B": {
+        "precision": 0.8228,
+        "recall": 0.5372,
+        "f1": 0.65,
+        "fpr": 0.0051
+      },
+      "B_clip": {
+        "precision": 0.8228,
+        "recall": 0.5372,
+        "f1": 0.65,
+        "fpr": 0.0051
+      },
+      "C": {
+        "precision": 0.8228,
+        "recall": 0.5372,
+        "f1": 0.65,
+        "fpr": 0.0051,
+        "aborted_windows": 0,
+        "ms_per_window": 0.882,
+        "bytes_per_window": 6094,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    },
+    {
+      "n_orgs": 10,
+      "strength": 2.0,
+      "dropout": 0.02,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 6,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 2,
+        "software_vuln": 4
+      },
+      "A": {
+        "precision": 0.1297,
+        "recall": 0.2826,
+        "f1": 0.1751,
+        "fpr": 0.0878
+      },
+      "A_or": {
+        "precision": 0.5904,
+        "recall": 0.405,
+        "f1": 0.4804,
+        "fpr": 0.0123
+      },
+      "B": {
+        "precision": 0.8219,
+        "recall": 0.4959,
+        "f1": 0.6186,
+        "fpr": 0.0047
+      },
+      "B_clip": {
+        "precision": 0.8219,
+        "recall": 0.4959,
+        "f1": 0.6186,
+        "fpr": 0.0047
+      },
+      "C": {
+        "precision": 0.8197,
+        "recall": 0.4132,
+        "f1": 0.5495,
+        "fpr": 0.004,
+        "aborted_windows": 77,
+        "ms_per_window": 0.93,
+        "bytes_per_window": 5986,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    },
+    {
+      "n_orgs": 10,
+      "strength": 2.0,
+      "dropout": 0.05,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 6,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 2,
+        "software_vuln": 4
+      },
+      "A": {
+        "precision": 0.1299,
+        "recall": 0.2744,
+        "f1": 0.1737,
+        "fpr": 0.0852
+      },
+      "A_or": {
+        "precision": 0.5949,
+        "recall": 0.3884,
+        "f1": 0.47,
+        "fpr": 0.0116
+      },
+      "B": {
+        "precision": 0.806,
+        "recall": 0.4463,
+        "f1": 0.5745,
+        "fpr": 0.0047
+      },
+      "B_clip": {
+        "precision": 0.806,
+        "recall": 0.4463,
+        "f1": 0.5745,
+        "fpr": 0.0047
+      },
+      "C": {
+        "precision": 0.7959,
+        "recall": 0.3223,
+        "f1": 0.4588,
+        "fpr": 0.0036,
+        "aborted_windows": 182,
+        "ms_per_window": 0.959,
+        "bytes_per_window": 5804,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    },
+    {
+      "n_orgs": 10,
+      "strength": 2.0,
+      "dropout": 0.1,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 6,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 2,
+        "software_vuln": 4
+      },
+      "A": {
+        "precision": 0.1293,
+        "recall": 0.2578,
+        "f1": 0.1695,
+        "fpr": 0.0804
+      },
+      "A_or": {
+        "precision": 0.5867,
+        "recall": 0.3636,
+        "f1": 0.449,
+        "fpr": 0.0112
+      },
+      "B": {
+        "precision": 0.8462,
+        "recall": 0.3636,
+        "f1": 0.5087,
+        "fpr": 0.0029
+      },
+      "B_clip": {
+        "precision": 0.8462,
+        "recall": 0.3636,
+        "f1": 0.5087,
+        "fpr": 0.0029
+      },
+      "C": {
+        "precision": 0.8333,
+        "recall": 0.2066,
+        "f1": 0.3311,
+        "fpr": 0.0018,
+        "aborted_windows": 318,
+        "ms_per_window": 0.75,
+        "bytes_per_window": 5465,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    }
+  ],
+  "malicious": [
+    {
+      "n_orgs": 10,
+      "strength": 2.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 6,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 2,
+        "software_vuln": 4
+      },
+      "A": {
+        "precision": 0.129,
+        "recall": 0.2884,
+        "f1": 0.1756,
+        "fpr": 0.0899
+      },
+      "A_or": {
+        "precision": 0.6067,
+        "recall": 0.4463,
+        "f1": 0.5143,
+        "fpr": 0.0127
+      },
+      "B": {
+        "precision": 0.8228,
+        "recall": 0.5372,
+        "f1": 0.65,
+        "fpr": 0.0051
+      },
+      "B_clip": {
+        "precision": 0.8228,
+        "recall": 0.5372,
+        "f1": 0.65,
+        "fpr": 0.0051
+      },
+      "C": {
+        "precision": 0.8228,
+        "recall": 0.5372,
+        "f1": 0.65,
+        "fpr": 0.0051,
+        "aborted_windows": 0,
+        "ms_per_window": 0.913,
+        "bytes_per_window": 6093,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    },
+    {
+      "n_orgs": 10,
+      "strength": 2.0,
+      "dropout": 0.0,
+      "malicious_inflate": 5,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 6,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 2,
+        "software_vuln": 4
+      },
+      "A": {
+        "precision": 0.1233,
+        "recall": 0.3529,
+        "f1": 0.1695,
+        "fpr": 0.1646
+      },
+      "A_or": {
+        "precision": 0.2458,
+        "recall": 0.6116,
+        "f1": 0.3507,
+        "fpr": 0.0823
+      },
+      "B": {
+        "precision": 0.3418,
+        "recall": 0.7769,
+        "f1": 0.4747,
+        "fpr": 0.0656
+      },
+      "B_clip": {
+        "precision": 0.3443,
+        "recall": 0.7769,
+        "f1": 0.4772,
+        "fpr": 0.0649
+      },
+      "C": {
+        "precision": 0.3418,
+        "recall": 0.7769,
+        "f1": 0.4747,
+        "fpr": 0.0656,
+        "aborted_windows": 0,
+        "ms_per_window": 0.822,
+        "bytes_per_window": 6093,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    },
+    {
+      "n_orgs": 10,
+      "strength": 2.0,
+      "dropout": 0.0,
+      "malicious_inflate": 50,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 6,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 2,
+        "software_vuln": 4
+      },
+      "A": {
+        "precision": 0.123,
+        "recall": 0.362,
+        "f1": 0.169,
+        "fpr": 0.1796
+      },
+      "A_or": {
+        "precision": 0.197,
+        "recall": 0.6446,
+        "f1": 0.3017,
+        "fpr": 0.1153
+      },
+      "B": {
+        "precision": 0.042,
+        "recall": 1.0,
+        "f1": 0.0806,
+        "fpr": 1.0
+      },
+      "B_clip": {
+        "precision": 0.1053,
+        "recall": 0.9421,
+        "f1": 0.1894,
+        "fpr": 0.3512
+      },
+      "C": {
+        "precision": 0.042,
+        "recall": 1.0,
+        "f1": 0.0806,
+        "fpr": 1.0,
+        "aborted_windows": 0,
+        "ms_per_window": 0.834,
+        "bytes_per_window": 6093,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    },
+    {
+      "n_orgs": 10,
+      "strength": 2.0,
+      "dropout": 0.0,
+      "malicious_inflate": 1000,
+      "replay": false,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 6,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 2,
+        "software_vuln": 4
+      },
+      "A": {
+        "precision": 0.123,
+        "recall": 0.362,
+        "f1": 0.169,
+        "fpr": 0.1796
+      },
+      "A_or": {
+        "precision": 0.197,
+        "recall": 0.6446,
+        "f1": 0.3017,
+        "fpr": 0.1153
+      },
+      "B": {
+        "precision": 0.042,
+        "recall": 1.0,
+        "f1": 0.0806,
+        "fpr": 1.0
+      },
+      "B_clip": {
+        "precision": 0.1053,
+        "recall": 0.9421,
+        "f1": 0.1894,
+        "fpr": 0.3512
+      },
+      "C": {
+        "precision": 0.042,
+        "recall": 1.0,
+        "f1": 0.0806,
+        "fpr": 1.0,
+        "aborted_windows": 0,
+        "ms_per_window": 0.886,
+        "bytes_per_window": 6093,
+        "replays_attempted": 0,
+        "replays_rejected": 0
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    }
+  ],
+  "replay": [
+    {
+      "n_orgs": 10,
+      "strength": 2.0,
+      "dropout": 0.0,
+      "malicious_inflate": 0,
+      "replay": true,
+      "A_or_k": {
+        "fraud_domain": 4,
+        "suspicious_url": 6,
+        "prompt_injection": 2,
+        "pii_secret": 3,
+        "api_anomaly": 2,
+        "software_vuln": 4
+      },
+      "A": {
+        "precision": 0.129,
+        "recall": 0.2884,
+        "f1": 0.1756,
+        "fpr": 0.0899
+      },
+      "A_or": {
+        "precision": 0.6067,
+        "recall": 0.4463,
+        "f1": 0.5143,
+        "fpr": 0.0127
+      },
+      "B": {
+        "precision": 0.629,
+        "recall": 0.6446,
+        "f1": 0.6367,
+        "fpr": 0.0167
+      },
+      "B_clip": {
+        "precision": 0.629,
+        "recall": 0.6446,
+        "f1": 0.6367,
+        "fpr": 0.0167
+      },
+      "C": {
+        "precision": 0.8228,
+        "recall": 0.5372,
+        "f1": 0.65,
+        "fpr": 0.0051,
+        "aborted_windows": 0,
+        "ms_per_window": 0.901,
+        "bytes_per_window": 6094,
+        "replays_attempted": 1440,
+        "replays_rejected": 1440
+      },
+      "plaintext_bytes_per_window": 180,
+      "alert_bits_bytes_per_window": 8
+    }
+  ],
+  "elapsed_s": 17.7
+}
