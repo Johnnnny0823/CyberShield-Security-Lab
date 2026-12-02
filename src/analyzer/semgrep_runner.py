@@ -48,7 +48,11 @@ def run_semgrep(
 
     rel_target = safe_target.relative_to(allowed_root.resolve()).as_posix()
     rel_rules = safe_rules.relative_to(allowed_root.resolve()).as_posix()
-    mount_src = allowed_root.resolve().as_posix()
+    # Mount only the rules file and the scan target (read-only) at the same container paths as before.
+    # Mounting the whole lab root made Semgrep take 130-240 s instead of ~15 s once the root grew
+    # (virtualenv, caches); findings are identical (results/semgrep_mount_equivalence.json).
+    mounts = ["-v", f"{safe_rules.as_posix()}:/workspace/{rel_rules}:ro",
+              "-v", f"{safe_target.as_posix()}:/workspace/{rel_target}:ro"]
 
     cmd = [
         "docker",
@@ -61,8 +65,7 @@ def run_semgrep(
         "SEMGREP_SEND_METRICS=off",
         "-e",
         "SEMGREP_ENABLE_VERSION_CHECK=0",
-        "-v",
-        f"{mount_src}:/workspace:ro",
+        *mounts,
         "cybershield-worker:0.1.0",
         "semgrep",
         "--config",

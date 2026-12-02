@@ -4,7 +4,7 @@
     "src/analyzer/v2/routes.py": "951248eb92720b7346f7fb0ad60787fa27dc7895ee2c0b47523d32a888473d6f",
     "src/analyzer/v2/pyflow.py": "b7024aacf94060b24723529ef5fa4f1ccd16bedbe1e4d0c0442c4b8dd9842973",
     "src/analyzer/v2/llm.py": "a9af9922ddbcaf8a342b0dfd09c700c15e6b00e7df39fdae14a900aaa80d6802",
-    "src/analyzer/semgrep_runner.py": "811ea0d6f573a25b1f889382a106cc9a32fbd64bac90e3f4cacd1afce503b974",
+    "src/analyzer/semgrep_runner.py": "4becb6aad0b576caaeb42cd9da8d6bf02fef6880afed1b698a6b1d07344d8455",
     "rules/python_web_security.yaml": "7632405d374f0763da346abe9e3b9f501c95371fc3d533968bfb0aace45010ab",
     "src/validator/v2/validator.py": "dca22e4aec11e7b64740111db84052878472edc9e95b938a27f3b99e48dfdb47",
     "src/sandbox/runner.py": "d013fc0c7e3b9413b28aeb02be2cbe753e7e6ee37ea599fdd3c257767ebbcb7e",
@@ -29,5 +29,18 @@
       "scikit-learn": "1.9.1",
       "capstone": "5.0.7"
     }
-  }
+  },
+  "amendments": [
+    {
+      "date": "2026-12-03",
+      "file": "src/analyzer/semgrep_runner.py",
+      "old_sha256": "811ea0d6f573a25b1f889382a106cc9a32fbd64bac90e3f4cacd1afce503b974",
+      "new_sha256": "4becb6aad0b576caaeb42cd9da8d6bf02fef6880afed1b698a6b1d07344d8455",
+      "reason": "operational only: Semgrep timed out (>180 s, frozen timeout) because the whole lab root was bind-mounted; now only the rules file and the target are mounted at the same container paths",
+      "evidence": "results/semgrep_mount_equivalence.json: identical findings (rule, file, line, cwe, evidence) on dev_fastapi, dev_flask, holdout_v1, idioms_v2; 130-190 s -> 9-11 s",
+      "made_before_holdout_run": true,
+      "pipeline_has_not_seen_holdout_v2": true,
+      "detection_logic_changed": false
+    }
+  ]
 }

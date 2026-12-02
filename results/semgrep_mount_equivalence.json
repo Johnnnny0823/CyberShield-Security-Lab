@@ -1,0 +1,395 @@
+{
+ "change": "semgrep_runner.py: mount rules file and scan target only (same container paths, same image, same rules and flags) instead of the whole lab root",
+ "datasets": {
+  "dev_fastapi": {
+   "identical": true,
+   "n": 6,
+   "before_s": 187.2,
+   "after_s": 8.8
+  },
+  "dev_flask": {
+   "identical": true,
+   "n": 4,
+   "before_s": 143.0,
+   "after_s": 10.5
+  },
+  "holdout_v1": {
+   "identical": true,
+   "n": 5,
+   "before_s": 128.8,
+   "after_s": 11.4
+  },
+  "idioms_v2": {
+   "identical": true,
+   "n": 8,
+   "before_s": 148.1,
+   "after_s": 9.1
+  }
+ },
+ "before": {
+  "dev_fastapi": {
+   "seconds": 187.2,
+   "findings": [
+    [
+     "workspace.rules.cybersc-python-cors-misconfig",
+     "vuln_fastapi_app.py",
+     22,
+     "CWE-942: Permissive Cross-domain Policy with Untrusted Domains",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-csrf-disabled",
+     "patched_fastapi_app.py",
+     97,
+     "CWE-352: Cross-Site Request Forgery (CSRF)",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-csrf-disabled",
+     "vuln_fastapi_app.py",
+     82,
+     "CWE-352: Cross-Site Request Forgery (CSRF)",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "vuln_fastapi_app.py",
+     60,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-authz-idor",
+     "vuln_fastapi_app.py",
+     66,
+     "CWE-862: Missing Authorization",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-path-traversal",
+     "vuln_fastapi_app.py",
+     101,
+     "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "requires login"
+    ]
+   ]
+  },
+  "dev_flask": {
+   "seconds": 143.0,
+   "findings": [
+    [
+     "workspace.rules.cybersc-python-cors-misconfig",
+     "holdout_flask_app.py",
+     63,
+     "CWE-942: Permissive Cross-domain Policy with Untrusted Domains",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-csrf-disabled",
+     "holdout_flask_app.py",
+     14,
+     "CWE-352: Cross-Site Request Forgery (CSRF)",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-path-traversal",
+     "holdout_flask_app.py",
+     80,
+     "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-sqli-fstring",
+     "holdout_flask_app.py",
+     47,
+     "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+     "requires login"
+    ]
+   ]
+  },
+  "holdout_v1": {
+   "seconds": 128.8,
+   "findings": [
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "admin_tools.py",
+     57,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "notes_app.py",
+     84,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "notes_app_fixed.py",
+     90,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "shop_api.py",
+     68,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "shop_api_fixed.py",
+     74,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ]
+   ]
+  },
+  "idioms_v2": {
+   "seconds": 148.1,
+   "findings": [
+    [
+     "workspace.rules.cybersc-python-cors-misconfig",
+     "fl_access.py",
+     78,
+     "CWE-942: Permissive Cross-domain Policy with Untrusted Domains",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "fa_access.py",
+     35,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "fa_access_safe.py",
+     38,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "fl_access.py",
+     44,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "fl_access.py",
+     50,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-path-traversal",
+     "fl_injection.py",
+     47,
+     "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-sqli-fstring",
+     "fa_injection.py",
+     38,
+     "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-sqli-fstring",
+     "fl_injection.py",
+     41,
+     "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+     "requires login"
+    ]
+   ]
+  }
+ },
+ "after": {
+  "dev_fastapi": {
+   "seconds": 8.8,
+   "findings": [
+    [
+     "workspace.rules.cybersc-python-cors-misconfig",
+     "vuln_fastapi_app.py",
+     22,
+     "CWE-942: Permissive Cross-domain Policy with Untrusted Domains",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-csrf-disabled",
+     "patched_fastapi_app.py",
+     97,
+     "CWE-352: Cross-Site Request Forgery (CSRF)",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-csrf-disabled",
+     "vuln_fastapi_app.py",
+     82,
+     "CWE-352: Cross-Site Request Forgery (CSRF)",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "vuln_fastapi_app.py",
+     60,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-authz-idor",
+     "vuln_fastapi_app.py",
+     66,
+     "CWE-862: Missing Authorization",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-path-traversal",
+     "vuln_fastapi_app.py",
+     101,
+     "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "requires login"
+    ]
+   ]
+  },
+  "dev_flask": {
+   "seconds": 10.5,
+   "findings": [
+    [
+     "workspace.rules.cybersc-python-cors-misconfig",
+     "holdout_flask_app.py",
+     63,
+     "CWE-942: Permissive Cross-domain Policy with Untrusted Domains",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-csrf-disabled",
+     "holdout_flask_app.py",
+     14,
+     "CWE-352: Cross-Site Request Forgery (CSRF)",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-path-traversal",
+     "holdout_flask_app.py",
+     80,
+     "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-sqli-fstring",
+     "holdout_flask_app.py",
+     47,
+     "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+     "requires login"
+    ]
+   ]
+  },
+  "holdout_v1": {
+   "seconds": 11.4,
+   "findings": [
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "admin_tools.py",
+     57,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "notes_app.py",
+     84,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "notes_app_fixed.py",
+     90,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "shop_api.py",
+     68,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "shop_api_fixed.py",
+     74,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ]
+   ]
+  },
+  "idioms_v2": {
+   "seconds": 9.1,
+   "findings": [
+    [
+     "workspace.rules.cybersc-python-cors-misconfig",
+     "fl_access.py",
+     78,
+     "CWE-942: Permissive Cross-domain Policy with Untrusted Domains",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "fa_access.py",
+     35,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "fa_access_safe.py",
+     38,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "fl_access.py",
+     44,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-missing-auth-fastapi",
+     "fl_access.py",
+     50,
+     "CWE-306: Missing Authentication for Critical Function",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-path-traversal",
+     "fl_injection.py",
+     47,
+     "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-sqli-fstring",
+     "fa_injection.py",
+     38,
+     "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+     "requires login"
+    ],
+    [
+     "workspace.rules.cybersc-python-sqli-fstring",
+     "fl_injection.py",
+     41,
+     "CWE-89: Improper Neutralization of Special Elements used in an SQL Command",
+     "requires login"
+    ]
+   ]
+  }
+ }
+}
