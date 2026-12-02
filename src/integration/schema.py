@@ -57,7 +57,8 @@ class SecurityEvent:
         assert self.severity in SEVERITIES and self.confidence in CONFIDENCES
         assert self.status in STATUSES and self.data_origin in DATA_ORIGINS and self.source_module in MODULES
         self.fingerprint = hashlib.sha256("|".join(
-            [self.source_module, self.rule_id, self.asset, self.location, self.cwe or ""]).encode()).hexdigest()[:32]
+            [self.source_module, self.rule_id, self.asset, self.location, self.cwe or "", self.category]
+        ).encode()).hexdigest()[:32]
         return self
 
     def to_dict(self) -> Dict[str, Any]:
