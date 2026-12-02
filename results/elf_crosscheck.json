@@ -1,0 +1,293 @@
+{
+  "total_field_mismatches": 0,
+  "rows": [
+    {
+      "variant": "default",
+      "flags": "-O0",
+      "ours": {
+        "type": "ET_DYN",
+        "machine_x86_64": true,
+        "entry": "0x10e0",
+        "sections": 31,
+        "segments": 13,
+        "nx": true,
+        "relro": "Full",
+        "pie": true,
+        "canary": true,
+        "fortify": [],
+        "imports": [
+          "_ITM_deregisterTMCloneTable",
+          "_ITM_registerTMCloneTable",
+          "__cxa_finalize",
+          "__gmon_start__",
+          "__libc_start_main",
+          "__stack_chk_fail",
+          "printf",
+          "puts",
+          "strcpy",
+          "strlen"
+        ],
+        "entry_mnemonics": [
+          "endbr64",
+          "xor",
+          "mov",
+          "pop",
+          "mov",
+          "and",
+          "push",
+          "push"
+        ]
+      },
+      "mismatches": {},
+      "main_disasm_insns": 33,
+      "strings_sample": [
+        "cybersc-elf-lab banner v2"
+      ]
+    },
+    {
+      "variant": "no_pie",
+      "flags": "-O0 -no-pie",
+      "ours": {
+        "type": "ET_EXEC",
+        "machine_x86_64": true,
+        "entry": "0x4010d0",
+        "sections": 31,
+        "segments": 13,
+        "nx": true,
+        "relro": "Partial",
+        "pie": false,
+        "canary": true,
+        "fortify": [],
+        "imports": [
+          "__gmon_start__",
+          "__libc_start_main",
+          "__stack_chk_fail",
+          "printf",
+          "puts",
+          "strcpy",
+          "strlen"
+        ],
+        "entry_mnemonics": [
+          "endbr64",
+          "xor",
+          "mov",
+          "pop",
+          "mov",
+          "and",
+          "push",
+          "push"
+        ]
+      },
+      "mismatches": {},
+      "main_disasm_insns": 33,
+      "strings_sample": [
+        "cybersc-elf-lab banner v2"
+      ]
+    },
+    {
+      "variant": "execstack",
+      "flags": "-O0 -z execstack",
+      "ours": {
+        "type": "ET_DYN",
+        "machine_x86_64": true,
+        "entry": "0x10e0",
+        "sections": 31,
+        "segments": 13,
+        "nx": false,
+        "relro": "Full",
+        "pie": true,
+        "canary": true,
+        "fortify": [],
+        "imports": [
+          "_ITM_deregisterTMCloneTable",
+          "_ITM_registerTMCloneTable",
+          "__cxa_finalize",
+          "__gmon_start__",
+          "__libc_start_main",
+          "__stack_chk_fail",
+          "printf",
+          "puts",
+          "strcpy",
+          "strlen"
+        ],
+        "entry_mnemonics": [
+          "endbr64",
+          "xor",
+          "mov",
+          "pop",
+          "mov",
+          "and",
+          "push",
+          "push"
+        ]
+      },
+      "mismatches": {},
+      "main_disasm_insns": 33,
+      "strings_sample": [
+        "cybersc-elf-lab banner v2"
+      ]
+    },
+    {
+      "variant": "no_canary",
+      "flags": "-O0 -fno-stack-protector",
+      "ours": {
+        "type": "ET_DYN",
+        "machine_x86_64": true,
+        "entry": "0x10c0",
+        "sections": 31,
+        "segments": 13,
+        "nx": true,
+        "relro": "Full",
+        "pie": true,
+        "canary": false,
+        "fortify": [],
+        "imports": [
+          "_ITM_deregisterTMCloneTable",
+          "_ITM_registerTMCloneTable",
+          "__cxa_finalize",
+          "__gmon_start__",
+          "__libc_start_main",
+          "printf",
+          "puts",
+          "strcpy",
+          "strlen"
+        ],
+        "entry_mnemonics": [
+          "endbr64",
+          "xor",
+          "mov",
+          "pop",
+          "mov",
+          "and",
+          "push",
+          "push"
+        ]
+      },
+      "mismatches": {},
+      "main_disasm_insns": 26,
+      "strings_sample": [
+        "cybersc-elf-lab banner v2"
+      ]
+    },
+    {
+      "variant": "no_relro",
+      "flags": "-O0 -Wl,-z,norelro",
+      "ours": {
+        "type": "ET_DYN",
+        "machine_x86_64": true,
+        "entry": "0x10e0",
+        "sections": 31,
+        "segments": 12,
+        "nx": true,
+        "relro": "None",
+        "pie": true,
+        "canary": true,
+        "fortify": [],
+        "imports": [
+          "_ITM_deregisterTMCloneTable",
+          "_ITM_registerTMCloneTable",
+          "__cxa_finalize",
+          "__gmon_start__",
+          "__libc_start_main",
+          "__stack_chk_fail",
+          "printf",
+          "puts",
+          "strcpy",
+          "strlen"
+        ],
+        "entry_mnemonics": [
+          "endbr64",
+          "xor",
+          "mov",
+          "pop",
+          "mov",
+          "and",
+          "push",
+          "push"
+        ]
+      },
+      "mismatches": {},
+      "main_disasm_insns": 33,
+      "strings_sample": [
+        "cybersc-elf-lab banner v2"
+      ]
+    },
+    {
+      "variant": "full_relro_fortify",
+      "flags": "-O2 -D_FORTIFY_SOURCE=2 -Wl,-z,relro,-z,now",
+      "ours": {
+        "type": "ET_DYN",
+        "machine_x86_64": true,
+        "entry": "0x1130",
+        "sections": 31,
+        "segments": 13,
+        "nx": true,
+        "relro": "Full",
+        "pie": true,
+        "canary": true,
+        "fortify": [
+          "__printf_chk",
+          "__stpcpy_chk"
+        ],
+        "imports": [
+          "_ITM_deregisterTMCloneTable",
+          "_ITM_registerTMCloneTable",
+          "__cxa_finalize",
+          "__gmon_start__",
+          "__libc_start_main",
+          "__printf_chk",
+          "__stack_chk_fail",
+          "__stpcpy_chk",
+          "puts"
+        ],
+        "entry_mnemonics": [
+          "endbr64",
+          "xor",
+          "mov",
+          "pop",
+          "mov",
+          "and",
+          "push",
+          "push"
+        ]
+      },
+      "mismatches": {},
+      "main_disasm_insns": 29,
+      "strings_sample": [
+        "cybersc-elf-lab banner v2"
+      ]
+    },
+    {
+      "variant": "static",
+      "flags": "-O0 -static",
+      "ours": {
+        "type": "ET_EXEC",
+        "machine_x86_64": true,
+        "entry": "0x401790",
+        "sections": 28,
+        "segments": 10,
+        "nx": true,
+        "relro": "Partial",
+        "pie": false,
+        "canary": true,
+        "fortify": null,
+        "imports": [],
+        "entry_mnemonics": [
+          "endbr64",
+          "xor",
+          "mov",
+          "pop",
+          "mov",
+          "and",
+          "push",
+          "push"
+        ]
+      },
+      "mismatches": {},
+      "main_disasm_insns": 33,
+      "strings_sample": [
+        "@@cybersc-elf-lab banner v2"
+      ]
+    }
+  ]
+}

@@ -1,0 +1,142 @@
+[
+  {
+    "file": "oob_write.c",
+    "compiled": true,
+    "exit_code": 1,
+    "detected": true,
+    "kind": "heap-buffer-overflow",
+    "location": "oob_write.c:9",
+    "function": "main",
+    "excerpt": "=================================================================\n==5570==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000020 at pc 0x61a36eb0631c bp 0x7ffce1ecb040 sp 0x7ffce1ecb030\nWRITE of size 4 at 0x502000000020 thread T0\n    #0 0x61a36eb0631b in main /mnt/d/CyberSC-Security-Lab/labs/memory_safety/oob_write.c:9\n    #1 0x77890542a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #2 0x77890542a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #3 0x61a36eb061a4 in _start (/tmp/cs_san_oob_write+0x11a4) (BuildId: 28b4e61eccb42a6fc375d63ed8c44dcc7fdd9f3f)\n\n0x502000000020 is located 0 bytes after 16-byte region [0x502000000010,0x502000000020)\nallocated by thread T0 here:\n    #0 0x7789060fd9c7 in malloc ../../../../src/libsanitizer/asan/asan_mallo"
+  },
+  {
+    "file": "oob_write_fixed.c",
+    "compiled": true,
+    "exit_code": 0,
+    "detected": false,
+    "kind": null,
+    "location": null,
+    "function": null,
+    "excerpt": "Done safely: arr[3]=42\n"
+  },
+  {
+    "file": "uaf.c",
+    "compiled": true,
+    "exit_code": 1,
+    "detected": true,
+    "kind": "heap-use-after-free",
+    "location": "uaf.c:15",
+    "function": "main",
+    "excerpt": "=================================================================\n==5593==ERROR: AddressSanitizer: heap-use-after-free on address 0x502000000010 at pc 0x55daf74e4368 bp 0x7ffdeca5ba20 sp 0x7ffdeca5ba10\nREAD of size 4 at 0x502000000010 thread T0\n    #0 0x55daf74e4367 in main /mnt/d/CyberSC-Security-Lab/labs/memory_safety/uaf.c:15\n    #1 0x713a44e2a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #2 0x713a44e2a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #3 0x55daf74e41a4 in _start (/tmp/cs_san_uaf+0x11a4) (BuildId: 318a92cad2cf2e469ae256f677eb967a703a48ac)\n\n0x502000000010 is located 0 bytes inside of 4-byte region [0x502000000010,0x502000000014)\nfreed by thread T0 here:\n    #0 0x713a45afc4d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52\n "
+  },
+  {
+    "file": "uaf_fixed.c",
+    "compiled": true,
+    "exit_code": 0,
+    "detected": false,
+    "kind": null,
+    "location": null,
+    "function": null,
+    "excerpt": "Session id safely saved: 1001\n"
+  },
+  {
+    "file": "double_free.c",
+    "compiled": true,
+    "exit_code": 1,
+    "detected": true,
+    "kind": "double-free",
+    "location": "double_free.c:4",
+    "function": "main",
+    "excerpt": "=================================================================\n==5615==ERROR: AddressSanitizer: attempting double-free on 0x502000000010 in thread T0:\n    #0 0x73ee46efc4d8 in free ../../../../src/libsanitizer/asan/asan_malloc_linux.cpp:52\n    #1 0x5e9178e63216 in main /mnt/d/CyberSC-Security-Lab/labs/memory_safety/v2/double_free.c:4\n    #2 0x73ee4622a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #3 0x73ee4622a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x5e9178e630e4 in _start (/tmp/cs_san_double_free+0x10e4) (BuildId: 06100ab110e575e36abf3f1450cd65258cc5433d)\n\n0x502000000010 is located 0 bytes inside of 16-byte region [0x502000000010,0x502000000020)\nfreed by thread T0 here:\n    #0 0x73ee46efc4d8 in free ../../../../src/libsanitizer/asan/asan_mall"
+  },
+  {
+    "file": "double_free_fixed.c",
+    "compiled": true,
+    "exit_code": 0,
+    "detected": false,
+    "kind": null,
+    "location": null,
+    "function": null,
+    "excerpt": ""
+  },
+  {
+    "file": "heap_overflow.c",
+    "compiled": true,
+    "exit_code": 1,
+    "detected": true,
+    "kind": "heap-buffer-overflow",
+    "location": "heap_overflow.c:3",
+    "function": "main",
+    "excerpt": "=================================================================\n==5637==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x504000000038 at pc 0x5e38e928d360 bp 0x7ffed827b390 sp 0x7ffed827b380\nWRITE of size 4 at 0x504000000038 thread T0\n    #0 0x5e38e928d35f in main /mnt/d/CyberSC-Security-Lab/labs/memory_safety/v2/heap_overflow.c:3\n    #1 0x7103ce22a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #2 0x7103ce22a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #3 0x5e38e928d1c4 in _start (/tmp/cs_san_heap_overflow+0x11c4) (BuildId: acf1903db9d0424e00ad35944af38d849206bca9)\n\n0x504000000038 is located 0 bytes after 40-byte region [0x504000000010,0x504000000038)\nallocated by thread T0 here:\n    #0 0x7103ceefd9c7 in malloc ../../../../src/libsanitizer/asan"
+  },
+  {
+    "file": "heap_overflow_fixed.c",
+    "compiled": true,
+    "exit_code": 0,
+    "detected": false,
+    "kind": null,
+    "location": null,
+    "function": null,
+    "excerpt": ""
+  },
+  {
+    "file": "int_overflow_alloc.c",
+    "compiled": true,
+    "exit_code": 1,
+    "detected": true,
+    "kind": "heap-buffer-overflow",
+    "location": "int_overflow_alloc.c:10",
+    "function": "main",
+    "excerpt": "/mnt/d/CyberSC-Security-Lab/labs/memory_safety/v2/int_overflow_alloc.c: In function \u2018main\u2019:\n/mnt/d/CyberSC-Security-Lab/labs/memory_safety/v2/int_overflow_alloc.c:10:5: warning: \u2018memset\u2019 writing 8 bytes into a region of size 4 overflows the destination [-Wstringop-overflow=]\n   10 |     memset(buf, 0, 8);                                  /* writes past the 4-byte allocation */\n      |     ^~~~~~~~~~~~~~~~~\n/mnt/d/CyberSC-Security-Lab/labs/memory_safety/v2/int_overflow_alloc.c:8:26: note: destination object of size 4 allocated by \u2018malloc\u2019\n    8 |     unsigned char *buf = malloc(bytes);\n      |                          ^~~~~~~~~~~~~\n=================================================================\n==5659==ERROR: AddressSanitizer: heap-buffer-overflow on address 0x502000000014 at pc 0x73b34fefa97d bp 0x7ffec3be6e90 sp 0x7ffec3be6638\nWRITE of size 8 at 0x502000000014 thread T0\n    #0 0x73b34"
+  },
+  {
+    "file": "int_overflow_alloc_fixed.c",
+    "compiled": true,
+    "exit_code": 2,
+    "detected": false,
+    "kind": null,
+    "location": null,
+    "function": null,
+    "excerpt": ""
+  },
+  {
+    "file": "signed_overflow_ub.c",
+    "compiled": true,
+    "exit_code": 1,
+    "detected": true,
+    "kind": "ubsan: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'",
+    "location": null,
+    "function": null,
+    "excerpt": "/mnt/d/CyberSC-Security-Lab/labs/memory_safety/v2/signed_overflow_ub.c:4:59: runtime error: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'\n"
+  },
+  {
+    "file": "signed_overflow_ub_fixed.c",
+    "compiled": true,
+    "exit_code": 0,
+    "detected": false,
+    "kind": null,
+    "location": null,
+    "function": null,
+    "excerpt": "rejected\n"
+  },
+  {
+    "file": "stack_overflow.c",
+    "compiled": true,
+    "exit_code": 1,
+    "detected": true,
+    "kind": "stack-buffer-overflow",
+    "location": "stack_overflow.c:4",
+    "function": "fill",
+    "excerpt": "=================================================================\n==5703==ERROR: AddressSanitizer: stack-buffer-overflow on address 0x74713ce00028 at pc 0x74713fea7923 bp 0x7ffe4c372a60 sp 0x7ffe4c372208\nWRITE of size 17 at 0x74713ce00028 thread T0\n    #0 0x74713fea7922 in strcpy ../../../../src/libsanitizer/asan/asan_interceptors.cpp:563\n    #1 0x5778752642c5 in fill /mnt/d/CyberSC-Security-Lab/labs/memory_safety/v2/stack_overflow.c:4\n    #2 0x577875264365 in main /mnt/d/CyberSC-Security-Lab/labs/memory_safety/v2/stack_overflow.c:5\n    #3 0x74713f22a1c9  (/lib/x86_64-linux-gnu/libc.so.6+0x2a1c9) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #4 0x74713f22a28a in __libc_start_main (/lib/x86_64-linux-gnu/libc.so.6+0x2a28a) (BuildId: 8cebda42d140fc2b09639f8b13a5d5f2e617ef09)\n    #5 0x5778752641a4 in _start (/tmp/cs_san_stack_overflow+0x11a4) (BuildId: 21fe687e39773d5431d1e6069701d"
+  },
+  {
+    "file": "stack_overflow_fixed.c",
+    "compiled": true,
+    "exit_code": 0,
+    "detected": false,
+    "kind": null,
+    "location": null,
+    "function": null,
+    "excerpt": "0123456\n"
+  }
+]

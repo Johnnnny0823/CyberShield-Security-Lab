@@ -1,0 +1,116 @@
+{
+  "design": {
+    "train_minutes_normal_only": 4320,
+    "series_minutes": 8640,
+    "val_seeds": [
+      0,
+      1,
+      2,
+      3,
+      4
+    ],
+    "test_seeds": [
+      100,
+      101,
+      102,
+      103,
+      104
+    ],
+    "false_alarm_budget_per_day": 5.0,
+    "note": "Synthetic telemetry. Shows relative behaviour of detectors, not field performance."
+  },
+  "detectors": {
+    "rolling_mean": {
+      "threshold": 2.871,
+      "point_precision": 0.642,
+      "point_recall": 0.044,
+      "point_f1": 0.083,
+      "event_recall": 0.46,
+      "false_alarms_per_day": 5.8,
+      "mean_detection_delay_min": 6.4,
+      "per_kind_hit": {
+        "burst": 0.1,
+        "ramp": 0.5,
+        "exfil": 0.2,
+        "errors": 0.7,
+        "camouflage": 0.8
+      }
+    },
+    "rolling_z": {
+      "threshold": 4.338,
+      "point_precision": 0.543,
+      "point_recall": 0.036,
+      "point_f1": 0.068,
+      "event_recall": 0.68,
+      "false_alarms_per_day": 7.1,
+      "mean_detection_delay_min": 1.2,
+      "per_kind_hit": {
+        "burst": 1.0,
+        "ramp": 0.3,
+        "exfil": 0.4,
+        "errors": 1.0,
+        "camouflage": 0.7
+      }
+    },
+    "ewma_z": {
+      "threshold": 4.1057,
+      "point_precision": 0.396,
+      "point_recall": 0.02,
+      "point_f1": 0.038,
+      "event_recall": 0.72,
+      "false_alarms_per_day": 7.0,
+      "mean_detection_delay_min": 4.1,
+      "per_kind_hit": {
+        "burst": 1.0,
+        "ramp": 0.1,
+        "exfil": 0.6,
+        "errors": 1.0,
+        "camouflage": 0.9
+      }
+    },
+    "isolation_forest": {
+      "threshold": 0.5855,
+      "point_precision": 0.929,
+      "point_recall": 0.287,
+      "point_f1": 0.439,
+      "event_recall": 0.84,
+      "false_alarms_per_day": 5.1,
+      "mean_detection_delay_min": 8.4,
+      "per_kind_hit": {
+        "burst": 0.9,
+        "ramp": 1.0,
+        "exfil": 0.3,
+        "errors": 1.0,
+        "camouflage": 1.0
+      }
+    }
+  },
+  "federation_feed": {
+    "n_orgs": 10,
+    "strength": 2.0,
+    "results": {
+      "single/rolling_z": {
+        "precision": 0.241,
+        "recall": 0.177,
+        "f1": 0.204
+      },
+      "single/ewma_z": {
+        "precision": 0.279,
+        "recall": 0.241,
+        "f1": 0.259
+      },
+      "pooled/rolling_z": {
+        "precision": 0.45,
+        "recall": 0.456,
+        "f1": 0.453
+      },
+      "pooled/ewma_z": {
+        "precision": 0.512,
+        "recall": 0.266,
+        "f1": 0.35
+      }
+    },
+    "note": "Pooled totals are the values the secret-sharing round publishes (equal to plaintext sums)."
+  },
+  "elapsed_s": 15.1
+}
