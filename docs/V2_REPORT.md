@@ -154,7 +154,19 @@ Federation feed: a pooled 10-organisation rolling Z reaches F1 0.45, against 0.2
 privacy, not detection. n-of-n is fragile under dropout. Inflated inputs are not resisted.
 
 ### 6.6 Holdouts
-`docs/HOLDOUT_RESULTS.md` (V1) and `docs/HOLDOUT_V2_RESULTS.md` (V2, one run).
+`docs/HOLDOUT_RESULTS.md` (V1) and `docs/HOLDOUT_V2_RESULTS.md` (V2, one run). holdout_v2, exact scoring, adjudicated labels:
+
+| Arm | P | R | F1 |
+|---|---|---|---|
+| A Semgrep | 1.00 | 0.06 | 0.11 |
+| B PyFlow | 0.90 | 0.53 | 0.67 |
+| C LLM | 0.32 | 0.35 | 0.33 |
+| D Union | 0.50 | 0.77 | 0.61 |
+| E Fused + validator | 0.83 | 0.59 | 0.69 |
+| F Confirmed only | 1.00 | 0.53 | 0.69 |
+
+The dev-set values do not carry over. Validation buys precision, and its Not Reproduced verdict also removed two
+true CSRFs. Against the author's original labels E is 0.92 / 0.61 (`results/holdout_v2_sensitivity.json`).
 
 ## 7. Withdrawn conclusions
 1. "Collaboration raised detection recall from 0.2": an artefact of a fixed ≥3 threshold; at ≥2 everything is detected.
