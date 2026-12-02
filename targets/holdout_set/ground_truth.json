@@ -1,0 +1,78 @@
+{
+  "dataset": "holdout_set",
+  "version": "1.0",
+  "cases": [
+    {
+      "case_id": "HOLD-01",
+      "file": "holdout_flask_app.py",
+      "endpoint": "app.secret_key",
+      "cwe": "CWE-798",
+      "is_vulnerable": true,
+      "category": "Hardcoded Secrets"
+    },
+    {
+      "case_id": "HOLD-02",
+      "file": "holdout_flask_app.py",
+      "endpoint": "WTF_CSRF_ENABLED = False",
+      "cwe": "CWE-352",
+      "is_vulnerable": true,
+      "category": "CSRF"
+    },
+    {
+      "case_id": "HOLD-03",
+      "file": "holdout_flask_app.py",
+      "endpoint": "GET /api/items",
+      "cwe": "CWE-89",
+      "is_vulnerable": true,
+      "category": "SQL Injection"
+    },
+    {
+      "case_id": "HOLD-04",
+      "file": "holdout_flask_app.py",
+      "endpoint": "GET /api/orders/<order_id>",
+      "cwe": "CWE-862",
+      "is_vulnerable": true,
+      "category": "Missing Authorization"
+    },
+    {
+      "case_id": "HOLD-05",
+      "file": "holdout_flask_app.py",
+      "endpoint": "GET /api/profile",
+      "cwe": "CWE-942",
+      "is_vulnerable": true,
+      "category": "CORS Misconfiguration"
+    },
+    {
+      "case_id": "HOLD-06",
+      "file": "holdout_flask_app.py",
+      "endpoint": "POST /api/reset",
+      "cwe": "CWE-644",
+      "is_vulnerable": true,
+      "category": "HTTP Host Validation"
+    },
+    {
+      "case_id": "HOLD-07",
+      "file": "holdout_flask_app.py",
+      "endpoint": "GET /api/download",
+      "cwe": "CWE-22",
+      "is_vulnerable": true,
+      "category": "Path Traversal"
+    },
+    {
+      "case_id": "HOLD-08",
+      "file": "holdout_flask_app.py",
+      "endpoint": "GET /api/safe/item",
+      "cwe": "CWE-89",
+      "is_vulnerable": false,
+      "category": "Safe Parameterized SQL"
+    },
+    {
+      "case_id": "HOLD-09",
+      "file": "holdout_flask_app.py",
+      "endpoint": "GET /api/safe/download",
+      "cwe": "CWE-22",
+      "is_vulnerable": false,
+      "category": "Safe Path Download"
+    }
+  ]
+}

@@ -1,0 +1,259 @@
+rules:
+  # 1. Missing Authentication (CWE-306)
+  - id: cybersc-python-missing-auth-fastapi
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Sensitive administrative or state-changing FastAPI endpoint lacks an explicit
+      authentication dependency (e.g., Depends(get_current_user)).
+    metadata:
+      cwe: "CWE-306: Missing Authentication for Critical Function"
+      category: security
+      scope: "FastAPI @app.(post|put|delete|patch) routes under /admin or /api/admin or /users/*/role without Depends(...) in signature."
+      false_positive_conditions: "Authentication enforced via global ASGI middleware, APIRouter-level dependencies=[Depends(...)], or intentionally public endpoints."
+      remediation: "Add an explicit authentication dependency such as current_user: User = Depends(require_auth) and verify identity before processing."
+      limitations: "Intra-procedural pattern match; cannot resolve router-level or middleware-level auth automatically."
+    patterns:
+      - pattern-either:
+          - pattern: |
+              @$APP.post($PATH, ...)
+              def $FUNC(...):
+                ...
+          - pattern: |
+              @$APP.delete($PATH, ...)
+              def $FUNC(...):
+                ...
+          - pattern: |
+              @$APP.put($PATH, ...)
+              def $FUNC(...):
+                ...
+      - metavariable-regex:
+          metavariable: $PATH
+          regex: ".*(admin|delete|role|users|secret|config).*"
+      - pattern-not-inside: |
+          @$APP.$METHOD($PATH, ...)
+          def $FUNC(..., $USER = Depends(...), ...):
+            ...
+
+  # 2. Missing Authorization / IDOR (CWE-862)
+  - id: cybersc-python-missing-authz-idor
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Route accesses a user-scoped resource by path/query ID without an obvious
+      ownership or role check against the authenticated principal.
+    metadata:
+      cwe: "CWE-862: Missing Authorization"
+      category: security
+      scope: "FastAPI/Flask routes taking resource_id/user_id/doc_id and indexing/querying a store directly."
+      false_positive_conditions: "Authorization check is delegated to a helper function or ORM query filter not visible in the route body."
+      remediation: "Enforce object-level ownership (e.g., record['owner'] == current_user.id or current_user.is_admin) before returning or mutating data."
+      limitations: "Cannot track inter-procedural ownership checks inside external service layers."
+    patterns:
+      - pattern-either:
+          - pattern: |
+              @$APP.get($PATH, ...)
+              def $FUNC($ID, ...):
+                ...
+                return $STORE[$ID]
+          - pattern: |
+              @$APP.route($PATH, ...)
+              def $FUNC($ID, ...):
+                ...
+                return $STORE[$ID]
+      - metavariable-regex:
+          metavariable: $PATH
+          regex: ".*<(?:int:)?(user_id|doc_id|order_id|item_id)>.*|.*\\{(user_id|doc_id|order_id|item_id)\\}.*"
+
+  # 3. SQL Injection (CWE-89)
+  - id: cybersc-python-sqli-fstring
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Potential SQL Injection: SQL query constructed with f-string, string formatting,
+      or concatenation passed to cursor.execute().
+    metadata:
+      cwe: "CWE-89: Improper Neutralization of Special Elements used in an SQL Command"
+      category: security
+      scope: "sqlite3/psycopg/DB-API cursor.execute() calls using f-strings, %, .format(), or +."
+      false_positive_conditions: "Interpolated values are strictly validated enum/allowlist table/column identifiers or static constants."
+      remediation: "Use parameterized queries: cursor.execute('SELECT * FROM users WHERE id = ?', (user_id,))."
+      limitations: "Only detects direct or single-hop variable construction in Python DB-API execute()."
+    pattern-either:
+      - pattern: $CURSOR.execute(f"...", ...)
+      - pattern: $CURSOR.execute("..." + $VAR, ...)
+      - pattern: $CURSOR.execute("..." % $VAR, ...)
+      - pattern: $CURSOR.execute("...".format(...), ...)
+      - pattern: |
+          $Q = f"SELECT ... {$VAR} ..."
+          ...
+          $CURSOR.execute($Q, ...)
+      - pattern: |
+          $Q = f"DELETE ... {$VAR} ..."
+          ...
+          $CURSOR.execute($Q, ...)
+      - pattern: |
+          $Q = f"UPDATE ... {$VAR} ..."
+          ...
+          $CURSOR.execute($Q, ...)
+
+  # 4. CSRF (CWE-352)
+  - id: cybersc-python-csrf-disabled
+    languages: [python]
+    severity: WARNING
+    message: >-
+      CSRF protection is explicitly disabled or cookie-authenticated state-changing
+      Flask/FastAPI endpoint lacks CSRF token validation.
+    metadata:
+      cwe: "CWE-352: Cross-Site Request Forgery (CSRF)"
+      category: security
+      scope: "WTF_CSRF_ENABLED = False or Flask POST routes reading session/cookies without CSRF token check."
+      false_positive_conditions: "Stateless APIs using Authorization: Bearer tokens exclusively (no cookies) or custom SameSite=Strict + Origin checks."
+      remediation: "Enable CSRFProtect(app) / validate CSRF tokens on state-changing requests, or avoid cookie-based auth for APIs."
+      limitations: "Cannot determine whether a browser-facing session cookie is used if auth is handled in another module."
+    pattern-either:
+      - pattern: $APP.config["WTF_CSRF_ENABLED"] = False
+      - pattern: $APP.config['WTF_CSRF_ENABLED'] = False
+      - pattern: |
+          @$APP.route($PATH, methods=["POST", ...])
+          def $FUNC(...):
+            ...
+            $U = session.get(...)
+            ...
+      - pattern: |
+          @$APP.post($PATH, ...)
+          def $FUNC(..., request: Request, ...):
+            ...
+            $C = request.cookies.get(...)
+            ...
+
+  # 5. CORS Misconfiguration (CWE-942)
+  - id: cybersc-python-cors-misconfig
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Overly permissive CORS configuration: wildcard origins with credentials enabled
+      or reflecting arbitrary Origin headers.
+    metadata:
+      cwe: "CWE-942: Permissive Cross-domain Policy with Untrusted Domains"
+      category: security
+      scope: "FastAPI CORSMiddleware with allow_origins=['*'] and allow_credentials=True, or manual Access-Control-Allow-Origin reflection."
+      false_positive_conditions: "Public read-only APIs with allow_credentials=False and no sensitive user data."
+      remediation: "Specify an explicit allowlist of trusted origins and avoid reflecting unvalidated Origin headers."
+      limitations: "Does not inspect reverse-proxy (Nginx/Caddy) CORS overrides."
+    pattern-either:
+      - pattern: |
+          $APP.add_middleware(
+            CORSMiddleware,
+            ...,
+            allow_origins=["*"],
+            ...,
+            allow_credentials=True,
+            ...
+          )
+      - pattern: |
+          $APP.add_middleware(
+            CORSMiddleware,
+            ...,
+            allow_credentials=True,
+            ...,
+            allow_origins=["*"],
+            ...
+          )
+      - pattern: |
+          $RESP.headers["Access-Control-Allow-Origin"] = $REQ.headers.get("Origin", ...)
+
+  # 6. HTTP Host Validation (CWE-644 / CWE-20)
+  - id: cybersc-python-host-header-injection
+    languages: [python]
+    severity: WARNING
+    message: >-
+      Unvalidated HTTP Host or X-Forwarded-Host header used to construct URLs
+      (e.g., password reset links or redirects).
+    metadata:
+      cwe: "CWE-644: Improper Neutralization of HTTP Headers for Scripting Syntax / Host Header Injection"
+      category: security
+      scope: "Direct use of request.headers.get('host') or request.host in f-strings/URL construction without TrustedHostMiddleware or allowlist."
+      false_positive_conditions: "Upstream reverse proxy strips/validates Host header or TrustedHostMiddleware is configured."
+      remediation: "Validate Host against an explicit ALLOWED_HOSTS allowlist or use a configured canonical BASE_URL."
+      limitations: "Does not inspect TrustedHostMiddleware configuration in separate entrypoint files."
+    pattern-either:
+      - pattern: |
+          $HOST = $REQ.headers.get("host", ...)
+          ...
+          $URL = f"http://{$HOST}/..."
+      - pattern: |
+          $HOST = $REQ.headers.get("Host", ...)
+          ...
+          $URL = f"https://{$HOST}/..."
+      - pattern: |
+          $HOST = $REQ.headers["host"]
+          ...
+          $URL = f"http://{$HOST}/..."
+      - pattern: |
+          $HOST = $REQ.host
+          ...
+          $URL = f"http://{$HOST}/..."
+
+  # 7. Path Traversal (CWE-22)
+  - id: cybersc-python-path-traversal
+    languages: [python]
+    severity: ERROR
+    message: >-
+      User-controlled filename or path joined into filesystem access without
+      canonicalization and base-directory containment verification.
+    metadata:
+      cwe: "CWE-22: Improper Limitation of a Pathname to a Restricted Directory ('Path Traversal')"
+      category: security
+      scope: "os.path.join / Path(...) / open(...) / FileResponse / send_file using route parameters or query parameters."
+      false_positive_conditions: "Filename is sanitized with os.path.basename() or resolved Path.resolve().is_relative_to(BASE_DIR) check."
+      remediation: "Resolve the path with Path.resolve() and verify target.is_relative_to(base_dir.resolve()) before opening or serving."
+      limitations: "Pattern-based; may flag paths that are validated via custom helper functions."
+    patterns:
+      - pattern-either:
+          - pattern: |
+              $TARGET = os.path.join($BASE, $USER_INPUT)
+              ...
+              open($TARGET, ...)
+          - pattern: |
+              $TARGET = $BASE / $USER_INPUT
+              ...
+              open($TARGET, ...)
+          - pattern: |
+              $TARGET = os.path.join($BASE, $USER_INPUT)
+              ...
+              FileResponse($TARGET, ...)
+          - pattern: |
+              $TARGET = $BASE / $USER_INPUT
+              ...
+              FileResponse($TARGET, ...)
+          - pattern: send_file(os.path.join($BASE, $USER_INPUT), ...)
+      - pattern-not-inside: |
+          if not $RESOLVED.is_relative_to($BASE_RESOLVED):
+            ...
+
+  # 8. Hardcoded Secrets (CWE-798)
+  - id: cybersc-python-hardcoded-secret
+    languages: [python]
+    severity: ERROR
+    message: >-
+      Potential hardcoded cryptographic key, JWT secret, API token, or password literal
+      in source code.
+    metadata:
+      cwe: "CWE-798: Use of Hard-coded Credentials"
+      category: security
+      scope: "Assignments to SECRET_KEY, JWT_SECRET, API_KEY, PASSWORD, DB_PASSWORD with non-empty string literals."
+      false_positive_conditions: "Test fixtures, synthetic benchmark placeholders clearly marked, or example config templates."
+      remediation: "Load secrets from environment variables (os.environ) or a secret manager; fail closed if missing."
+      limitations: "Heuristic variable-name matching; high-entropy unnamed strings are not detected."
+    patterns:
+      - pattern-either:
+          - pattern: SECRET_KEY = "..."
+          - pattern: JWT_SECRET = "..."
+          - pattern: API_KEY = "..."
+          - pattern: ADMIN_PASSWORD = "..."
+          - pattern: $APP.secret_key = "..."
+          - pattern: $APP.config["SECRET_KEY"] = "..."
+      - metavariable-regex:
+          metavariable: "..."
+          regex: ".{6,}"

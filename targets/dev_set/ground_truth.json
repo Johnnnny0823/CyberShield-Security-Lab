@@ -1,0 +1,102 @@
+{
+  "dataset": "dev_set",
+  "version": "1.0",
+  "cases": [
+    {
+      "case_id": "DEV-01",
+      "file": "vuln_fastapi_app.py",
+      "endpoint": "POST /api/admin/promote",
+      "cwe": "CWE-306",
+      "is_vulnerable": true,
+      "category": "Missing Authentication"
+    },
+    {
+      "case_id": "DEV-02",
+      "file": "vuln_fastapi_app.py",
+      "endpoint": "GET /api/docs/{doc_id}",
+      "cwe": "CWE-862",
+      "is_vulnerable": true,
+      "category": "Missing Authorization"
+    },
+    {
+      "case_id": "DEV-03",
+      "file": "vuln_fastapi_app.py",
+      "endpoint": "GET /api/users/search",
+      "cwe": "CWE-89",
+      "is_vulnerable": true,
+      "category": "SQL Injection"
+    },
+    {
+      "case_id": "DEV-04",
+      "file": "vuln_fastapi_app.py",
+      "endpoint": "POST /api/account/email",
+      "cwe": "CWE-352",
+      "is_vulnerable": true,
+      "category": "CSRF"
+    },
+    {
+      "case_id": "DEV-05",
+      "file": "vuln_fastapi_app.py",
+      "endpoint": "CORSMiddleware",
+      "cwe": "CWE-942",
+      "is_vulnerable": true,
+      "category": "CORS Misconfiguration"
+    },
+    {
+      "case_id": "DEV-06",
+      "file": "vuln_fastapi_app.py",
+      "endpoint": "POST /api/password-reset",
+      "cwe": "CWE-644",
+      "is_vulnerable": true,
+      "category": "HTTP Host Validation"
+    },
+    {
+      "case_id": "DEV-07",
+      "file": "vuln_fastapi_app.py",
+      "endpoint": "GET /api/files/download",
+      "cwe": "CWE-22",
+      "is_vulnerable": true,
+      "category": "Path Traversal"
+    },
+    {
+      "case_id": "DEV-08",
+      "file": "vuln_fastapi_app.py",
+      "endpoint": "SECRET_KEY",
+      "cwe": "CWE-798",
+      "is_vulnerable": true,
+      "category": "Hardcoded Secrets"
+    },
+    {
+      "case_id": "DEV-09",
+      "file": "patched_fastapi_app.py",
+      "endpoint": "POST /api/admin/promote",
+      "cwe": "CWE-306",
+      "is_vulnerable": false,
+      "category": "Patched Auth"
+    },
+    {
+      "case_id": "DEV-10",
+      "file": "patched_fastapi_app.py",
+      "endpoint": "GET /api/users/search",
+      "cwe": "CWE-89",
+      "is_vulnerable": false,
+      "category": "Patched SQLi"
+    },
+    {
+      "case_id": "DEV-11",
+      "file": "benign_edge_cases.py",
+      "endpoint": "CORSMiddleware (credentials=False)",
+      "cwe": "CWE-942",
+      "is_vulnerable": false,
+      "category": "Benign CORS"
+    },
+    {
+      "case_id": "DEV-12",
+      "file": "benign_edge_cases.py",
+      "endpoint": "GET /api/public/file",
+      "cwe": "CWE-22",
+      "is_vulnerable": false,
+      "category": "Benign Path Check"
+    }
+  ]
+}
