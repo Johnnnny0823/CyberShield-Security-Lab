@@ -301,7 +301,9 @@ def validate_findings(findings: List[SecurityFinding], dataset_dir: Path) -> Lis
             else:
                 pres = probe_fn(client_for(patched), proute, policy, ppath)
                 update["fix_validation"] = ("PASS: " if pres.outcome == "blocked" else "FAIL: ") + pres.detail
-                checks = [c for c in manifest.get("functional_checks", []) if c["anchor"] == anchor]
+                # A check may name its target file; unnamed checks apply to any app (single-app datasets).
+                checks = [c for c in manifest.get("functional_checks", [])
+                          if c["anchor"] == anchor and c.get("file", patched) == patched]
                 update["regression_result"] = _run_functional(client_for(patched), checks)
         out.append(f.model_copy(update=update))
     return out
