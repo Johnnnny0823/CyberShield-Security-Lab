@@ -1,0 +1,33 @@
+{
+  "frozen_at": "2026-12-03T03:26:45",
+  "files": {
+    "src/analyzer/v2/routes.py": "951248eb92720b7346f7fb0ad60787fa27dc7895ee2c0b47523d32a888473d6f",
+    "src/analyzer/v2/pyflow.py": "b7024aacf94060b24723529ef5fa4f1ccd16bedbe1e4d0c0442c4b8dd9842973",
+    "src/analyzer/v2/llm.py": "a9af9922ddbcaf8a342b0dfd09c700c15e6b00e7df39fdae14a900aaa80d6802",
+    "src/analyzer/semgrep_runner.py": "811ea0d6f573a25b1f889382a106cc9a32fbd64bac90e3f4cacd1afce503b974",
+    "rules/python_web_security.yaml": "7632405d374f0763da346abe9e3b9f501c95371fc3d533968bfb0aace45010ab",
+    "src/validator/v2/validator.py": "dca22e4aec11e7b64740111db84052878472edc9e95b938a27f3b99e48dfdb47",
+    "src/sandbox/runner.py": "d013fc0c7e3b9413b28aeb02be2cbe753e7e6ee37ea599fdd3c257767ebbcb7e",
+    "sandbox/harness.py": "613ab9b5ed33d279d6caab29a42f573d954dd847b51807ed629da0c55c90ee97",
+    "sandbox/Dockerfile": "61c815b0fd2951752b0d6611c0b65ff28dd423d2e8c7e5c778c5acb8478e2319",
+    "src/fusion/fuse.py": "5d880c81d602ef9b691c81845718b2a1b9371decb40819766d926f0e7f8831ca",
+    "scripts/experiment_v2.py": "4101ae34555aff722a0c41c2f7736a0899d98dd5b43e6b7318710d5be40c6fe8",
+    "scripts/run_llm_v2.py": "fa98e0fb092892d6a1b6f66d47772332c50ccaf22ad684fe4e5c1e0f085ae3bd",
+    "scripts/holdout_v2.py": "bec84d79fb3f56553c73d9b6f56565d97224dfd5f95ea9eb7b7b6e25eb45c59e"
+  },
+  "environment": {
+    "ollama_model": "qwen2.5:7b",
+    "ollama_digest": "845dbda0ea48ed749caafd9e6037047aa19acfcfd82e704d7ca97d631a0b697e",
+    "docker_images": {
+      "cybersc-lab-sandbox:0.1": "sha256:2e0c0f64a5eedbe8f8af9da47136cff20f1b0dd1b75e45a307be052f3fcdd01a",
+      "cybershield-worker:0.1.0": "sha256:d9db4cf0c77a67ed41895da5b32cbbd9921256fa10ca5e4ce7e222b890cb9796"
+    },
+    "python": "3.12.10",
+    "packages": {
+      "fastapi": "0.165.0",
+      "flask": "3.1.3",
+      "scikit-learn": "1.9.1",
+      "capstone": "5.0.7"
+    }
+  }
+}
