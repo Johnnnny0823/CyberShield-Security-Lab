@@ -342,6 +342,12 @@ class ValidatorV2:
         probes = [{"as": priv, **_short(ra)}, {"as": None, **_short(ru)}]
         if _is_error(ra) or _is_error(ru):
             return Verdict(file, anchor, cwe, INCONCLUSIVE, "unauth_equals_auth", "server error", probes)
+        if ra["status"] >= 400:
+            # The policy's privileged identity was itself refused, so there is no authenticated
+            # baseline: two identical refusals would otherwise look like "unauth == auth".
+            return Verdict(file, anchor, cwe, INCONCLUSIVE, "unauth_equals_auth",
+                           "the privileged request was refused; the route uses credentials the policy does not "
+                           "describe", probes)
         sim = _similar(ra["text"], ru["text"])
         if sim >= 0.9 and ra["status"] == ru["status"]:
             return Verdict(file, anchor, cwe, CONFIRMED, "unauth_equals_auth",

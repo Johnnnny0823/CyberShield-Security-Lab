@@ -37,7 +37,7 @@ ALLOWED_CWES = {
     "CWE-327": "broken cipher", "CWE-328": "weak hash", "CWE-916": "weak password hash",
     "CWE-330": "insecure randomness for security values",
 }
-PROMPT_VERSION = "llm-v2.1"
+PROMPT_VERSION = "llm-v2.2"  # v2.2: comments/docstrings stripped from units
 
 SYSTEM = (
     "You are a security code reviewer. You receive one unit of Python web-application code as "
@@ -114,13 +114,48 @@ def _numbered(lines: List[str], start: int, end: int) -> str:
     return "\n".join(f"{i:4d}| {lines[i - 1]}" for i in range(start, end + 1))
 
 
+def strip_comments(text: str) -> str:
+    """Remove comments and docstrings, keeping every line in place (line numbers stay valid).
+
+    Comments and docstrings are untrusted text: they are the easiest place for prompt injection, and in
+    labelled corpora they can leak the answer ("# vulnerable"). The model reviews code, not commentary.
+    """
+    import io
+    import tokenize
+
+    lines = text.splitlines(keepends=True)
+    try:
+        tree = ast.parse(text)
+    except SyntaxError:
+        return text
+    blank = set()
+    for node in ast.walk(tree):
+        if isinstance(node, (ast.Module, ast.FunctionDef, ast.AsyncFunctionDef, ast.ClassDef)) and node.body:
+            first = node.body[0]
+            if isinstance(first, ast.Expr) and isinstance(first.value, ast.Constant) and isinstance(first.value.value, str):
+                blank.update(range(first.lineno, first.end_lineno + 1))
+    cuts = {}
+    for tok in tokenize.generate_tokens(io.StringIO(text).readline):
+        if tok.type == tokenize.COMMENT:
+            cuts[tok.start[0]] = tok.start[1]
+    out = []
+    for i, line in enumerate(lines, start=1):
+        if i in blank:
+            out.append("\n")
+        elif i in cuts:
+            out.append(line[:cuts[i]].rstrip() + "\n")
+        else:
+            out.append(line)
+    return "".join(out)
+
+
 def build_units(path: Path) -> List[Tuple[str, str, Tuple[int, int]]]:
     """(anchor, code_text, (first_line, last_line)) per route, plus one 'module' unit.
 
     A route unit holds the handler, the module-level functions it calls (one level, which covers
     helpers and auth dependencies), and the module's imports for context.
     """
-    text = path.read_text(encoding="utf-8")
+    text = strip_comments(path.read_text(encoding="utf-8"))
     lines = text.splitlines()
     tree = ast.parse(text)
     routes = discover_routes(tree)

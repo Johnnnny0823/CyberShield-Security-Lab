@@ -111,6 +111,8 @@ def run(ds: Path):
         "fix_validation": {k: sum(1 for p in fixes if p["verdict"] == k)
                            for k in ("Fix Validated", "Fix Failed", "Fix Inconclusive")},
         "fused": [x.__dict__ for x in fused],
+        "verdicts": [{"file": v.file, "anchor": v.anchor, "cwe": v.cwe, "verdict": v.verdict, "oracle": v.oracle,
+                      "evidence": v.evidence, "patch": v.patch} for v in verdicts],
     }
 
 

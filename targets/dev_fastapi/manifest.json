@@ -12,6 +12,7 @@
     "identity_header": "X-User",
     "session_cookie": "session_user",
     "users": ["alice", "bob"],
+    "privileged_user": "admin",
     "protected_routes": ["POST /api/admin/promote"],
     "owned_resources": {
       "GET /api/docs/{doc_id}": {"param": "doc_id", "owners": {"alice": "101", "bob": "102"}}

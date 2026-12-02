@@ -1,0 +1,1 @@
+{"model": "qwen2.5:7b", "created_at": "2026-12-02T19:08:19.324211691Z", "message": {"role": "assistant", "content": "{\"findings\": []}"}, "done": true, "done_reason": "stop", "total_duration": 2276016967, "load_duration": 167611687, "prompt_eval_count": 624, "prompt_eval_duration": 1018366387, "eval_count": 7, "eval_duration": 812432897, "_wall_seconds": 2.17}

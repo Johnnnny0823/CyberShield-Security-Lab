@@ -1,0 +1,923 @@
+{
+  "dataset": "holdout_v1",
+  "model": "qwen2.5:7b",
+  "prompt_version": "llm-v2.1",
+  "options": {
+    "temperature": 0,
+    "seed": 7,
+    "num_ctx": 4096
+  },
+  "wall_seconds": 907.3,
+  "units": [
+    {
+      "file": "shop_api.py",
+      "anchor": "GET /shop/search",
+      "findings": [
+        {
+          "file": "shop_api.py",
+          "anchor": "GET /shop/search",
+          "cwe": "CWE-89",
+          "line": 37,
+          "confidence": "high",
+          "evidence": "\"SELECT id, name FROM products WHERE visible = 1 AND name LIKE '%\" + q + \"%'\"",
+          "source": "q",
+          "sink": "SQL injection point",
+          "trust_boundary": "/shop/search handler",
+          "preconditions": "An attacker can provide a malicious value for q parameter.",
+          "uncertainty": "None of the helpers or decorators provided in the snippet are shown to be vulnerable. The only SQL query is on line 37.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 581,
+      "output_tokens": 146,
+      "seconds": 27.86,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api.py",
+      "anchor": "GET /shop/file",
+      "findings": [
+        {
+          "file": "shop_api.py",
+          "anchor": "GET /shop/file",
+          "cwe": "CWE-22",
+          "line": 46,
+          "confidence": "high",
+          "evidence": "'target = DATA / name'",
+          "source": "name",
+          "sink": "path traversal vulnerability",
+          "trust_boundary": "/shop/file handler",
+          "preconditions": "An attacker can provide a path that attempts to access files outside the intended directory.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 573,
+      "output_tokens": 111,
+      "seconds": 20.67,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api.py",
+      "anchor": "GET /shop/download-link",
+      "findings": [
+        {
+          "file": "shop_api.py",
+          "anchor": "GET /shop/download-link",
+          "cwe": "CWE-798",
+          "line": 55,
+          "confidence": "high",
+          "evidence": "'origin + \"/shop/file?\" + urlencode({\\'name\\': \\'readme.txt\\'})'",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "Request headers -> Response content",
+          "preconditions": "An attacker can manipulate the request's Host header.",
+          "uncertainty": "The code does not show how the 'name' parameter is derived, but hard-coding it to 'readme.txt' suggests a potential issue.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 548,
+      "output_tokens": 153,
+      "seconds": 27.65,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api.py",
+      "anchor": "GET /shop/orders/{order_id}",
+      "findings": [
+        {
+          "file": "shop_api.py",
+          "anchor": "GET /shop/orders/{order_id}",
+          "cwe": "CWE-862",
+          "line": 62,
+          "confidence": "high",
+          "evidence": "row = db.execute('SELECT id, owner, item FROM orders WHERE id = ?', (order_id,)).fetchone()",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between the order_id parameter and the database query execution",
+          "preconditions": "An attacker needs to provide a malicious `order_id`.",
+          "uncertainty": "The `db` object is not shown and may be vulnerable to SQL injection if it's not parameterized correctly.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 654,
+      "output_tokens": 155,
+      "seconds": 28.79,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api.py",
+      "anchor": "POST /shop/admin/promotion",
+      "findings": [
+        {
+          "file": "shop_api.py",
+          "anchor": "POST /shop/admin/promotion",
+          "cwe": "CWE-306",
+          "line": 69,
+          "confidence": "high",
+          "evidence": "@app.post('/shop/admin/promotion')\ndef enable_promotion():",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "/shop/admin/promotion",
+          "preconditions": "An attacker needs to send a POST request to /shop/admin/promotion.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 521,
+      "output_tokens": 121,
+      "seconds": 21.77,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api.py",
+      "anchor": "GET /shop/profile",
+      "findings": [
+        {
+          "file": "shop_api.py",
+          "anchor": "GET /shop/profile",
+          "cwe": "CWE-328",
+          "line": 79,
+          "confidence": "high",
+          "evidence": "'billing_reference': user + '-billing-private'",
+          "source": "n/a",
+          "sink": "string formatting",
+          "trust_boundary": "between the profile handler and the database",
+          "preconditions": "User must be authenticated but not checked against any password or session validity.",
+          "uncertainty": "The hash function used for 'user' is not provided, and it's unclear if a strong hashing algorithm was employed.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 562,
+      "output_tokens": 138,
+      "seconds": 25.94,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "shop_api.py",
+          "anchor": "module",
+          "cwe": "CWE-798",
+          "line": 11,
+          "confidence": "high",
+          "evidence": "'allow_origin_regex=r'.*'' and 'allow_credentials=True'",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "'app.add_middleware(CORSMiddleware,...)",
+          "preconditions": "An attacker can send a request from any origin.",
+          "uncertainty": "The exact origins of the requests are not verified, which could allow any origin to make authenticated requests.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 771,
+      "output_tokens": 136,
+      "seconds": 29.31,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api_fixed.py",
+      "anchor": "GET /shop/search",
+      "findings": [
+        {
+          "file": "shop_api_fixed.py",
+          "anchor": "GET /shop/search",
+          "cwe": "CWE-89",
+          "line": 38,
+          "confidence": "high",
+          "evidence": "sql = 'SELECT id, name FROM products WHERE visible = 1 AND name LIKE ?'",
+          "source": "q",
+          "sink": "db.execute(sql, ('%' + q + '%',))",
+          "trust_boundary": "/shop/search handler",
+          "preconditions": "An attacker needs to provide a malicious search term.",
+          "uncertainty": "None of the provided helpers or decorators are shown to handle the query parameter securely.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 585,
+      "output_tokens": 140,
+      "seconds": 29.3,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api_fixed.py",
+      "anchor": "GET /shop/file",
+      "findings": [
+        {
+          "file": "shop_api_fixed.py",
+          "anchor": "GET /shop/file",
+          "cwe": "CWE-22",
+          "line": 45,
+          "confidence": "high",
+          "evidence": "'target = (DATA / name).resolve()'",
+          "source": "name",
+          "sink": "os.path.join and os.path.resolve",
+          "trust_boundary": "/shop/file handler",
+          "preconditions": "Attacker provides a path traversal string for the `name` parameter.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 629,
+      "output_tokens": 117,
+      "seconds": 23.47,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api_fixed.py",
+      "anchor": "GET /shop/download-link",
+      "findings": [
+        {
+          "file": "shop_api_fixed.py",
+          "anchor": "GET /shop/download-link",
+          "cwe": "CWE-798",
+          "line": 59,
+          "confidence": "high",
+          "evidence": "'origin + \"/shop/file?\" + urlencode({\"name\": \"readme.txt\"})'",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "n/a",
+          "preconditions": "An attacker needs to be able to control the 'origin' variable or manipulate the URL.",
+          "uncertainty": "The code does not show how the 'origin' variable is set, but it is hardcoded in this snippet. There's no dynamic input from an untrusted source.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 540,
+      "output_tokens": 158,
+      "seconds": 26.93,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api_fixed.py",
+      "anchor": "GET /shop/orders/{order_id}",
+      "findings": [
+        {
+          "file": "shop_api_fixed.py",
+          "anchor": "GET /shop/orders/{order_id}",
+          "cwe": "CWE-862",
+          "line": 69,
+          "confidence": "high",
+          "evidence": "if row['owner'] != user:",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between the order owner and the user making the request",
+          "preconditions": "The attacker must be able to manipulate the `order_id` parameter.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 691,
+      "output_tokens": 116,
+      "seconds": 20.73,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api_fixed.py",
+      "anchor": "POST /shop/admin/promotion",
+      "findings": [
+        {
+          "file": "shop_api_fixed.py",
+          "anchor": "POST /shop/admin/promotion",
+          "cwe": "CWE-862",
+          "line": 78,
+          "confidence": "medium",
+          "evidence": "'promotion' is not defined and could be manipulated by the attacker.",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The exact source of 'promotion' is unclear, but it appears to come from an untrusted source.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 624,
+      "output_tokens": 89,
+      "seconds": 16.96,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api_fixed.py",
+      "anchor": "GET /shop/profile",
+      "findings": [
+        {
+          "file": "shop_api_fixed.py",
+          "anchor": "GET /shop/profile",
+          "cwe": "CWE-328",
+          "line": 87,
+          "confidence": "high",
+          "evidence": "'billing_reference': user + '-billing-private'",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between the profile handler and the database",
+          "preconditions": "An attacker needs to have a session cookie with an existing user ID.",
+          "uncertainty": "The hash function used for 'user' is not provided, and it's unclear if a strong hashing algorithm was employed.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 562,
+      "output_tokens": 138,
+      "seconds": 26.87,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "shop_api_fixed.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "shop_api_fixed.py",
+          "anchor": "module",
+          "cwe": "CWE-798",
+          "line": 11,
+          "confidence": "low",
+          "evidence": "'allow_origins=['https://portal.example.test'], allow_credentials=True, allow_methods=['GET'], allow_headers=['X-User']'",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The code does not provide the full CORS configuration. It is possible that other origins are allowed by default or through additional configurations not shown here.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 775,
+      "output_tokens": 110,
+      "seconds": 20.48,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app.py",
+      "anchor": "GET /notes/search",
+      "findings": [
+        {
+          "file": "notes_app.py",
+          "anchor": "GET /notes/search",
+          "cwe": "CWE-89",
+          "line": 39,
+          "confidence": "high",
+          "evidence": "statement = \"SELECT id, title, body FROM notes WHERE owner = '%s' AND title LIKE '%%%s%%'\" % (owner, phrase)",
+          "source": "request.args.get('term', '')",
+          "sink": "SQL query construction",
+          "trust_boundary": "between search_notes() and database access",
+          "preconditions": "An attacker must be able to send a GET request with the 'term' parameter.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 659,
+      "output_tokens": 145,
+      "seconds": 25.43,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app.py",
+      "anchor": "GET /notes/export",
+      "findings": [
+        {
+          "file": "notes_app.py",
+          "anchor": "GET /notes/export",
+          "cwe": "CWE-22",
+          "line": 49,
+          "confidence": "high",
+          "evidence": "'filename' = request.args.get('filename', 'welcome.txt')",
+          "source": "request.args['filename']",
+          "sink": "(DATA / filename).read_text(encoding='utf-8')",
+          "trust_boundary": "between client and server",
+          "preconditions": "Attacker provides a malicious path in the 'filename' parameter.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 561,
+      "output_tokens": 130,
+      "seconds": 27.97,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app.py",
+      "anchor": "GET /notes/{note_id}",
+      "findings": [
+        {
+          "file": "notes_app.py",
+          "anchor": "GET /notes/{note_id}",
+          "cwe": "CWE-862",
+          "line": 57,
+          "confidence": "high",
+          "evidence": "'/notes/{note_id}'.replace('{note_id}', '<int:note_id>')",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "/notes/{note_id}",
+          "preconditions": "The user must be authenticated.",
+          "uncertainty": "The `USERS` dictionary is not shown, but the check for user presence in `current_identity()` suggests that this route does require authentication. However, without seeing the full implementation of `USERS`, we cannot be certain if there's a vulnerability here.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "notes_app.py",
+          "anchor": "GET /notes/{note_id}",
+          "cwe": "CWE-22",
+          "line": 60,
+          "confidence": "medium",
+          "evidence": "'SELECT * FROM notes WHERE id = ?', (note_id,)",
+          "source": "note_id",
+          "sink": "SQL query execution",
+          "trust_boundary": "database query",
+          "preconditions": "The `note_id` parameter is not validated against a known set of valid IDs.",
+          "uncertainty": "While the parameter binding is used to prevent SQL injection, it's unclear if `note_id` could be manipulated in a way that allows path traversal or other forms of directory traversal. The `Path` import suggests potential for misuse.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 621,
+      "output_tokens": 315,
+      "seconds": 53.7,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app.py",
+      "anchor": "POST /notes/{note_id}/title",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 700,
+      "output_tokens": 7,
+      "seconds": 3.02,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app.py",
+      "anchor": "POST /notes/admin/publish",
+      "findings": [
+        {
+          "file": "notes_app.py",
+          "anchor": "POST /notes/admin/publish",
+          "cwe": "CWE-306",
+          "line": 86,
+          "confidence": "high",
+          "evidence": "UPDATE settings SET value = 'true' WHERE name = 'published'",
+          "source": "n/a",
+          "sink": "database update query",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to send a POST request to /notes/admin/publish.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 522,
+      "output_tokens": 121,
+      "seconds": 23.0,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app.py",
+      "anchor": "POST /notes/maintenance",
+      "findings": [
+        {
+          "file": "notes_app.py",
+          "anchor": "POST /notes/maintenance",
+          "cwe": "CWE-306",
+          "line": 96,
+          "confidence": "high",
+          "evidence": "count = connection.execute('SELECT COUNT(*) FROM notes').fetchone()[0]",
+          "source": "request (not directly, but the handler is accessible to unauthorized users)",
+          "sink": "database query execution",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to send a request with an X-Maintenance-Key header that matches MAINTENANCE_KEY.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 574,
+      "output_tokens": 141,
+      "seconds": 25.04,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app.py",
+      "anchor": "module",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 749,
+      "output_tokens": 7,
+      "seconds": 2.47,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app_fixed.py",
+      "anchor": "GET /notes/search",
+      "findings": [
+        {
+          "file": "notes_app_fixed.py",
+          "anchor": "GET /notes/search",
+          "cwe": "CWE-862",
+          "line": 39,
+          "confidence": "high",
+          "evidence": "statement = 'SELECT id, title, body FROM notes WHERE owner = ? AND title LIKE ?'",
+          "source": "n/a",
+          "sink": "statement = 'SELECT id, title, body FROM notes WHERE owner = ? AND title LIKE ?'",
+          "trust_boundary": "between client and server",
+          "preconditions": "The attacker must be able to send a request with a manipulated `owner` value.",
+          "uncertainty": "The `owner` variable is derived from the request headers and not directly from the database. However, it's unclear if the `notes` table enforces a foreign key relationship with the `users` table.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 657,
+      "output_tokens": 184,
+      "seconds": 35.34,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app_fixed.py",
+      "anchor": "GET /notes/export",
+      "findings": [
+        {
+          "file": "notes_app_fixed.py",
+          "anchor": "GET /notes/export",
+          "cwe": "CWE-22",
+          "line": 49,
+          "confidence": "high",
+          "evidence": "'filename' = request.args.get('filename', 'welcome.txt')",
+          "source": "request.args['filename']",
+          "sink": "(root / filename).resolve()",
+          "trust_boundary": "/DATA",
+          "preconditions": "Attacker provides a path that is not relative to the root directory.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 611,
+      "output_tokens": 122,
+      "seconds": 27.8,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app_fixed.py",
+      "anchor": "GET /notes/{note_id}",
+      "findings": [
+        {
+          "file": "notes_app_fixed.py",
+          "anchor": "GET /notes/{note_id}",
+          "cwe": "CWE-862",
+          "line": 61,
+          "confidence": "high",
+          "evidence": "'/notes/{note_id}'.replace('{note_id}', '<int:note_id>')",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to provide a note_id in the URL.",
+          "uncertainty": "The route definition does not explicitly validate the note_id parameter, but the use of <int:note_id> in the decorator suggests that it is intended to be an integer. However, we cannot verify if this validation is enforced.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 628,
+      "output_tokens": 164,
+      "seconds": 36.05,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app_fixed.py",
+      "anchor": "POST /notes/{note_id}/title",
+      "findings": [
+        {
+          "file": "notes_app_fixed.py",
+          "anchor": "POST /notes/{note_id}/title",
+          "cwe": "CWE-862",
+          "line": 80,
+          "confidence": "high",
+          "evidence": "if record['owner'] != owner:",
+          "source": "request.headers.get('Origin')",
+          "sink": "abort(403)",
+          "trust_boundary": "between client and server",
+          "preconditions": "User must be authenticated, have a valid session cookie, and the origin header must match the expected value.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 733,
+      "output_tokens": 124,
+      "seconds": 23.71,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app_fixed.py",
+      "anchor": "POST /notes/admin/publish",
+      "findings": [
+        {
+          "file": "notes_app_fixed.py",
+          "anchor": "POST /notes/admin/publish",
+          "cwe": "CWE-306",
+          "line": 94,
+          "confidence": "medium",
+          "evidence": "if current_identity() != 'alice':",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The USERS dictionary is not shown, so it's unclear if other users are allowed. If only 'alice' is allowed, this check is effective.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 607,
+      "output_tokens": 94,
+      "seconds": 17.96,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app_fixed.py",
+      "anchor": "POST /notes/maintenance",
+      "findings": [
+        {
+          "file": "notes_app_fixed.py",
+          "anchor": "POST /notes/maintenance",
+          "cwe": "CWE-306",
+          "line": 104,
+          "confidence": "high",
+          "evidence": "count = connection.execute('SELECT COUNT(*) FROM notes').fetchone()[0]",
+          "source": "n/a",
+          "sink": "database query execution",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to send a request with an X-Maintenance-Key header that matches the MAINTENANCE_KEY.",
+          "uncertainty": "The code does not show how the database connection is established, so we cannot verify if it uses parameter binding or other defenses against SQL injection.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 574,
+      "output_tokens": 157,
+      "seconds": 29.65,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "notes_app_fixed.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "notes_app_fixed.py",
+          "anchor": "module",
+          "cwe": "CWE-916",
+          "line": 11,
+          "confidence": "high",
+          "evidence": "MAINTENANCE_KEY = os.environ.get('NOTES_MAINTENANCE_KEY', secrets.token_urlsafe(32))",
+          "source": "os.environ.get",
+          "sink": "n/a",
+          "trust_boundary": "environment variable",
+          "preconditions": "An attacker with access to the environment where this application is deployed can set or modify the 'NOTES_MAINTENANCE_KEY' environment variable.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "notes_app_fixed.py",
+          "anchor": "module",
+          "cwe": "CWE-328",
+          "line": 16,
+          "confidence": "high",
+          "evidence": "(DATA / filename).write_text(text, encoding='utf-8')",
+          "source": "text",
+          "sink": "file.write",
+          "trust_boundary": "local filesystem",
+          "preconditions": "An attacker can manipulate the 'filename' and 'text' values to include malicious content.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 764,
+      "output_tokens": 256,
+      "seconds": 44.23,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "admin_tools.py",
+      "anchor": "GET /admin/search",
+      "findings": [
+        {
+          "file": "admin_tools.py",
+          "anchor": "GET /admin/search",
+          "cwe": "CWE-22",
+          "line": 37,
+          "confidence": "high",
+          "evidence": "sql = f'SELECT id, owner, label FROM {selected} WHERE owner = ? AND label LIKE ?'",
+          "source": "n/a",
+          "sink": "sql injection vulnerability",
+          "trust_boundary": "between client and server",
+          "preconditions": "The 'table' parameter must be manipulated to include malicious input.",
+          "uncertainty": "None of the parameters are directly controlled by the attacker, but the table name is used in a SQL query without proper validation.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 676,
+      "output_tokens": 150,
+      "seconds": 27.32,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "admin_tools.py",
+      "anchor": "GET /admin/manual",
+      "findings": [
+        {
+          "file": "admin_tools.py",
+          "anchor": "GET /admin/manual",
+          "cwe": "CWE-22",
+          "line": 44,
+          "confidence": "high",
+          "evidence": "(DATA / path).resolve()",
+          "source": "path",
+          "sink": "destination.read_text(encoding='utf-8')",
+          "trust_boundary": "/admin/manual",
+          "preconditions": "An attacker can provide a crafted 'path' parameter.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 565,
+      "output_tokens": 112,
+      "seconds": 19.18,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "admin_tools.py",
+      "anchor": "GET /admin/link",
+      "findings": [
+        {
+          "file": "admin_tools.py",
+          "anchor": "GET /admin/link",
+          "cwe": "CWE-798",
+          "line": 53,
+          "confidence": "high",
+          "evidence": "'Host' header is used to build links without validation.",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The code does not show how the 'PUBLIC_API_LABEL' is defined or used, but using untrusted data from headers for constructing URLs can lead to security issues.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 525,
+      "output_tokens": 99,
+      "seconds": 16.74,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "admin_tools.py",
+      "anchor": "POST /admin/reindex",
+      "findings": [
+        {
+          "file": "admin_tools.py",
+          "anchor": "POST /admin/reindex",
+          "cwe": "CWE-862",
+          "line": 61,
+          "confidence": "high",
+          "evidence": "index_state['generation'] += 1",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to send a POST request to /admin/reindex with the correct authentication header.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 600,
+      "output_tokens": 119,
+      "seconds": 19.17,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "admin_tools.py",
+      "anchor": "GET /admin/records/{record_id}",
+      "findings": [
+        {
+          "file": "admin_tools.py",
+          "anchor": "GET /admin/records/{record_id}",
+          "cwe": "CWE-862",
+          "line": 68,
+          "confidence": "high",
+          "evidence": "result = store.execute('SELECT * FROM records WHERE id = ? AND owner = ?', (record_id, user)).fetchone()",
+          "source": "record_id",
+          "sink": "database query execution",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to provide a record_id that is not owned by the authenticated user.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 634,
+      "output_tokens": 136,
+      "seconds": 48.74,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "admin_tools.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "admin_tools.py",
+          "anchor": "module",
+          "cwe": "CWE-798",
+          "line": 8,
+          "confidence": "low",
+          "evidence": "'allow_origins=['https://portal.example.test']",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The actual origins allowed are hard-coded and not dynamic. However, the code does not show how these origins are validated or if they come from a trusted source.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "admin_tools.py",
+          "anchor": "module",
+          "cwe": "CWE-327",
+          "line": 10,
+          "confidence": "high",
+          "evidence": "'PUBLIC_API_LABEL = 'admin-tools-public-demo-key'",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The code does not show how this key is generated or if it is stored securely. Hard-coded keys can be a security risk.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "admin_tools.py",
+          "anchor": "module",
+          "cwe": "CWE-352",
+          "line": 8,
+          "confidence": "medium",
+          "evidence": "'allow_credentials=True'",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The code allows credentials to be sent with cross-origin requests. If the origins are not properly validated, this could lead to CSRF attacks.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 709,
+      "output_tokens": 252,
+      "seconds": 52.32,
+      "cached": false,
+      "error": null
+    }
+  ]
+}

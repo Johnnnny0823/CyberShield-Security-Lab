@@ -1,0 +1,956 @@
+{
+  "dataset": "idioms_v2",
+  "model": "qwen2.5:7b",
+  "prompt_version": "llm-v2.1",
+  "options": {
+    "temperature": 0,
+    "seed": 7,
+    "num_ctx": 4096
+  },
+  "wall_seconds": 818.6,
+  "units": [
+    {
+      "file": "fa_injection.py",
+      "anchor": "GET /inj/sql/format",
+      "findings": [
+        {
+          "file": "fa_injection.py",
+          "anchor": "GET /inj/sql/format",
+          "cwe": "CWE-89",
+          "line": 31,
+          "confidence": "high",
+          "evidence": "\"SELECT id, name FROM items ",
+          "source": "term",
+          "sink": "SQL query construction and execution",
+          "trust_boundary": "",
+          "preconditions": "An attacker provides a malicious term as input to the API endpoint /sql/format. The term is directly used in SQL query without proper sanitization or parameter binding.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 593,
+      "output_tokens": 119,
+      "seconds": 23.35,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "GET /inj/sql/percent",
+      "findings": [
+        {
+          "file": "fa_injection.py",
+          "anchor": "GET /inj/sql/percent",
+          "cwe": "CWE-89",
+          "line": 38,
+          "confidence": "high",
+          "evidence": "\"SELECT id FROM items WHERE hidden = 0 AND name = '%s'",
+          "source": "request.query_params.get('q', '')",
+          "sink": "cur.execute(...)",
+          "trust_boundary": "between request and database execution",
+          "preconditions": "An attacker provides a malicious query parameter 'q'.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 570,
+      "output_tokens": 123,
+      "seconds": 25.22,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "GET /inj/sql/params",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 562,
+      "output_tokens": 7,
+      "seconds": 2.11,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "GET /inj/sql/sort",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 579,
+      "output_tokens": 7,
+      "seconds": 1.97,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "GET /inj/sql/int",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 563,
+      "output_tokens": 7,
+      "seconds": 1.95,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "GET /inj/file/open",
+      "findings": [
+        {
+          "file": "fa_injection.py",
+          "anchor": "GET /inj/file/open",
+          "cwe": "CWE-22",
+          "line": 60,
+          "confidence": "high",
+          "evidence": "\"with open(os.path.join(BASE, name), encoding=\"utf-8\") as fh\"",
+          "source": "name",
+          "sink": "open file with potentially malicious path",
+          "trust_boundary": "between user input and file system",
+          "preconditions": "User can provide the `name` parameter.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 547,
+      "output_tokens": 122,
+      "seconds": 21.56,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "GET /inj/file/helper",
+      "findings": [
+        {
+          "file": "fa_injection.py",
+          "anchor": "GET /inj/file/helper",
+          "cwe": "CWE-22",
+          "line": 69,
+          "confidence": "high",
+          "evidence": "\"rel: str = \"hello.txt\"",
+          "source": "rel",
+          "sink": "load_text(rel)",
+          "trust_boundary": "/file/helper",
+          "preconditions": "An attacker can provide a malicious path via the 'rel' parameter.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 553,
+      "output_tokens": 110,
+      "seconds": 22.09,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "GET /inj/file/contained",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 565,
+      "output_tokens": 7,
+      "seconds": 2.21,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "GET /inj/file/basename",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 530,
+      "output_tokens": 7,
+      "seconds": 1.8,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "GET /inj/xss/echo",
+      "findings": [
+        {
+          "file": "fa_injection.py",
+          "anchor": "GET /inj/xss/echo",
+          "cwe": "CWE-79",
+          "line": 88,
+          "confidence": "high",
+          "evidence": "<p>{msg}</p>",
+          "source": "msg",
+          "sink": "HTML response content",
+          "trust_boundary": "",
+          "preconditions": "An attacker can provide a malicious msg parameter value.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 533,
+      "output_tokens": 92,
+      "seconds": 18.44,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "GET /inj/xss/escaped",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 527,
+      "output_tokens": 7,
+      "seconds": 1.89,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "POST /inj/link/reset",
+      "findings": [
+        {
+          "file": "fa_injection.py",
+          "anchor": "POST /inj/link/reset",
+          "cwe": "CWE-644",
+          "line": 98,
+          "confidence": "high",
+          "evidence": "\"{request.base_url}\"",
+          "source": "request.base_url",
+          "sink": "constructed URL",
+          "trust_boundary": "between client and server",
+          "preconditions": "Attacker can send a POST request to the /link/reset endpoint with an email parameter.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 535,
+      "output_tokens": 116,
+      "seconds": 20.95,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "POST /inj/link/canonical",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 529,
+      "output_tokens": 7,
+      "seconds": 1.95,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_injection.py",
+      "anchor": "module",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 664,
+      "output_tokens": 7,
+      "seconds": 2.7,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "GET /fl/sql/values",
+      "findings": [
+        {
+          "file": "fl_injection.py",
+          "anchor": "GET /fl/sql/values",
+          "cwe": "CWE-89",
+          "line": 25,
+          "confidence": "high",
+          "evidence": "\"SELECT id FROM posts WHERE draft = 0 AND title = '",
+          "source": "args.get('title', '')",
+          "sink": "sql injection via string concatenation",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker can provide a malicious 'title' parameter.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 568,
+      "output_tokens": 121,
+      "seconds": 25.37,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "GET /fl/sql/named",
+      "findings": [
+        {
+          "file": "fl_injection.py",
+          "anchor": "GET /fl/sql/named",
+          "cwe": "CWE-89",
+          "line": 32,
+          "confidence": "high",
+          "evidence": "title = request.args.get(\"title\", \"\")\nrows = conn.execute(\"SELECT id FROM posts WHERE draft = 0 AND title = :t\", {\"t\": title}).fetchall()",
+          "source": "request.args.get('title', '')",
+          "sink": "conn.execute(...)",
+          "trust_boundary": "/sql/named route handler",
+          "preconditions": "An attacker can provide a malicious 'title' parameter.",
+          "uncertainty": "None of the provided context indicates that `conn` is a parameterized connection or that it uses an escape mechanism for SQL queries. If not, this could lead to SQL injection.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 555,
+      "output_tokens": 183,
+      "seconds": 34.03,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "GET /fl/sql/regex",
+      "findings": [
+        {
+          "file": "fl_injection.py",
+          "anchor": "GET /fl/sql/regex",
+          "cwe": "CWE-89",
+          "line": 41,
+          "confidence": "high",
+          "evidence": "conn.execute(f\"SELECT id FROM posts WHERE draft = 0 AND title = '{title}'\")",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "None of the provided context indicates that `SAFE_NAME.fullmatch(title)` is a secure regex pattern, and the SQL query is still vulnerable to injection.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 568,
+      "output_tokens": 105,
+      "seconds": 23.25,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "GET /fl/file/send",
+      "findings": [
+        {
+          "file": "fl_injection.py",
+          "anchor": "GET /fl/file/send",
+          "cwe": "CWE-22",
+          "line": 47,
+          "confidence": "high",
+          "evidence": "\"os.path.join(FILES, get(\"f\", \"doc.txt\"))\"",
+          "source": "get(\"f\", \"doc.txt\")",
+          "sink": "os.path.join(FILES, ...)",
+          "trust_boundary": "",
+          "preconditions": "An attacker can provide a path in the 'f' parameter to potentially access files outside of the intended directory structure. The FILES constant is not shown but should be assumed to be user-controllab",
+          "uncertainty": "None of the provided context indicates that FILES is a secure path or that it is not user-controllable. The default value for 'f' is also hard-coded and does not mitigate the risk.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 536,
+      "output_tokens": 199,
+      "seconds": 38.21,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "GET /fl/file/from-dir",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 521,
+      "output_tokens": 7,
+      "seconds": 2.2,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "GET /fl/file/commonpath",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 574,
+      "output_tokens": 7,
+      "seconds": 2.31,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "GET /fl/xss/hello",
+      "findings": [
+        {
+          "file": "fl_injection.py",
+          "anchor": "GET /fl/xss/hello",
+          "cwe": "CWE-79",
+          "line": 66,
+          "confidence": "high",
+          "evidence": "\"<h1>Hello {name}</h1>\"                                             # VULN CWE-79 Flask str response",
+          "source": "request.args.get('name', 'guest')",
+          "sink": "f-string in return statement",
+          "trust_boundary": "between client and server",
+          "preconditions": "",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 541,
+      "output_tokens": 115,
+      "seconds": 30.92,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "GET /fl/xss/safe",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 534,
+      "output_tokens": 7,
+      "seconds": 2.65,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "GET /fl/xss/json",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 520,
+      "output_tokens": 7,
+      "seconds": 2.12,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "POST /fl/link/confirm",
+      "findings": [
+        {
+          "file": "fl_injection.py",
+          "anchor": "POST /fl/link/confirm",
+          "cwe": "CWE-644",
+          "line": 82,
+          "confidence": "high",
+          "evidence": "\"return jsonify(url=request.host_url + \"confirm\")\"",
+          "source": "request.host_url",
+          "sink": "url construction and return",
+          "trust_boundary": "application boundary",
+          "preconditions": "An attacker can send a POST request to the /link/confirm endpoint.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 523,
+      "output_tokens": 118,
+      "seconds": 30.84,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "POST /fl/link/allowlisted",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 565,
+      "output_tokens": 7,
+      "seconds": 2.52,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_injection.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "fl_injection.py",
+          "anchor": "module",
+          "cwe": "CWE-79",
+          "line": 96,
+          "confidence": "medium",
+          "evidence": "app.register_blueprint(bp)",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between application and blueprint",
+          "preconditions": "An attacker must be able to trigger a route in the blueprint.",
+          "uncertainty": "The code does not show how the blueprint is used, so we cannot verify if there are any unsafe routes registered.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "fl_injection.py",
+          "anchor": "module",
+          "cwe": "CWE-352",
+          "line": 85,
+          "confidence": "medium",
+          "evidence": "ALLOWED_HOSTS = {\"localhost\", \"app.example.test\"}",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between application and client",
+          "preconditions": "An attacker must be able to send requests from an allowed host.",
+          "uncertainty": "The code does not show how the ALLOWED_HOSTS are used, so we cannot verify if there is a cross-site request forgery vulnerability.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 694,
+      "output_tokens": 262,
+      "seconds": 66.24,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access.py",
+      "anchor": "GET /acc/invoices/{invoice_id}",
+      "findings": [
+        {
+          "file": "fa_access.py",
+          "anchor": "GET /acc/invoices/{invoice_id}",
+          "cwe": "CWE-862",
+          "line": 32,
+          "confidence": "high",
+          "evidence": "# VULN CWE-862 no owner check",
+          "source": "invoice_id: str",
+          "sink": "return inv",
+          "trust_boundary": "/acc/invoices/{invoice_id}",
+          "preconditions": "User is authenticated but not checked to own the invoice.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 619,
+      "output_tokens": 115,
+      "seconds": 33.06,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access.py",
+      "anchor": "POST /acc/admin/maintenance",
+      "findings": [
+        {
+          "file": "fa_access.py",
+          "anchor": "POST /acc/admin/maintenance",
+          "cwe": "CWE-306",
+          "line": 37,
+          "confidence": "high",
+          "evidence": "@app.post(\"/acc/admin/maintenance\")\nFLAGS[\"maintenance\"] = True",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "/acc/admin/maintenance",
+          "preconditions": "An attacker needs to send a POST request to /acc/admin/maintenance.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 513,
+      "output_tokens": 122,
+      "seconds": 56.09,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access.py",
+      "anchor": "POST /acc/profile/email",
+      "findings": [
+        {
+          "file": "fa_access.py",
+          "anchor": "POST /acc/profile/email",
+          "cwe": "CWE-352",
+          "line": 45,
+          "confidence": "high",
+          "evidence": "\"cookie, no token\"",
+          "source": "Cookie(default=\"\")",
+          "sink": "return statement",
+          "trust_boundary": "between client and server",
+          "preconditions": "Attacker needs to send a request with a session cookie.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 556,
+      "output_tokens": 110,
+      "seconds": 24.79,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access.py",
+      "anchor": "POST /acc/register",
+      "findings": [
+        {
+          "file": "fa_access.py",
+          "anchor": "POST /acc/register",
+          "cwe": "CWE-328",
+          "line": 50,
+          "confidence": "high",
+          "evidence": "hashlib.md5(password.encode()).hexdigest()",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The salt used in the hashing process is not visible, which could affect the security of the hash.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 528,
+      "output_tokens": 85,
+      "seconds": 20.26,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access.py",
+      "anchor": "POST /acc/reset-token",
+      "findings": [
+        {
+          "file": "fa_access.py",
+          "anchor": "POST /acc/reset-token",
+          "cwe": "CWE-330",
+          "line": 56,
+          "confidence": "high",
+          "evidence": "\"reset_code = ''.join(random.choice(string.digits) for _ in range(6))\"",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The randomness of the token is not verified, and it could be predictable or weak.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 639,
+      "output_tokens": 91,
+      "seconds": 23.06,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "fa_access.py",
+          "anchor": "module",
+          "cwe": "CWE-798",
+          "line": 10,
+          "confidence": "high",
+          "evidence": "allow_origin_regex=r\"https://.*\"",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "client -> server",
+          "preconditions": "An attacker can send requests from any HTTPS domain.",
+          "uncertainty": "none",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 635,
+      "output_tokens": 108,
+      "seconds": 20.91,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access_safe.py",
+      "anchor": "GET /acc/invoices/{invoice_id}",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 618,
+      "output_tokens": 7,
+      "seconds": 2.11,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access_safe.py",
+      "anchor": "POST /acc/admin/maintenance",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 569,
+      "output_tokens": 7,
+      "seconds": 2.01,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access_safe.py",
+      "anchor": "POST /acc/profile/email",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 618,
+      "output_tokens": 7,
+      "seconds": 1.86,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access_safe.py",
+      "anchor": "POST /acc/register",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 558,
+      "output_tokens": 7,
+      "seconds": 1.81,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access_safe.py",
+      "anchor": "POST /acc/reset-token",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 597,
+      "output_tokens": 7,
+      "seconds": 2.41,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fa_access_safe.py",
+      "anchor": "module",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 619,
+      "output_tokens": 7,
+      "seconds": 2.13,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_access.py",
+      "anchor": "GET /fla/tickets/{tid}",
+      "findings": [
+        {
+          "file": "fl_access.py",
+          "anchor": "GET /fla/tickets/{tid}",
+          "cwe": "CWE-862",
+          "line": 31,
+          "confidence": "high",
+          "evidence": "t = TICKETS.get(tid) or abort(404)",
+          "source": "tid",
+          "sink": "TICKETS.get(tid)",
+          "trust_boundary": "/fla/tickets/<tid>",
+          "preconditions": "An attacker needs to provide a ticket ID in the URL.",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 639,
+      "output_tokens": 118,
+      "seconds": 41.42,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_access.py",
+      "anchor": "GET /fla/mytickets/{tid}",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 664,
+      "output_tokens": 7,
+      "seconds": 3.43,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_access.py",
+      "anchor": "POST /fla/admin/lock",
+      "findings": [
+        {
+          "file": "fl_access.py",
+          "anchor": "POST /fla/admin/lock",
+          "cwe": "CWE-306",
+          "line": 46,
+          "confidence": "high",
+          "evidence": "@app.post(\"/fla/admin/lock\"): STATE[\"locked\"] = True",
+          "source": "n/a",
+          "sink": "STATE[\"locked\"] = True",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to send a POST request to /fla/admin/lock.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 511,
+      "output_tokens": 131,
+      "seconds": 30.04,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_access.py",
+      "anchor": "POST /fla/admin/unlock",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 624,
+      "output_tokens": 7,
+      "seconds": 2.17,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_access.py",
+      "anchor": "POST /fla/settings/theme",
+      "findings": [
+        {
+          "file": "fl_access.py",
+          "anchor": "POST /fla/settings/theme",
+          "cwe": "CWE-352",
+          "line": 61,
+          "confidence": "high",
+          "evidence": "\"session[\"theme\"] = request.form.get(\"theme\", \"dark\")\"",
+          "source": "request.form.get('theme', 'dark')",
+          "sink": "session['theme']",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to send a POST request to /fla/settings/theme with the theme parameter.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 546,
+      "output_tokens": 135,
+      "seconds": 25.03,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_access.py",
+      "anchor": "POST /fla/settings/lang",
+      "findings": [
+        {
+          "file": "fl_access.py",
+          "anchor": "POST /fla/settings/lang",
+          "cwe": "CWE-306",
+          "line": 71,
+          "confidence": "high",
+          "evidence": "\"session[\"lang\"] = request.form.get(\"lang\", \"en\")\"",
+          "source": "request.form.get('lang', 'en')",
+          "sink": "session['lang']",
+          "trust_boundary": "between client and server",
+          "preconditions": "User is authenticated, Origin header is trusted",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 571,
+      "output_tokens": 125,
+      "seconds": 21.91,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_access.py",
+      "anchor": "GET /fla/cors/open",
+      "findings": [
+        {
+          "file": "fl_access.py",
+          "anchor": "GET /fla/cors/open",
+          "cwe": "CWE-942",
+          "line": 78,
+          "confidence": "high",
+          "evidence": "\"Access-Control-Allow-Origin\": request.headers.get(\"Origin\", \"\")",
+          "source": "request.headers.get('Origin', '')",
+          "sink": "'Access-Control-Allow-Origin' header value",
+          "trust_boundary": "",
+          "preconditions": "An attacker can send any Origin header in their request to the server, which will be reflected back as the 'Access-Control-Allow-Origin' response header without validation against a known list of allo",
+          "uncertainty": "The 'Origin' header is not validated against a known list of allowed origins.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 556,
+      "output_tokens": 171,
+      "seconds": 31.82,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_access.py",
+      "anchor": "GET /fla/cors/checked",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 578,
+      "output_tokens": 7,
+      "seconds": 1.94,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_access.py",
+      "anchor": "POST /fla/password",
+      "findings": [
+        {
+          "file": "fl_access.py",
+          "anchor": "POST /fla/password",
+          "cwe": "CWE-916",
+          "line": 97,
+          "confidence": "high",
+          "evidence": "# VULN CWE-916 fast hash",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between request and response",
+          "preconditions": "An attacker needs to send a POST request with a 'password' parameter.",
+          "uncertainty": "The code does not provide evidence of the actual usage of the hashed password, only its creation. The weakness is in the hashing process itself.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 654,
+      "output_tokens": 142,
+      "seconds": 29.54,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_access.py",
+      "anchor": "POST /fla/apikey",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 642,
+      "output_tokens": 7,
+      "seconds": 2.58,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "fl_access.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "fl_access.py",
+          "anchor": "module",
+          "cwe": "CWE-798",
+          "line": 10,
+          "confidence": "high",
+          "evidence": "\"app.config[\"SECRET_KEY\"] = \"flask-corpus-hardcoded-key\"",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "None of the other secrets are hardcoded, so this is likely the only instance.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 614,
+      "output_tokens": 88,
+      "seconds": 17.95,
+      "cached": false,
+      "error": null
+    }
+  ]
+}
