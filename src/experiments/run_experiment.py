@@ -73,52 +73,104 @@ def _score(pred: Set[Key], gt_cases: List[dict], arm: str, dataset: str, elapsed
     )
 
 
+FROZEN_FILES = (
+    "rules/python_web_security.yaml",
+    "src/analyzer/semgrep_runner.py",
+    "src/analyzer/llm_analyzer.py",
+    "src/validator/anchors.py",
+    "src/validator/web_validator.py",
+    "src/experiments/run_experiment.py",
+    "src/models.py",
+)
+FREEZE_FILE = "holdout_freeze.json"
+HOLDOUT_DATASET = "holdout_v1"
+HOLDOUT_RESULT = "results/holdout_v1_run.json"
+
+
+def _sha256(path: Path) -> str:
+    import hashlib
+
+    # Normalise line endings so a git autocrlf checkout does not change the hash.
+    return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
+
+
+def freeze_analyzers(lab_root: Path) -> dict:
+    """Record hashes of everything that decides a score. Run BEFORE the held-out set exists."""
+    if (lab_root / "targets" / HOLDOUT_DATASET).exists():
+        raise RuntimeError("Held-out set already exists; freezing now would not be blind.")
+    data = {
+        "frozen_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "files": {f: _sha256(lab_root / f) for f in FROZEN_FILES},
+    }
+    (lab_root / FREEZE_FILE).write_text(json.dumps(data, indent=2) + "\n", encoding="utf-8")
+    return data
+
+
+def run_holdout_once(lab_root: Path) -> dict:
+    """Evaluate the held-out set exactly once, only if every frozen file is unchanged."""
+    freeze = json.loads((lab_root / FREEZE_FILE).read_text(encoding="utf-8"))
+    changed = [f for f, h in freeze["files"].items() if _sha256(lab_root / f) != h]
+    if changed:
+        raise RuntimeError(f"Frozen files changed since freeze, refusing held-out run: {changed}")
+    out = lab_root / HOLDOUT_RESULT
+    if out.exists():
+        raise RuntimeError(f"Held-out set was already evaluated ({out}); it may be run only once.")
+    res = {
+        "run_at": time.strftime("%Y-%m-%dT%H:%M:%S%z"),
+        "freeze_verified": True,
+        HOLDOUT_DATASET: _run_dataset(lab_root, HOLDOUT_DATASET),
+    }
+    out.parent.mkdir(exist_ok=True)
+    out.write_text(json.dumps(res, indent=2, ensure_ascii=False) + "\n", encoding="utf-8")
+    return res
+
+
 def run_controlled_experiment(lab_root: Path) -> Dict[str, dict]:
+    return {ds: _run_dataset(lab_root, ds) for ds in DATASETS}
+
+
+def _run_dataset(lab_root: Path, ds: str) -> dict:
     rules_path = lab_root / "rules" / "python_web_security.yaml"
     raw_ok = {ValidationStatus.CANDIDATE, ValidationStatus.NEEDS_REVIEW, ValidationStatus.CONFIRMED}
-    results: Dict[str, dict] = {}
+    ds_dir = lab_root / "targets" / ds
+    gt_cases = json.loads((ds_dir / "ground_truth.json").read_text(encoding="utf-8"))["cases"]
 
-    for ds in DATASETS:
-        ds_dir = lab_root / "targets" / ds
-        gt_cases = json.loads((ds_dir / "ground_truth.json").read_text(encoding="utf-8"))["cases"]
+    t0 = time.perf_counter()
+    sast = run_semgrep(ds_dir, rules_path, allowed_root=lab_root)
+    t_a = time.perf_counter() - t0
 
-        t0 = time.perf_counter()
-        sast = run_semgrep(ds_dir, rules_path, allowed_root=lab_root)
-        t_a = time.perf_counter() - t0
+    t0 = time.perf_counter()
+    heur = run_llm_analysis(ds_dir, allowed_root=lab_root)
+    t_b = time.perf_counter() - t0
 
-        t0 = time.perf_counter()
-        heur = run_llm_analysis(ds_dir, allowed_root=lab_root)
-        t_b = time.perf_counter() - t0
+    dedup: Dict[Key, SecurityFinding] = {}
+    for f in sast + heur:
+        dedup.setdefault(_key(f), f)
+    combined = list(dedup.values())
 
-        dedup: Dict[Key, SecurityFinding] = {}
-        for f in sast + heur:
-            dedup.setdefault(_key(f), f)
-        combined = list(dedup.values())
+    t0 = time.perf_counter()
+    validated = validate_findings(combined, ds_dir)
+    t_v = time.perf_counter() - t0
 
-        t0 = time.perf_counter()
-        validated = validate_findings(combined, ds_dir)
-        t_v = time.perf_counter() - t0
-
-        metrics = [
-            _score(_predicted(sast, raw_ok), gt_cases, "A: SAST (Semgrep custom rules)", ds, t_a,
-                   notes="All raw Semgrep findings counted positive."),
-            _score(_predicted(heur, raw_ok), gt_cases, "B: Keyword/AST heuristic (NOT an LLM)", ds, t_b,
-                   notes="Heuristic keywords were written with knowledge of both datasets."),
-            _score(_predicted(combined, raw_ok), gt_cases, "A+B union, no validation", ds, t_a + t_b),
-            _score(_predicted(validated, {ValidationStatus.CONFIRMED}), gt_cases,
-                   "C strict: A+B + validation (Confirmed only)", ds, t_a + t_b + t_v, validated,
-                   notes="Needs Review counted negative."),
-            _score(_predicted(validated, {ValidationStatus.CONFIRMED, ValidationStatus.NEEDS_REVIEW}), gt_cases,
-                   "C lenient: A+B + validation (Confirmed + Needs Review)", ds, t_a + t_b + t_v, validated,
-                   notes="Only probe-refuted findings removed."),
-        ]
-        results[ds] = {
-            "metrics": [m.model_dump() for m in metrics],
-            "validated_findings": [
-                {"key": list(_key(f)), "status": f.validation_status.value, "source": f.source_arm,
-                 "probe": f.security_test_result, "fix_validation": f.fix_validation,
-                 "regression": f.regression_result}
-                for f in sorted(validated, key=_key)
-            ],
-        }
-    return results
+    metrics = [
+        _score(_predicted(sast, raw_ok), gt_cases, "A: SAST (Semgrep custom rules)", ds, t_a,
+               notes="All raw Semgrep findings counted positive."),
+        _score(_predicted(heur, raw_ok), gt_cases, "B: Keyword/AST heuristic (NOT an LLM)", ds, t_b,
+               notes="Heuristic keywords were written with knowledge of the two dev datasets."),
+        _score(_predicted(combined, raw_ok), gt_cases, "A+B union, no validation", ds, t_a + t_b),
+        _score(_predicted(validated, {ValidationStatus.CONFIRMED}), gt_cases,
+               "C strict: A+B + validation (Confirmed only)", ds, t_a + t_b + t_v, validated,
+               notes="Needs Review counted negative."),
+        _score(_predicted(validated, {ValidationStatus.CONFIRMED, ValidationStatus.NEEDS_REVIEW}), gt_cases,
+               "C lenient: A+B + validation (Confirmed + Needs Review)", ds, t_a + t_b + t_v, validated,
+               notes="Only probe-refuted findings removed."),
+    ]
+    return {
+        "metrics": [m.model_dump() for m in metrics],
+        "validated_findings": [
+            {"key": list(_key(f)), "status": f.validation_status.value, "source": f.source_arm,
+             "probe": f.security_test_result, "fix_validation": f.fix_validation,
+             "regression": f.regression_result}
+            for f in sorted(validated, key=_key)
+        ],
+    }

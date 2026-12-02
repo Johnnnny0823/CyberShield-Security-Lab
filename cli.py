@@ -35,6 +35,9 @@ def main() -> None:
 
     sub.add_parser("run-experiment", help="Run the 5-arm comparison on both development datasets")
     sub.add_parser("verify-federation", help="Verify CyberShield Secret Sharing & run federation experiment")
+    sub.add_parser("freeze-analyzers", help="Hash rules/analyzers/validator/scorer before a held-out set exists")
+    sub.add_parser("preflight-holdout", help="Import-check held-out apps and manifest (no analysis, no scoring)")
+    sub.add_parser("run-holdout", help="Evaluate the held-out set ONCE, only if frozen files are unchanged")
 
     args = parser.parse_args()
 
@@ -62,6 +65,29 @@ def main() -> None:
     elif args.command == "verify-federation":
         res = run_federation_experiment()
         print(json.dumps(res, indent=2, ensure_ascii=False))
+
+    elif args.command == "freeze-analyzers":
+        from src.experiments.run_experiment import freeze_analyzers
+
+        print(json.dumps(freeze_analyzers(LAB_ROOT), indent=2))
+
+    elif args.command == "preflight-holdout":
+        from src.experiments.run_experiment import HOLDOUT_DATASET
+        from src.validator.web_validator import _load_module, load_manifest
+
+        ds_dir = LAB_ROOT / "targets" / HOLDOUT_DATASET
+        manifest = load_manifest(ds_dir)
+        gt = json.loads((ds_dir / "ground_truth.json").read_text(encoding="utf-8"))
+        report = {"framework": manifest.get("framework"), "cases": len(gt["cases"]), "apps": {}}
+        for app in manifest["apps"]:
+            mod = _load_module(ds_dir / app["file"], f"preflight_{app['file']}")
+            report["apps"][app["file"]] = hasattr(mod, "app")
+        print(json.dumps(report, indent=2))
+
+    elif args.command == "run-holdout":
+        from src.experiments.run_experiment import run_holdout_once
+
+        print(json.dumps(run_holdout_once(LAB_ROOT), indent=2, ensure_ascii=False))
 
 
 if __name__ == "__main__":

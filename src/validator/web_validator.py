@@ -258,7 +258,7 @@ def validate_findings(findings: List[SecurityFinding], dataset_dir: Path) -> Lis
     """Validate findings against the dataset's trusted synthetic apps."""
     dataset_dir = dataset_dir.resolve()
     manifest = load_manifest(dataset_dir)
-    framework = manifest["framework"]
+    framework = manifest.get("framework", "fastapi")
     policy = manifest.get("policy", {})
     apps = {a["file"]: a for a in manifest["apps"]}
     clients: Dict[str, _Client] = {}
@@ -266,7 +266,8 @@ def validate_findings(findings: List[SecurityFinding], dataset_dir: Path) -> Lis
     def client_for(fname: str) -> _Client:
         if fname not in clients:
             mod = _load_module(dataset_dir / fname, f"labtarget_{manifest['dataset']}_{Path(fname).stem}")
-            clients[fname] = _Client(mod, framework)
+            # An app entry may override the dataset-level framework (mixed datasets).
+            clients[fname] = _Client(mod, apps[fname].get("framework", framework))
         return clients[fname]
 
     out: List[SecurityFinding] = []
