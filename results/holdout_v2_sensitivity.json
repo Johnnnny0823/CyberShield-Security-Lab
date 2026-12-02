@@ -1,0 +1,163 @@
+{
+ "A Semgrep (all findings)": {
+  "adjudicated": {
+   "precision": 1.0,
+   "recall": 0.059,
+   "f1": 0.111,
+   "tp": 1,
+   "fp": 0,
+   "fn": 16
+  },
+  "author_labels": {
+   "precision": 1.0,
+   "recall": 0.056,
+   "f1": 0.105,
+   "tp": 1,
+   "fp": 0,
+   "fn": 17
+  },
+  "family_adjudicated": {
+   "precision": 1.0,
+   "recall": 0.059,
+   "f1": 0.111
+  }
+ },
+ "B PyFlow (>= medium)": {
+  "adjudicated": {
+   "precision": 0.9,
+   "recall": 0.529,
+   "f1": 0.667,
+   "tp": 9,
+   "fp": 1,
+   "fn": 8
+  },
+  "author_labels": {
+   "precision": 1.0,
+   "recall": 0.556,
+   "f1": 0.714,
+   "tp": 10,
+   "fp": 0,
+   "fn": 8
+  },
+  "family_adjudicated": {
+   "precision": 0.9,
+   "recall": 0.529,
+   "f1": 0.667
+  }
+ },
+ "C LLM qwen2.5:7b (all)": {
+  "adjudicated": {
+   "precision": 0.316,
+   "recall": 0.353,
+   "f1": 0.333,
+   "tp": 6,
+   "fp": 13,
+   "fn": 11
+  },
+  "author_labels": {
+   "precision": 0.368,
+   "recall": 0.389,
+   "f1": 0.378,
+   "tp": 7,
+   "fp": 12,
+   "fn": 11
+  },
+  "family_adjudicated": {
+   "precision": 0.292,
+   "recall": 0.412,
+   "f1": 0.341
+  }
+ },
+ "C' LLM qwen2.5:7b (>= medium)": {
+  "adjudicated": {
+   "precision": 0.333,
+   "recall": 0.353,
+   "f1": 0.343,
+   "tp": 6,
+   "fp": 12,
+   "fn": 11
+  },
+  "author_labels": {
+   "precision": 0.389,
+   "recall": 0.389,
+   "f1": 0.389,
+   "tp": 7,
+   "fp": 11,
+   "fn": 11
+  },
+  "family_adjudicated": {
+   "precision": 0.304,
+   "recall": 0.412,
+   "f1": 0.35
+  }
+ },
+ "D Union A+B+C, no validation": {
+  "adjudicated": {
+   "precision": 0.5,
+   "recall": 0.765,
+   "f1": 0.605,
+   "tp": 13,
+   "fp": 13,
+   "fn": 4
+  },
+  "author_labels": {
+   "precision": 0.538,
+   "recall": 0.778,
+   "f1": 0.636,
+   "tp": 14,
+   "fp": 12,
+   "fn": 4
+  },
+  "family_adjudicated": {
+   "precision": 0.433,
+   "recall": 0.765,
+   "f1": 0.553
+  }
+ },
+ "E Fused + validator (reported statuses)": {
+  "adjudicated": {
+   "precision": 0.833,
+   "recall": 0.588,
+   "f1": 0.69,
+   "tp": 10,
+   "fp": 2,
+   "fn": 7
+  },
+  "author_labels": {
+   "precision": 0.917,
+   "recall": 0.611,
+   "f1": 0.733,
+   "tp": 11,
+   "fp": 1,
+   "fn": 7
+  },
+  "family_adjudicated": {
+   "precision": 0.625,
+   "recall": 0.588,
+   "f1": 0.606
+  }
+ },
+ "F Fused + validator (Confirmed only)": {
+  "adjudicated": {
+   "precision": 1.0,
+   "recall": 0.529,
+   "f1": 0.692,
+   "tp": 9,
+   "fp": 0,
+   "fn": 8
+  },
+  "author_labels": {
+   "precision": 1.0,
+   "recall": 0.5,
+   "f1": 0.667,
+   "tp": 9,
+   "fp": 0,
+   "fn": 9
+  },
+  "family_adjudicated": {
+   "precision": 1.0,
+   "recall": 0.529,
+   "f1": 0.692
+  }
+ }
+}

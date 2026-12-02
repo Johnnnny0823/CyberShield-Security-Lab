@@ -1,0 +1,7282 @@
+{
+ "$schema": "https://json.schemastore.org/sarif-2.1.0.json",
+ "version": "2.1.0",
+ "runs": [
+  {
+   "tool": {
+    "driver": {
+     "name": "CyberShield Security Lab",
+     "version": "4e845b5",
+     "rules": [
+      {
+       "id": "FUSED-CWE-862",
+       "shortDescription": {
+        "text": "CWE-862 at GET /api/docs/{doc_id}"
+       },
+       "properties": {
+        "cwe": "CWE-862"
+       }
+      },
+      {
+       "id": "FUSED-CWE-22",
+       "shortDescription": {
+        "text": "CWE-22 at GET /api/files/download"
+       },
+       "properties": {
+        "cwe": "CWE-22"
+       }
+      },
+      {
+       "id": "FUSED-CWE-89",
+       "shortDescription": {
+        "text": "CWE-89 at GET /api/users/search"
+       },
+       "properties": {
+        "cwe": "CWE-89"
+       }
+      },
+      {
+       "id": "FUSED-CWE-306",
+       "shortDescription": {
+        "text": "CWE-306 at POST /api/admin/promote"
+       },
+       "properties": {
+        "cwe": "CWE-306"
+       }
+      },
+      {
+       "id": "ELF-NX",
+       "shortDescription": {
+        "text": "Executable stack (NX disabled)"
+       }
+      },
+      {
+       "id": "FUSED-CWE-352",
+       "shortDescription": {
+        "text": "CWE-352 at POST /api/account/email"
+       },
+       "properties": {
+        "cwe": "CWE-352"
+       }
+      },
+      {
+       "id": "FUSED-CWE-644",
+       "shortDescription": {
+        "text": "CWE-644 at POST /api/password-reset"
+       },
+       "properties": {
+        "cwe": "CWE-644"
+       }
+      },
+      {
+       "id": "FUSED-CWE-942",
+       "shortDescription": {
+        "text": "CWE-942 at module"
+       },
+       "properties": {
+        "cwe": "CWE-942"
+       }
+      },
+      {
+       "id": "FUSED-CWE-79",
+       "shortDescription": {
+        "text": "CWE-79 at GET /inj/xss/echo"
+       },
+       "properties": {
+        "cwe": "CWE-79"
+       }
+      },
+      {
+       "id": "ELF-CANARY",
+       "shortDescription": {
+        "text": "No stack canary"
+       }
+      },
+      {
+       "id": "ELF-PIE",
+       "shortDescription": {
+        "text": "Not position independent (no PIE)"
+       }
+      },
+      {
+       "id": "FUSED-CWE-798",
+       "shortDescription": {
+        "text": "CWE-798 at module"
+       },
+       "properties": {
+        "cwe": "CWE-798"
+       }
+      },
+      {
+       "id": "FUSED-CWE-916",
+       "shortDescription": {
+        "text": "CWE-916 at module"
+       },
+       "properties": {
+        "cwe": "CWE-916"
+       }
+      },
+      {
+       "id": "FUSED-CWE-328",
+       "shortDescription": {
+        "text": "CWE-328 at GET /shop/profile"
+       },
+       "properties": {
+        "cwe": "CWE-328"
+       }
+      },
+      {
+       "id": "ELF-RELRO",
+       "shortDescription": {
+        "text": "RELRO Partial"
+       }
+      },
+      {
+       "id": "FUSED-CWE-330",
+       "shortDescription": {
+        "text": "CWE-330 at module"
+       },
+       "properties": {
+        "cwe": "CWE-330"
+       }
+      },
+      {
+       "id": "ELF-DANGEROUS-IMPORT",
+       "shortDescription": {
+        "text": "Imports strcpy"
+       }
+      },
+      {
+       "id": "SAN-CWE-122",
+       "shortDescription": {
+        "text": "heap-buffer-overflow"
+       },
+       "properties": {
+        "cwe": "CWE-122"
+       }
+      },
+      {
+       "id": "SAN-CWE-416",
+       "shortDescription": {
+        "text": "heap-use-after-free"
+       },
+       "properties": {
+        "cwe": "CWE-416"
+       }
+      },
+      {
+       "id": "SAN-CWE-415",
+       "shortDescription": {
+        "text": "double-free"
+       },
+       "properties": {
+        "cwe": "CWE-415"
+       }
+      },
+      {
+       "id": "SAN-CWE-121",
+       "shortDescription": {
+        "text": "stack-buffer-overflow"
+       },
+       "properties": {
+        "cwe": "CWE-121"
+       }
+      },
+      {
+       "id": "SAN-CWE-190",
+       "shortDescription": {
+        "text": "ubsan: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'"
+       },
+       "properties": {
+        "cwe": "CWE-190"
+       }
+      }
+     ]
+    }
+   },
+   "results": [
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at GET /api/docs/{doc_id}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/vuln_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 66
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/docs/{doc_id}"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "be47cd14f3a871a2c2c8a9721f81afdb"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "error",
+     "message": {
+      "text": "CWE-22 at GET /api/files/download"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/vuln_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 101
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/files/download"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "01ef3e2e3c04947e63e173b9eaad9a73"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "error",
+     "message": {
+      "text": "CWE-89 at GET /api/users/search"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/vuln_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 77
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/users/search"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "d3710ae1bb29414aac23842f5cb4f5d5"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /api/admin/promote"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/vuln_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 60
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /api/admin/promote"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "d75655d99db5ce6df4125d72c5222b40"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it",
+       "conflict: CWE mismatch: semgrep=CWE-306, pyflow=CWE-306, llm=CWE-862"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "error",
+     "message": {
+      "text": "CWE-22 at GET /api/download"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_app.py"
+        },
+        "region": {
+         "startLine": 80
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/download"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "278040c0662c187f9eeefaea786b6ece"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "error",
+     "message": {
+      "text": "CWE-89 at GET /api/items"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_app.py"
+        },
+        "region": {
+         "startLine": 47
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/items"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "7edbb02d2ce63f6fa26ab2bcb61ffdb1"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at GET /api/orders/{order_id}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_app.py"
+        },
+        "region": {
+         "startLine": 56
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/orders/{order_id}"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "8cf8f3591984a17d3f8efd1d24d5a290"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "error",
+     "message": {
+      "text": "CWE-22 at GET /notes/export"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app.py"
+        },
+        "region": {
+         "startLine": 51
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /notes/export"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "c3c75fe8e40754d789cbdfcda4ff870f"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "error",
+     "message": {
+      "text": "CWE-89 at GET /notes/search"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app.py"
+        },
+        "region": {
+         "startLine": 41
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /notes/search"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "03712f31042ecf97a5a1636f43ffc4a4"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at GET /notes/{note_id}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app.py"
+        },
+        "region": {
+         "startLine": 60
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /notes/{note_id}"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "9c0ee81db5dc9967838d03770fd7166c"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /notes/admin/publish"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app.py"
+        },
+        "region": {
+         "startLine": 84
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /notes/admin/publish"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "9342f9f4e31f17d9e3a06234e6d49d19"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "error",
+     "message": {
+      "text": "CWE-22 at GET /shop/file"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api.py"
+        },
+        "region": {
+         "startLine": 48
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /shop/file"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "133028ccd2fd1c4ff3ea7adb9831f985"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at GET /shop/orders/{order_id}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api.py"
+        },
+        "region": {
+         "startLine": 62
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /shop/orders/{order_id}"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "81fc6b868deb3edc767a7b7f379d538b"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "error",
+     "message": {
+      "text": "CWE-89 at GET /shop/search"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api.py"
+        },
+        "region": {
+         "startLine": 39
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /shop/search"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "d855c14d48e3742dcbdecaeb80f2cd29"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /shop/admin/promotion"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api.py"
+        },
+        "region": {
+         "startLine": 68
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /shop/admin/promotion"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "807bee4c95d506a5372c5305c3fb068a"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at GET /acc/invoices/{invoice_id}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 29
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /acc/invoices/{invoice_id}"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "a95e41420219f4479dd4e01457b9e7f5"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /acc/admin/maintenance"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 35
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/admin/maintenance"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "7ccbf7043f3f74d3f07c3b9033521fdb"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it",
+       "conflict: CWE mismatch: semgrep=CWE-306, pyflow=CWE-306, llm=CWE-862"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "error",
+     "message": {
+      "text": "CWE-22 at GET /inj/file/helper"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 65
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /inj/file/helper"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "5942f66699f64b345878373d5b5786bf"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "error",
+     "message": {
+      "text": "CWE-22 at GET /inj/file/open"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 60
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /inj/file/open"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "22db9872ad183dc18a6a11422d27a5ac"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "error",
+     "message": {
+      "text": "CWE-89 at GET /inj/sql/format"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 26
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /inj/sql/format"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "3fe65e454dc9bb0be54bb3628007e6e9"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "error",
+     "message": {
+      "text": "CWE-89 at GET /inj/sql/percent"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 38
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /inj/sql/percent"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "3bb7a5b8cd04238f07546d9596c24f17"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at GET /fla/tickets/{tid}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 31
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fla/tickets/{tid}"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "47f0d946b8106182799b9483d637aa06"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /fla/admin/lock"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 44
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /fla/admin/lock"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "47f31a07f73718693a6e59048a1f2738"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "error",
+     "message": {
+      "text": "CWE-22 at GET /fl/file/send"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_injection.py"
+        },
+        "region": {
+         "startLine": 47
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fl/file/send"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "08deaae621c8cecd7250e3a4ed6cc7ba"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "error",
+     "message": {
+      "text": "CWE-89 at GET /fl/sql/values"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_injection.py"
+        },
+        "region": {
+         "startLine": 26
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fl/sql/values"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "d36d4559c12d7a84139073077c74c199"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-NX",
+     "level": "error",
+     "message": {
+      "text": "Executable stack (NX disabled)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "execstack"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "nx"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "b110aed6b758b519328f4ff97e6189b1"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 3.2,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "data_origin=fixture: not a real deployment",
+       "read from ELF headers; equals readelf output"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "warning",
+     "message": {
+      "text": "CWE-352 at POST /api/account/email"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/vuln_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 82
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /api/account/email"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "fe011697674c79593e7f3f278ad861ac"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-644",
+     "level": "warning",
+     "message": {
+      "text": "CWE-644 at POST /api/password-reset"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/vuln_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 95
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /api/password-reset"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "171b992f16fe21034b531d51cfcea63b"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-942",
+     "level": "warning",
+     "message": {
+      "text": "CWE-942 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/vuln_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 22
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "73b8d9219444470d52e823297d3e5f0c"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-942",
+     "level": "warning",
+     "message": {
+      "text": "CWE-942 at GET /api/profile"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_app.py"
+        },
+        "region": {
+         "startLine": 63
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/profile"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "ab5037fb372510e55d7ed6085b1df1e4"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-644",
+     "level": "warning",
+     "message": {
+      "text": "CWE-644 at POST /api/reset"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_app.py"
+        },
+        "region": {
+         "startLine": 73
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /api/reset"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "4d665d893d5867a09ff545982c4c2c2c"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "warning",
+     "message": {
+      "text": "CWE-352 at POST /notes/{note_id}/title"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app.py"
+        },
+        "region": {
+         "startLine": 67
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /notes/{note_id}/title"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "68de6472d84233b1c8fc3bf5df3f6a57"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-644",
+     "level": "warning",
+     "message": {
+      "text": "CWE-644 at GET /shop/download-link"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api.py"
+        },
+        "region": {
+         "startLine": 56
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /shop/download-link"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "2e3c4d541494d3bc0db13283c9348a80"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-942",
+     "level": "warning",
+     "message": {
+      "text": "CWE-942 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api.py"
+        },
+        "region": {
+         "startLine": 11
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "499b480e9824631b64fd2caf49109af9"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "warning",
+     "message": {
+      "text": "CWE-352 at POST /acc/profile/email"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 42
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/profile/email"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "e8a4f13b3eb00bef954fddc137f9e48f"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-942",
+     "level": "warning",
+     "message": {
+      "text": "CWE-942 at POST /acc/register"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 50
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/register"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "a51275169be6b4bcc51cd50dd475ff06"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-942",
+     "level": "warning",
+     "message": {
+      "text": "CWE-942 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 10
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "c6953a409af543e6d02054272a2fc4e7"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-79",
+     "level": "warning",
+     "message": {
+      "text": "CWE-79 at GET /inj/xss/echo"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 88
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /inj/xss/echo"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "416441ef97d5ad3123ee8fc23e412e72"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-644",
+     "level": "warning",
+     "message": {
+      "text": "CWE-644 at POST /inj/link/reset"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 98
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /inj/link/reset"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "ecc4c5c04c20af8de191e0f05b55502f"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-942",
+     "level": "warning",
+     "message": {
+      "text": "CWE-942 at GET /fla/cors/open"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 78
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fla/cors/open"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "566c6f78ade32f0532f665becd6cf595"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-79",
+     "level": "warning",
+     "message": {
+      "text": "CWE-79 at GET /fl/xss/hello"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_injection.py"
+        },
+        "region": {
+         "startLine": 66
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fl/xss/hello"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "9a83d672a4dac4a49ccf406d85c01c4e"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-644",
+     "level": "warning",
+     "message": {
+      "text": "CWE-644 at POST /fl/link/confirm"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_injection.py"
+        },
+        "region": {
+         "startLine": 82
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /fl/link/confirm"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "c5f6faa5befd338cf3b1573f8898fa1c"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Confirmed - sandbox oracle reproduced it"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-CANARY",
+     "level": "warning",
+     "message": {
+      "text": "No stack canary"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "no_canary"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "canary"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "8ce32e1ccb0da63a4059a20247bea9cf"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=fixture: not a real deployment",
+       "read from ELF headers; equals readelf output"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-PIE",
+     "level": "warning",
+     "message": {
+      "text": "Not position independent (no PIE)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "no_pie"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "pie"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "2c97ed7f754b59dcf0bea98951e8b4c6"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=fixture: not a real deployment",
+       "read from ELF headers; equals readelf output"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-PIE",
+     "level": "warning",
+     "message": {
+      "text": "Not position independent (no PIE)"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "static"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "pie"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "e529d9c6ddea0cfc452310e9601b9a33"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 2.4,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "data_origin=fixture: not a real deployment",
+       "read from ELF headers; equals readelf output"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/benign_edge_cases.py"
+        },
+        "region": {
+         "startLine": 12
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "944ac2f6d6f943ee1ec5f966dcaca837"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at POST /api/password-reset"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/patched_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 118
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /api/password-reset"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "98bb28a9da7559de6c28fd58a12bc68a"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at POST /api/password-reset"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/vuln_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 94
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /api/password-reset"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "896880e584946392a5be3e13301d1d11"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/vuln_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 13
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "a08330e51b5833ac964fb0cde919facd"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at GET /api/profile"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_app.py"
+        },
+        "region": {
+         "startLine": 63
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/profile"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "1ff3570ded391f75a8cfc7087a812196"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_app.py"
+        },
+        "region": {
+         "startLine": 11
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "2592c7e0c090876e608e3449c9f848eb"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 2 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at GET /api/profile"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_patched.py"
+        },
+        "region": {
+         "startLine": 66
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/profile"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "7206a0697a4af7da53c298e897ecbc17"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at GET /admin/link"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/admin_tools.py"
+        },
+        "region": {
+         "startLine": 53
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /admin/link"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "9f33c0e56c7a9efd72e28f9792032462"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /admin/reindex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/admin_tools.py"
+        },
+        "region": {
+         "startLine": 57
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /admin/reindex"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "4f3014c10f2d906531c27935ff947a3e"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (conflict) - static sources agree at high confidence; dynamic check did not reproduce",
+       "conflict: CWE mismatch: semgrep=CWE-306, llm=CWE-862",
+       "conflict: static evidence vs dynamic Not Reproduced"
+      ],
+      "evidence_sources": [
+       "llm",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app.py"
+        },
+        "region": {
+         "startLine": 11
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "ef26fb3c3dc03b78b47292a1f3af0dde"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at GET /shop/download-link"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api.py"
+        },
+        "region": {
+         "startLine": 55
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /shop/download-link"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "62686e15e8d173f568121f1b0c6619a5"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api.py"
+        },
+        "region": {
+         "startLine": 11
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "319381700fce7af69240abab2117afca"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at GET /shop/download-link"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api_fixed.py"
+        },
+        "region": {
+         "startLine": 59
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /shop/download-link"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "f6e0b95e87c9924a750c941a6b7d2236"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 11
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "03cbb7e9c048e17d84a3747d94f888a0"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 2 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /acc/admin/maintenance"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access_safe.py"
+        },
+        "region": {
+         "startLine": 38
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/admin/maintenance"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "c5e967bbd2347b2baf69d48078915b0d"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (conflict) - static sources agree at high confidence; dynamic check did not reproduce",
+       "conflict: CWE mismatch: semgrep=CWE-306, llm=CWE-862",
+       "conflict: static evidence vs dynamic Not Reproduced"
+      ],
+      "evidence_sources": [
+       "llm",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at GET /fla/cors/checked"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 86
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fla/cors/checked"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "906c24a5b6597de4d9a9d5596709152c"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /fla/admin/unlock"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 50
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /fla/admin/unlock"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "4bd14ef8d60c7385ded8535013c070a4"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (conflict) - static sources agree at high confidence; dynamic check did not reproduce",
+       "conflict: CWE mismatch: semgrep=CWE-306, llm=CWE-862",
+       "conflict: static evidence vs dynamic Not Reproduced"
+      ],
+      "evidence_sources": [
+       "llm",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at POST /fla/password"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 96
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /fla/password"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "6e3cc4dca2c85420f3e8b6f699329cd6"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 10
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "1ca5557b270aca6db58b6c4c1a3dad1d"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "error",
+     "message": {
+      "text": "CWE-89 at GET /fl/sql/regex"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_injection.py"
+        },
+        "region": {
+         "startLine": 41
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fl/sql/regex"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "8f332ecb83415d376742f11dbfce4d5a"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (conflict) - static sources agree at high confidence; dynamic check did not reproduce",
+       "conflict: static evidence vs dynamic Not Reproduced"
+      ],
+      "evidence_sources": [
+       "llm",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at POST /fl/link/allowlisted"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_injection.py"
+        },
+        "region": {
+         "startLine": 93
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /fl/link/allowlisted"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "18d8d8c89ad36436487bdd907dd6adf2"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 2.24,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-916",
+     "level": "warning",
+     "message": {
+      "text": "CWE-916 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/vuln_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 22
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "21e725bf378b10a568e3d9d766661f0c"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 1.68,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2",
+       "conflict: CWE mismatch: llm=CWE-916, llm=CWE-328"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-916",
+     "level": "warning",
+     "message": {
+      "text": "CWE-916 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app_fixed.py"
+        },
+        "region": {
+         "startLine": 10
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "e7b90c4ad4ec361548ef824a336d1e81"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 1.68,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2",
+       "conflict: CWE mismatch: llm=CWE-916, llm=CWE-328, llm=CWE-327"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-328",
+     "level": "warning",
+     "message": {
+      "text": "CWE-328 at GET /shop/profile"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api.py"
+        },
+        "region": {
+         "startLine": 79
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /shop/profile"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "dc886b68102e242a1cc4a5bbdc6cab69"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 1.68,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-328",
+     "level": "warning",
+     "message": {
+      "text": "CWE-328 at GET /shop/profile"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api_fixed.py"
+        },
+        "region": {
+         "startLine": 87
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /shop/profile"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "7746f1d41fc1b31263d61acf597e0f8f"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 1.68,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-328",
+     "level": "warning",
+     "message": {
+      "text": "CWE-328 at POST /acc/reset-token"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 55
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/reset-token"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "08f4eb1d398067890ba7119891d7aaad"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 1.68,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-328",
+     "level": "warning",
+     "message": {
+      "text": "CWE-328 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 14
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "a9a6139c1caf33e246b994b919b6112a"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 1.68,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-916",
+     "level": "warning",
+     "message": {
+      "text": "CWE-916 at POST /acc/register"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access_safe.py"
+        },
+        "region": {
+         "startLine": 57
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/register"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "3a951988bb7547775914ecd99b5d4678"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 1.68,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-916",
+     "level": "warning",
+     "message": {
+      "text": "CWE-916 at POST /fla/password"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 97
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /fla/password"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "3e5b7885eb21daec676743716ddfcdc5"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 1.68,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 2 source(s), best=1",
+       "conflict: CWE mismatch: pyflow=CWE-916, llm=CWE-916, llm=CWE-328"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-916",
+     "level": "warning",
+     "message": {
+      "text": "CWE-916 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 10
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "c97771ae50fc2271fa755b360d9d3641"
+     },
+     "properties": {
+      "confidence": "likely",
+      "status": "needs_confirmation",
+      "priority": 1.68,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence likely (x0.7)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2",
+       "conflict: CWE mismatch: llm=CWE-916, llm=CWE-328"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-RELRO",
+     "level": "note",
+     "message": {
+      "text": "RELRO Partial"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "no_pie"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "relro"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "b5d1bf0db38fceb31288fad793fbc829"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 1.6,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence confirmed (x1.0)",
+       "data_origin=fixture: not a real deployment",
+       "read from ELF headers; equals readelf output"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-RELRO",
+     "level": "note",
+     "message": {
+      "text": "RELRO None"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "no_relro"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "relro"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "0c4ac20c0c35ed3cc69d143af6bed2b9"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 1.6,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence confirmed (x1.0)",
+       "data_origin=fixture: not a real deployment",
+       "read from ELF headers; equals readelf output"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-RELRO",
+     "level": "note",
+     "message": {
+      "text": "RELRO Partial"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "static"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "relro"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "5222d87110a5f1d8c57efd0fb607f6b1"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "open",
+      "priority": 1.6,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence confirmed (x1.0)",
+       "data_origin=fixture: not a real deployment",
+       "read from ELF headers; equals readelf output"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /api/admin/ping"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/benign_edge_cases.py"
+        },
+        "region": {
+         "startLine": 33
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /api/admin/ping"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "989a2225251118e34862329976b2982e"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive",
+       "conflict: CWE mismatch: pyflow=CWE-306, llm=CWE-862"
+      ],
+      "evidence_sources": [
+       "llm",
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at POST /api/admin/promote"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/patched_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 71
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /api/admin/promote"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "5e475ff3c1bc00190bb26e94fefcbf1b"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/patched_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 49
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "37f69996282584b2bed18fd9f3a76ec2"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_patched.py"
+        },
+        "region": {
+         "startLine": 10
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "07b54678216639e2163592a341232b3c"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_patched.py"
+        },
+        "region": {
+         "startLine": 10
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "40905ba31f1f6463088d6af1d591c246"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at GET /admin/link"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/admin_tools.py"
+        },
+        "region": {
+         "startLine": 52
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /admin/link"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "e5f625b2ef2902b7775d363472728952"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at GET /admin/manual"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/admin_tools.py"
+        },
+        "region": {
+         "startLine": 42
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /admin/manual"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "f1ca907fdeca04a05bd7affbc36cdcbf"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/admin_tools.py"
+        },
+        "region": {
+         "startLine": 8
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "8971a22bbe272d037f78b1201c37bc2b"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /notes/maintenance"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app.py"
+        },
+        "region": {
+         "startLine": 96
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /notes/maintenance"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "fbbb055f4984dfc14188a522cd8f30d1"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at GET /notes/search"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app_fixed.py"
+        },
+        "region": {
+         "startLine": 40
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /notes/search"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "53b1caf0d8f489bda995c64f6dc77a24"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at GET /notes/search"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app_fixed.py"
+        },
+        "region": {
+         "startLine": 39
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /notes/search"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "3e39ad1d025d3f76320049eb686ce2f8"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /notes/maintenance"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app_fixed.py"
+        },
+        "region": {
+         "startLine": 104
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /notes/maintenance"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "77070a0c5dcd2f65b2c1377ea213cf2d"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at POST /notes/{note_id}/title"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app_fixed.py"
+        },
+        "region": {
+         "startLine": 82
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /notes/{note_id}/title"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "76aa62bb280b32ffdc8e152aeaab8f61"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app_fixed.py"
+        },
+        "region": {
+         "startLine": 13
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "597b72e0f8fa5767fbde0cbf0065af86"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-798",
+     "level": "error",
+     "message": {
+      "text": "CWE-798 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api_fixed.py"
+        },
+        "region": {
+         "startLine": 11
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "a1bce41e9d2d76be744c5b9af524c3d2"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at POST /acc/profile/email"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 43
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/profile/email"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "3e750089ea764ef6a0ece2b737ca29e4"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /acc/register"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 49
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/register"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "16ec0394f6a9ea61b25f3937e281d78d"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at POST /acc/profile/email"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access_safe.py"
+        },
+        "region": {
+         "startLine": 49
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/profile/email"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "f7d7b0354c755e8876ebb88194d6794a"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /acc/register"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access_safe.py"
+        },
+        "region": {
+         "startLine": 55
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/register"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "dc44789a7b97ad9268e26b10d08535d7"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at POST /acc/reset-token"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access_safe.py"
+        },
+        "region": {
+         "startLine": 62
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/reset-token"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "db06a2d2146e106adf86e4ede004b651"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access_safe.py"
+        },
+        "region": {
+         "startLine": 11
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "75aeec28e2cc2c857fb383214c6e5ab2"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "error",
+     "message": {
+      "text": "CWE-89 at GET /inj/sql/int"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 55
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /inj/sql/int"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "b2233654aee370da612c89614523bd86"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "error",
+     "message": {
+      "text": "CWE-862 at POST /fla/settings/lang"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 71
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /fla/settings/lang"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "99344854c6e95d091473b41418a52b2a"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "error",
+     "message": {
+      "text": "CWE-306 at POST /fla/settings/theme"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 61
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /fla/settings/theme"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "76f04ec2961c08c7139a8e1c9277aabe"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 1.28,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-644",
+     "level": "warning",
+     "message": {
+      "text": "CWE-644 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/benign_edge_cases.py"
+        },
+        "region": {
+         "startLine": 21
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "caadb3e3df6246564b32bdedd3fd0176"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "warning",
+     "message": {
+      "text": "CWE-352 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/patched_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 26
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "04bacc49ccd64f55ff7180961869b9dc"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-328",
+     "level": "warning",
+     "message": {
+      "text": "CWE-328 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/patched_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 14
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "959a24e81a089e469a9aa9680ccd86db"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "warning",
+     "message": {
+      "text": "CWE-352 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/vuln_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 17
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "1c3180c0341946fc23ab68f0e97f49d2"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "warning",
+     "message": {
+      "text": "CWE-352 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_app.py"
+        },
+        "region": {
+         "startLine": 14
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "f7a813226d39fdd1f9983dd33c8402e7"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-328",
+     "level": "warning",
+     "message": {
+      "text": "CWE-328 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_app.py"
+        },
+        "region": {
+         "startLine": 14
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "ecdaee64b832c00218c349867bffe273"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "warning",
+     "message": {
+      "text": "CWE-352 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_patched.py"
+        },
+        "region": {
+         "startLine": 17
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "48824b29cc0ab33a075887fbeae576ae"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-916",
+     "level": "warning",
+     "message": {
+      "text": "CWE-916 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_patched.py"
+        },
+        "region": {
+         "startLine": 15
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "75995105471f96a05f8225ce7899855e"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-330",
+     "level": "warning",
+     "message": {
+      "text": "CWE-330 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app_fixed.py"
+        },
+        "region": {
+         "startLine": 14
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "9a4138a844edc160fc426eb51ce7a825"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "warning",
+     "message": {
+      "text": "CWE-352 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app_fixed.py"
+        },
+        "region": {
+         "startLine": 16
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "4673b65d984ea59ea51f3f7d15db21ee"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-328",
+     "level": "warning",
+     "message": {
+      "text": "CWE-328 at POST /acc/register"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 50
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/register"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "34d283c0b00e05dfb3c293b446abb902"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-330",
+     "level": "warning",
+     "message": {
+      "text": "CWE-330 at POST /acc/reset-token"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access.py"
+        },
+        "region": {
+         "startLine": 56
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/reset-token"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "46f282d36d0611db6573d53cad232d29"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "warning",
+     "message": {
+      "text": "CWE-352 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access_safe.py"
+        },
+        "region": {
+         "startLine": 10
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "3ba0a29993740192b4261ec721258eb7"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-328",
+     "level": "warning",
+     "message": {
+      "text": "CWE-328 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access_safe.py"
+        },
+        "region": {
+         "startLine": 4
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "2777507c263ae2dea71d269b077e24ef"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-916",
+     "level": "warning",
+     "message": {
+      "text": "CWE-916 at POST /fla/apikey"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 105
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /fla/apikey"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "29b8da0ea3e482b96e1d56c61f5b8dc2"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Candidate - no dynamic oracle; single weak source"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "warning",
+     "message": {
+      "text": "CWE-352 at POST /fla/settings/theme"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 58
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /fla/settings/theme"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "d3f0d306136cbd4f0a92f27ed8d778b7"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "pyflow",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "warning",
+     "message": {
+      "text": "CWE-352 at module"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 14
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "module"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "5b2e7d9f42e6839668d573936721659f"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.96,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence possible (x0.4)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Needs Review - validator: Inconclusive"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-DANGEROUS-IMPORT",
+     "level": "note",
+     "message": {
+      "text": "Imports strcpy"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "default"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "strcpy"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "2706a13b77824ad9b24d1fcf8d709065"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.64,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence possible (x0.4)",
+       "data_origin=fixture: not a real deployment",
+       "an import alone does not show misuse"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-DANGEROUS-IMPORT",
+     "level": "note",
+     "message": {
+      "text": "Imports strcpy"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "execstack"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "strcpy"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "c02903dddd8d0a32985908909fa705b6"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.64,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence possible (x0.4)",
+       "data_origin=fixture: not a real deployment",
+       "an import alone does not show misuse"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-DANGEROUS-IMPORT",
+     "level": "note",
+     "message": {
+      "text": "Imports strcpy"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "no_canary"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "strcpy"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "e5322b37567ae13aa633a30cad0841c1"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.64,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence possible (x0.4)",
+       "data_origin=fixture: not a real deployment",
+       "an import alone does not show misuse"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-DANGEROUS-IMPORT",
+     "level": "note",
+     "message": {
+      "text": "Imports strcpy"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "no_pie"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "strcpy"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "e0aa891d527a51c7e8fc01294c7e4498"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.64,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence possible (x0.4)",
+       "data_origin=fixture: not a real deployment",
+       "an import alone does not show misuse"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "ELF-DANGEROUS-IMPORT",
+     "level": "note",
+     "message": {
+      "text": "Imports strcpy"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "no_relro"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "strcpy"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "d2fe638f7cf8fd15c873fe866b93fdaa"
+     },
+     "properties": {
+      "confidence": "possible",
+      "status": "needs_confirmation",
+      "priority": 0.64,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence possible (x0.4)",
+       "data_origin=fixture: not a real deployment",
+       "an import alone does not show misuse"
+      ],
+      "evidence_sources": [
+       "pyelftools"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /api/public/file"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/benign_edge_cases.py"
+        },
+        "region": {
+         "startLine": 46
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/public/file"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "ed356c3fd98456dcb7d1af441921e783"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /api/files/download"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/patched_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 126
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/files/download"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "2c5c4f7895d99f211359b8268d2cd3e3"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "note",
+     "message": {
+      "text": "CWE-89 at GET /api/users/search"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/patched_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 90
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/users/search"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "ed6d30e087005d8915727ba5a4d852ea"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "note",
+     "message": {
+      "text": "CWE-352 at POST /api/account/email"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_fastapi/patched_fastapi_app.py"
+        },
+        "region": {
+         "startLine": 97
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /api/account/email"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "8f2f43bdf480ee35de6f188df22000f6"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /api/safe/download"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_app.py"
+        },
+        "region": {
+         "startLine": 94
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/safe/download"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "1eb14d0d9753a36fbba2708d418c0e37"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /api/download"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_patched.py"
+        },
+        "region": {
+         "startLine": 82
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/download"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "1c2e61f1235cb337cda9b20f4ec21bcd"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "note",
+     "message": {
+      "text": "CWE-89 at GET /api/items"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_patched.py"
+        },
+        "region": {
+         "startLine": 46
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /api/items"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "3963aacb21f7eda04f84752b903ff22b"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-644",
+     "level": "note",
+     "message": {
+      "text": "CWE-644 at POST /api/reset"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "dev_flask/holdout_flask_patched.py"
+        },
+        "region": {
+         "startLine": 75
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /api/reset"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "8c85db6a69dbe4e3696e0a4354baedfc"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /admin/manual"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/admin_tools.py"
+        },
+        "region": {
+         "startLine": 44
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /admin/manual"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "d7f734e77ad291f1a2d7774475f7e97d"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "note",
+     "message": {
+      "text": "CWE-862 at GET /admin/records/{record_id}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/admin_tools.py"
+        },
+        "region": {
+         "startLine": 68
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /admin/records/{record_id}"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "d2b20d58b3dee5de5d403a673538df24"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /admin/search"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/admin_tools.py"
+        },
+        "region": {
+         "startLine": 37
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /admin/search"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "2600293f99b708b94a15bb71b9e1f68a"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /notes/export"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app_fixed.py"
+        },
+        "region": {
+         "startLine": 49
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /notes/export"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "2f844e61d4ff7bc56eb00edcf80fbb01"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "note",
+     "message": {
+      "text": "CWE-862 at GET /notes/{note_id}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app_fixed.py"
+        },
+        "region": {
+         "startLine": 61
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /notes/{note_id}"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "48aa879306d88d031e30ea354aebb967"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "note",
+     "message": {
+      "text": "CWE-306 at POST /notes/admin/publish"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/notes_app_fixed.py"
+        },
+        "region": {
+         "startLine": 90
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /notes/admin/publish"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "08659127541347ad0baa9645e6285eea"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /shop/file"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api_fixed.py"
+        },
+        "region": {
+         "startLine": 45
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /shop/file"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "a95e82a44326bec62363cb350504eb3d"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "note",
+     "message": {
+      "text": "CWE-862 at GET /shop/orders/{order_id}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api_fixed.py"
+        },
+        "region": {
+         "startLine": 69
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /shop/orders/{order_id}"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "0aff81237c57456fc15bdaa3c0b48f86"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "note",
+     "message": {
+      "text": "CWE-89 at GET /shop/search"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api_fixed.py"
+        },
+        "region": {
+         "startLine": 38
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /shop/search"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "f2c4265d4dba84b4c3c1e8f82327a32e"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-306",
+     "level": "note",
+     "message": {
+      "text": "CWE-306 at POST /shop/admin/promotion"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "holdout_v1/shop_api_fixed.py"
+        },
+        "region": {
+         "startLine": 74
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /shop/admin/promotion"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "4a4aec4f076de089e57b95555ca51a84"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "conflict: CWE mismatch: semgrep=CWE-306, llm=CWE-862",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "semgrep",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-862",
+     "level": "note",
+     "message": {
+      "text": "CWE-862 at GET /acc/invoices/{invoice_id}"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access_safe.py"
+        },
+        "region": {
+         "startLine": 32
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /acc/invoices/{invoice_id}"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "50253c1e63e07006185add6cd697da2b"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-352",
+     "level": "note",
+     "message": {
+      "text": "CWE-352 at POST /acc/profile/email"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_access_safe.py"
+        },
+        "region": {
+         "startLine": 49
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /acc/profile/email"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "81c53029c5525b68d9bf130350ce700f"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /inj/file/basename"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 83
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /inj/file/basename"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "d11acf9004a3398c8fcd81f942e1482c"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /inj/file/contained"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 75
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /inj/file/contained"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "7e31cbd3809363b3312bcad6677b048f"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "note",
+     "message": {
+      "text": "CWE-89 at GET /inj/sql/params"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 44
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /inj/sql/params"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "515cda1a8d05dd92098df9844f5da431"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "note",
+     "message": {
+      "text": "CWE-89 at GET /inj/sql/sort"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 50
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /inj/sql/sort"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "f63eec217d9d0a670ad57357f28ea5c3"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-79",
+     "level": "note",
+     "message": {
+      "text": "CWE-79 at GET /inj/xss/escaped"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 92
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /inj/xss/escaped"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "b4252565ec611eeb1f4e1cb77541b57c"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-79",
+     "level": "note",
+     "message": {
+      "text": "CWE-79 at POST /inj/link/canonical"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fa_injection.py"
+        },
+        "region": {
+         "startLine": 103
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /inj/link/canonical"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "19cf68c2674bafbe0e6f6919c658cde1"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-942",
+     "level": "note",
+     "message": {
+      "text": "CWE-942 at GET /fla/cors/checked"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 88
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fla/cors/checked"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "e6e611ad3d01f8bff3c29121eaf93ced"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-942",
+     "level": "note",
+     "message": {
+      "text": "CWE-942 at POST /fla/password"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_access.py"
+        },
+        "region": {
+         "startLine": 93
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "POST /fla/password"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "21b518a6984ba8c8f7651158142880f1"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /fl/file/commonpath"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_injection.py"
+        },
+        "region": {
+         "startLine": 57
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fl/file/commonpath"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "656c4ac80878f39fc050960848494c55"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-22",
+     "level": "note",
+     "message": {
+      "text": "CWE-22 at GET /fl/file/from-dir"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_injection.py"
+        },
+        "region": {
+         "startLine": 52
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fl/file/from-dir"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "92a97750cb1f5c91fbb8e039b9bedb56"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-89",
+     "level": "note",
+     "message": {
+      "text": "CWE-89 at GET /fl/sql/named"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_injection.py"
+        },
+        "region": {
+         "startLine": 32
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fl/sql/named"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "253bde156f4e1cdd22a407cda6d81911"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-79",
+     "level": "note",
+     "message": {
+      "text": "CWE-79 at GET /fl/xss/json"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_injection.py"
+        },
+        "region": {
+         "startLine": 77
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fl/xss/json"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "775a787ec8e87b74406e21ee19c6f94f"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "FUSED-CWE-79",
+     "level": "note",
+     "message": {
+      "text": "CWE-79 at GET /fl/xss/safe"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "idioms_v2/fl_injection.py"
+        },
+        "region": {
+         "startLine": 72
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "GET /fl/xss/safe"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "c1258d22798d75e3ca7b0c7374f63bbd"
+     },
+     "properties": {
+      "confidence": "unknown",
+      "status": "needs_confirmation",
+      "priority": 0.32,
+      "data_origin": "synthetic",
+      "decision_reasons": [
+       "severity low (x2)",
+       "confidence unknown (x0.2)",
+       "data_origin=synthetic: not a real deployment",
+       "fusion: Not Reproduced - dynamic check did not reproduce; static evidence weak",
+       "dynamic check did not reproduce; kept for review at low priority"
+      ],
+      "evidence_sources": [
+       "llm",
+       "validator"
+      ]
+     }
+    },
+    {
+     "ruleId": "SAN-CWE-122",
+     "level": "error",
+     "message": {
+      "text": "heap-buffer-overflow"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "oob_write.c"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "oob_write.c:9"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "324b5a7cbf7a741db96606c7f83896be"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "remediated",
+      "priority": 0.32,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "validated fix (x0.1)",
+       "data_origin=fixture: not a real deployment",
+       "sanitizer report from a deterministic run"
+      ],
+      "evidence_sources": [
+       "ASan/UBSan"
+      ]
+     }
+    },
+    {
+     "ruleId": "SAN-CWE-416",
+     "level": "error",
+     "message": {
+      "text": "heap-use-after-free"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "uaf.c"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "uaf.c:15"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "92664c79af58cfd694a48f5a046d3238"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "remediated",
+      "priority": 0.32,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "validated fix (x0.1)",
+       "data_origin=fixture: not a real deployment",
+       "sanitizer report from a deterministic run"
+      ],
+      "evidence_sources": [
+       "ASan/UBSan"
+      ]
+     }
+    },
+    {
+     "ruleId": "SAN-CWE-415",
+     "level": "error",
+     "message": {
+      "text": "double-free"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "double_free.c"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "double_free.c:4"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "e9f8c2f0b57aa90491ff7c5b0c7541e2"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "remediated",
+      "priority": 0.32,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "validated fix (x0.1)",
+       "data_origin=fixture: not a real deployment",
+       "sanitizer report from a deterministic run"
+      ],
+      "evidence_sources": [
+       "ASan/UBSan"
+      ]
+     }
+    },
+    {
+     "ruleId": "SAN-CWE-122",
+     "level": "error",
+     "message": {
+      "text": "heap-buffer-overflow"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "heap_overflow.c"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "heap_overflow.c:3"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "8b3f8a2b89eadef079b62acf4fb3a022"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "remediated",
+      "priority": 0.32,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "validated fix (x0.1)",
+       "data_origin=fixture: not a real deployment",
+       "sanitizer report from a deterministic run"
+      ],
+      "evidence_sources": [
+       "ASan/UBSan"
+      ]
+     }
+    },
+    {
+     "ruleId": "SAN-CWE-122",
+     "level": "error",
+     "message": {
+      "text": "heap-buffer-overflow"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "int_overflow_alloc.c"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "int_overflow_alloc.c:10"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "b4d41fa59b4b468931ec73ce1c1a89b3"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "remediated",
+      "priority": 0.32,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "validated fix (x0.1)",
+       "data_origin=fixture: not a real deployment",
+       "sanitizer report from a deterministic run"
+      ],
+      "evidence_sources": [
+       "ASan/UBSan"
+      ]
+     }
+    },
+    {
+     "ruleId": "SAN-CWE-121",
+     "level": "error",
+     "message": {
+      "text": "stack-buffer-overflow"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "stack_overflow.c"
+        }
+       },
+       "logicalLocations": [
+        {
+         "name": "stack_overflow.c:4"
+        }
+       ]
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "b4af887eaa9ebfcb0c20e4d619f21117"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "remediated",
+      "priority": 0.32,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity high (x4)",
+       "confidence confirmed (x1.0)",
+       "validated fix (x0.1)",
+       "data_origin=fixture: not a real deployment",
+       "sanitizer report from a deterministic run"
+      ],
+      "evidence_sources": [
+       "ASan/UBSan"
+      ]
+     }
+    },
+    {
+     "ruleId": "SAN-CWE-190",
+     "level": "warning",
+     "message": {
+      "text": "ubsan: signed integer overflow: 2147483647 + 1 cannot be represented in type 'int'"
+     },
+     "locations": [
+      {
+       "physicalLocation": {
+        "artifactLocation": {
+         "uri": "signed_overflow_ub.c"
+        }
+       }
+      }
+     ],
+     "partialFingerprints": {
+      "cybershield/v1": "8ef26500a249230fd079ae771ba56c25"
+     },
+     "properties": {
+      "confidence": "confirmed",
+      "status": "remediated",
+      "priority": 0.24,
+      "data_origin": "fixture",
+      "decision_reasons": [
+       "severity medium (x3)",
+       "confidence confirmed (x1.0)",
+       "validated fix (x0.1)",
+       "data_origin=fixture: not a real deployment",
+       "sanitizer report from a deterministic run"
+      ],
+      "evidence_sources": [
+       "ASan/UBSan"
+      ]
+     }
+    }
+   ]
+  }
+ ]
+}

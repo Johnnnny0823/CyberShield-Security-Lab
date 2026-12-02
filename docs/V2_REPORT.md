@@ -112,7 +112,19 @@ sequenceDiagram
 ## 6. Results
 
 ### 6.1 Code Lab (dev data — not a generalisation claim)
-See `results/v2_experiment.md` (regenerated after the v2.2 comment-strip rerun). Summary in §6.6.
+Full table: `results/v2_experiment.md` (LLM prompt v2.2, comments stripped). Exact (file, anchor, CWE) scoring:
+
+| Dataset | A Semgrep P/R | B PyFlow P/R | C LLM P/R | D Union P/R | E Fused P/R | F Confirmed P/R |
+|---|---|---|---|---|---|---|
+| dev_fastapi | 0.83 / 0.63 | 1.00 / 1.00 | 0.50 / 0.50 | 0.62 / 1.00 | 0.89 / 1.00 | 1.00 / 0.88 |
+| dev_flask | 1.00 / 0.57 | 1.00 / 0.71 | 0.46 / 0.71 | 0.54 / 1.00 | 0.88 / 1.00 | 1.00 / 0.71 |
+| holdout_v1 (now dev) | 0.40 / 0.17 | 1.00 / 1.00 | 0.47 / 0.67 | 0.52 / 1.00 | 0.92 / 1.00 | 1.00 / 0.92 |
+| idioms_v2 | 0.63 / 0.22 | 1.00 / 1.00 | 0.47 / 0.61 | 0.56 / 1.00 | 0.75 / 0.91 | 1.00 / 0.74 |
+
+Reading: PyFlow was developed against these sets, so its 1.0 values are **fit to dev data**, not evidence of
+generalisation. The validator raises precision from the union's 0.52–0.62 to 0.75–0.92, and Confirmed-only
+gives 1.0 precision at a recall cost. The LLM alone stays near 0.5 precision. Fix validation: 27 Fix Validated,
+0 Fix Failed, 1 Fix Inconclusive. Cost per dataset: Semgrep 9–13 s, PyFlow < 0.1 s, LLM 255–949 s, validator 7–10 s.
 
 ### 6.2 Binary
 `results/elf_crosscheck.json`: three build variants. Our NX, RELRO, PIE, entry, section and segment counts
@@ -158,6 +170,9 @@ privacy, not detection. n-of-n is fragile under dropout. Inflated inputs are not
 - Rolling baselines absorb sustained attacks.
 - Flask signed sessions cannot be minted by the validator, so related CSRF checks end Inconclusive.
 - PyFlow on idioms_v2: the idioms were written after PyFlow existed, and route names hint at the class.
+- The frozen pipeline needed one amendment before the holdout run. Semgrep exceeded its 180 s timeout because the
+  whole lab root was bind-mounted. The fix mounts only the rules and the target. Findings were shown identical on
+  all 4 dev sets, and the change is recorded in `holdout_v2_freeze.json → amendments`.
 
 ## 9. Limitations
 - Python web code (Flask/FastAPI) only, small single-file apps. Taint is intra-module.

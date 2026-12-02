@@ -1,0 +1,575 @@
+{
+ "type": "bundle",
+ "id": "bundle--473f757d-9568-4953-b448-07fdec06e2eb",
+ "objects": [
+  {
+   "type": "identity",
+   "spec_version": "2.1",
+   "id": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "name": "CyberShield Security Lab (synthetic consortium)",
+   "identity_class": "system"
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--0dc5e672-56a7-598d-b527-0fefba02f24a",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: suspicious_url",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "suspicious_url",
+   "x_cybershield_evidence": [
+    {
+     "window": "w0",
+     "total": 54,
+     "threshold": 53,
+     "true_campaign_type": null
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--0ca943d6-c6e7-5b89-8b1b-2686931e6962",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: suspicious_url",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "suspicious_url",
+   "x_cybershield_evidence": [
+    {
+     "window": "w1",
+     "total": 55,
+     "threshold": 53,
+     "true_campaign_type": null
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--34343bf4-3abf-5337-a6b1-d447506ca7b1",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: pii_secret",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "pii_secret",
+   "x_cybershield_evidence": [
+    {
+     "window": "w2",
+     "total": 30,
+     "threshold": 24,
+     "true_campaign_type": "pii_secret"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--76dafc71-3b6f-599c-8c21-3e94567cde8b",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: pii_secret",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "pii_secret",
+   "x_cybershield_evidence": [
+    {
+     "window": "w8",
+     "total": 45,
+     "threshold": 24,
+     "true_campaign_type": "pii_secret"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--3a9f82e0-9b50-51c4-9da6-e1cafc1f7486",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: suspicious_url",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "suspicious_url",
+   "x_cybershield_evidence": [
+    {
+     "window": "w15",
+     "total": 54,
+     "threshold": 53,
+     "true_campaign_type": null
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--dcd2dedb-17bf-504b-a0be-695bd66b3757",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: api_anomaly",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "api_anomaly",
+   "x_cybershield_evidence": [
+    {
+     "window": "w17",
+     "total": 51,
+     "threshold": 42,
+     "true_campaign_type": "api_anomaly"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--409f192f-5b8e-5f66-88ee-81d7c94fc42d",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: prompt_injection",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "prompt_injection",
+   "x_cybershield_evidence": [
+    {
+     "window": "w19",
+     "total": 26,
+     "threshold": 21,
+     "true_campaign_type": "prompt_injection"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--61195a2f-8cbf-5943-9633-b6b3def31193",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: pii_secret",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "pii_secret",
+   "x_cybershield_evidence": [
+    {
+     "window": "w20",
+     "total": 25,
+     "threshold": 24,
+     "true_campaign_type": null
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--1304a501-db37-5fdd-8e7e-c58dc2a397a3",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: pii_secret",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "pii_secret",
+   "x_cybershield_evidence": [
+    {
+     "window": "w21",
+     "total": 43,
+     "threshold": 24,
+     "true_campaign_type": "pii_secret"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--1fbb0be6-5959-5efa-a2d3-a54cf40be3c5",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: software_vuln",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "software_vuln",
+   "x_cybershield_evidence": [
+    {
+     "window": "w23",
+     "total": 30,
+     "threshold": 21,
+     "true_campaign_type": "software_vuln"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--6c49a63b-64f3-538f-9c15-a21ce564b024",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: fraud_domain",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "fraud_domain",
+   "x_cybershield_evidence": [
+    {
+     "window": "w32",
+     "total": 52,
+     "threshold": 37,
+     "true_campaign_type": "fraud_domain"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--8ddbf208-1306-5c0a-b5de-524c6e09db60",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: suspicious_url",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "suspicious_url",
+   "x_cybershield_evidence": [
+    {
+     "window": "w35",
+     "total": 54,
+     "threshold": 53,
+     "true_campaign_type": "api_anomaly"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--cf138617-2043-5bb3-b3aa-d1d727c18f3f",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: api_anomaly",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "api_anomaly",
+   "x_cybershield_evidence": [
+    {
+     "window": "w35",
+     "total": 53,
+     "threshold": 42,
+     "true_campaign_type": "api_anomaly"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--cfcbbd8b-1694-5483-8264-50edee70da08",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: suspicious_url",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "suspicious_url",
+   "x_cybershield_evidence": [
+    {
+     "window": "w36",
+     "total": 63,
+     "threshold": 53,
+     "true_campaign_type": "software_vuln"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--541d26c7-cebc-56ab-924b-baf178eb0628",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: software_vuln",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "software_vuln",
+   "x_cybershield_evidence": [
+    {
+     "window": "w36",
+     "total": 37,
+     "threshold": 21,
+     "true_campaign_type": "software_vuln"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--1f41acd5-622c-599f-a56c-69bb24118833",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: suspicious_url",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "suspicious_url",
+   "x_cybershield_evidence": [
+    {
+     "window": "w38",
+     "total": 66,
+     "threshold": 53,
+     "true_campaign_type": "suspicious_url"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--4be4dddd-0536-56fe-8777-95671e5c118f",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: prompt_injection",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "prompt_injection",
+   "x_cybershield_evidence": [
+    {
+     "window": "w40",
+     "total": 40,
+     "threshold": 21,
+     "true_campaign_type": "prompt_injection"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--68fbc95d-e125-549c-8511-9f562d53fd72",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: suspicious_url",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "suspicious_url",
+   "x_cybershield_evidence": [
+    {
+     "window": "w43",
+     "total": 53,
+     "threshold": 53,
+     "true_campaign_type": "prompt_injection"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--ec3bd754-5829-57bb-a076-717258638691",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: prompt_injection",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "prompt_injection",
+   "x_cybershield_evidence": [
+    {
+     "window": "w43",
+     "total": 37,
+     "threshold": 21,
+     "true_campaign_type": "prompt_injection"
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  },
+  {
+   "type": "report",
+   "spec_version": "2.1",
+   "id": "report--b0a4db82-bf8c-50c6-b9f0-effa54175fce",
+   "created": "2026-12-02T22:14:24.000Z",
+   "modified": "2026-12-02T22:14:24.000Z",
+   "created_by_ref": "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433",
+   "name": "Cross-organisation campaign signal: suspicious_url",
+   "published": "2026-12-02T22:14:24.000Z",
+   "report_types": [
+    "threat-report"
+   ],
+   "object_refs": [
+    "identity--8e9210a6-2fef-59ea-a4ce-18944ccaa433"
+   ],
+   "description": "Aggregate count over a secret-shared round; no organisation-level data. SYNTHETIC.",
+   "x_cybershield_category": "suspicious_url",
+   "x_cybershield_evidence": [
+    {
+     "window": "w44",
+     "total": 59,
+     "threshold": 53,
+     "true_campaign_type": null
+    }
+   ],
+   "x_cybershield_data_origin": "synthetic",
+   "confidence": 50
+  }
+ ]
+}

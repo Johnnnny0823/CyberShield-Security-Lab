@@ -1,0 +1,1280 @@
+{
+  "dataset": "holdout_v2",
+  "model": "qwen2.5:7b",
+  "prompt_version": "llm-v2.2",
+  "options": {
+    "temperature": 0,
+    "seed": 7,
+    "num_ctx": 4096
+  },
+  "wall_seconds": 3020.8,
+  "units": [
+    {
+      "file": "clinic_portal.py",
+      "anchor": "GET /clinic/patients/search",
+      "findings": [
+        {
+          "file": "clinic_portal.py",
+          "anchor": "GET /clinic/patients/search",
+          "cwe": "CWE-89",
+          "line": 31,
+          "confidence": "high",
+          "evidence": "statement = \"SELECT name, note FROM patients WHERE name = '%s'\" % q",
+          "source": "q",
+          "sink": "db.execute(statement)",
+          "trust_boundary": "/patients/search route handler",
+          "preconditions": "User must be authenticated as 'alice' or 'bob'",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 619,
+      "output_tokens": 118,
+      "seconds": 343.5,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal.py",
+      "anchor": "GET /clinic/documents/{name}",
+      "findings": [
+        {
+          "file": "clinic_portal.py",
+          "anchor": "GET /clinic/documents/{name}",
+          "cwe": "CWE-22",
+          "line": 36,
+          "confidence": "high",
+          "evidence": "'target = DATA / 'public' / name'",
+          "source": "name",
+          "sink": "os path traversal",
+          "trust_boundary": "/public/",
+          "preconditions": "Attacker provides a malicious document name.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 557,
+      "output_tokens": 105,
+      "seconds": 66.3,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal.py",
+      "anchor": "GET /clinic/welcome",
+      "findings": [
+        {
+          "file": "clinic_portal.py",
+          "anchor": "GET /clinic/welcome",
+          "cwe": "CWE-79",
+          "line": 43,
+          "confidence": "high",
+          "evidence": "\"<h1>Welcome, ",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The code does not show how 'name' is sanitized or escaped before being used in the HTML response. However, based on the context, it's clear that user input is directly concatenated into an HTML string without any sanitization.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 522,
+      "output_tokens": 108,
+      "seconds": 71.96,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal.py",
+      "anchor": "GET /clinic/invite",
+      "findings": [
+        {
+          "file": "clinic_portal.py",
+          "anchor": "GET /clinic/invite",
+          "cwe": "CWE-862",
+          "line": 47,
+          "confidence": "high",
+          "evidence": "'https://' + request.headers.get('host', 'portal.example') + '/clinic/welcome'",
+          "source": "request.headers.get('host', 'portal.example')",
+          "sink": "URL construction",
+          "trust_boundary": "",
+          "preconditions": "An attacker can manipulate the Host header in an HTTP request.",
+          "uncertainty": "The trust boundary is not clearly defined in the code snippet, and there's no indication of whether the host header is trusted or not. However, it is used to build a URL without validation.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 523,
+      "output_tokens": 154,
+      "seconds": 100.84,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal.py",
+      "anchor": "GET /clinic/records/{record_id}",
+      "findings": [
+        {
+          "file": "clinic_portal.py",
+          "anchor": "GET /clinic/records/{record_id}",
+          "cwe": "CWE-862",
+          "line": 54,
+          "confidence": "medium",
+          "evidence": "if record_id not in records:",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "/records/{record_id}",
+          "preconditions": "The `records` dictionary must exist and be accessible.",
+          "uncertainty": "The existence of the `records` dictionary is not verified, and it's assumed to be defined elsewhere. If an attacker can manipulate this dictionary, they might cause IDOR.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 625,
+      "output_tokens": 141,
+      "seconds": 101.51,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal.py",
+      "anchor": "POST /clinic/roster/rebuild",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 529,
+      "output_tokens": 7,
+      "seconds": 10.37,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal.py",
+      "anchor": "GET /clinic/catalog",
+      "findings": [
+        {
+          "file": "clinic_portal.py",
+          "anchor": "GET /clinic/catalog",
+          "cwe": "CWE-89",
+          "line": 64,
+          "confidence": "high",
+          "evidence": "db.execute('SELECT name FROM patients WHERE name = ?', (q,)).fetchall()",
+          "source": "q",
+          "sink": "SQL query execution",
+          "trust_boundary": "database access layer",
+          "preconditions": "An attacker can provide a malicious input to the `q` parameter.",
+          "uncertainty": "None of the parameters are checked for SQL injection vulnerabilities.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 547,
+      "output_tokens": 130,
+      "seconds": 87.51,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal.py",
+      "anchor": "module",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 713,
+      "output_tokens": 7,
+      "seconds": 16.13,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal_fixed.py",
+      "anchor": "GET /clinic/patients/search",
+      "findings": [
+        {
+          "file": "clinic_portal_fixed.py",
+          "anchor": "GET /clinic/patients/search",
+          "cwe": "CWE-89",
+          "line": 31,
+          "confidence": "high",
+          "evidence": "db.execute('SELECT name, note FROM patients WHERE name = ?', (q,)).fetchall()",
+          "source": "q",
+          "sink": "SQL query execution",
+          "trust_boundary": "/patients/search route handler",
+          "preconditions": "An attacker must be able to send a request with a crafted 'q' parameter.",
+          "uncertainty": "None of the parameters are checked for SQL injection vulnerabilities.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 608,
+      "output_tokens": 136,
+      "seconds": 97.37,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal_fixed.py",
+      "anchor": "GET /clinic/documents/{name}",
+      "findings": [
+        {
+          "file": "clinic_portal_fixed.py",
+          "anchor": "GET /clinic/documents/{name}",
+          "cwe": "CWE-22",
+          "line": 36,
+          "confidence": "high",
+          "evidence": "if not target.is_relative_to(root) or not target.is_file():",
+          "source": "name",
+          "sink": "target.is_relative_to(root)",
+          "trust_boundary": "/documents/{name}",
+          "preconditions": "An attacker needs to provide a path that is not relative to the root directory.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 580,
+      "output_tokens": 122,
+      "seconds": 86.03,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal_fixed.py",
+      "anchor": "GET /clinic/welcome",
+      "findings": [
+        {
+          "file": "clinic_portal_fixed.py",
+          "anchor": "GET /clinic/welcome",
+          "cwe": "CWE-79",
+          "line": 43,
+          "confidence": "low",
+          "evidence": "'<h1>Welcome, ' + escape(name) + '</h1>'",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The `escape` function from the `html` module is used to prevent XSS. However, it's not clear if this is sufficient for all possible inputs and edge cases.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 524,
+      "output_tokens": 105,
+      "seconds": 75.26,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal_fixed.py",
+      "anchor": "GET /clinic/invite",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 513,
+      "output_tokens": 7,
+      "seconds": 10.23,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal_fixed.py",
+      "anchor": "GET /clinic/records/{record_id}",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 662,
+      "output_tokens": 7,
+      "seconds": 11.22,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal_fixed.py",
+      "anchor": "POST /clinic/roster/rebuild",
+      "findings": [
+        {
+          "file": "clinic_portal_fixed.py",
+          "anchor": "POST /clinic/roster/rebuild",
+          "cwe": "CWE-862",
+          "line": 60,
+          "confidence": "medium",
+          "evidence": "@router.post('/roster/rebuild')\ndef rebuild(request: Request):\nglobal revision\nif caller(request) != 'alice':\n    raise HTTPException(403, 'Role required')\nrevision += 1",
+          "source": "caller(request)",
+          "sink": "revision += 1",
+          "trust_boundary": "",
+          "preconditions": "The attacker must be able to send a POST request to /roster/rebuild without being 'alice'.",
+          "uncertainty": "The code does not provide a way to verify the ownership of the clinic roster or check if the user has the necessary permissions. The role requirement is hardcoded and there's no additional context provided.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 632,
+      "output_tokens": 188,
+      "seconds": 126.7,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal_fixed.py",
+      "anchor": "GET /clinic/catalog",
+      "findings": [
+        {
+          "file": "clinic_portal_fixed.py",
+          "anchor": "GET /clinic/catalog",
+          "cwe": "CWE-89",
+          "line": 68,
+          "confidence": "high",
+          "evidence": "db.execute('SELECT name FROM patients WHERE name = ?', (q,)).fetchall()",
+          "source": "q",
+          "sink": "SQL query execution",
+          "trust_boundary": "database access layer",
+          "preconditions": "An attacker can provide a malicious input to the `q` parameter.",
+          "uncertainty": "None of the parameters are checked for SQL injection vulnerabilities.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 547,
+      "output_tokens": 130,
+      "seconds": 91.33,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "clinic_portal_fixed.py",
+      "anchor": "module",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 713,
+      "output_tokens": 7,
+      "seconds": 15.0,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service.py",
+      "anchor": "POST /ledger/transfer",
+      "findings": [
+        {
+          "file": "ledger_service.py",
+          "anchor": "POST /ledger/transfer",
+          "cwe": "CWE-306",
+          "line": 49,
+          "confidence": "high",
+          "evidence": "@ledger.post('/transfer')",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "/transfer route handler",
+          "preconditions": "User must be authenticated via cookies and have a valid user ID.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 645,
+      "output_tokens": 109,
+      "seconds": 76.34,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service.py",
+      "anchor": "POST /ledger/close",
+      "findings": [
+        {
+          "file": "ledger_service.py",
+          "anchor": "POST /ledger/close",
+          "cwe": "CWE-306",
+          "line": 65,
+          "confidence": "high",
+          "evidence": "if incoming.headers.get('X-User') != 'alice' and not hmac.compare_digest(incoming.args.get('key', ''), closing_key):",
+          "source": "incoming.headers['X-User']",
+          "sink": "abort(403)",
+          "trust_boundary": "between client and server",
+          "preconditions": "The attacker must send a request with an invalid 'X-User' header or incorrect 'key' parameter.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 576,
+      "output_tokens": 151,
+      "seconds": 114.26,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service.py",
+      "anchor": "POST /ledger/login",
+      "findings": [
+        {
+          "file": "ledger_service.py",
+          "anchor": "POST /ledger/login",
+          "cwe": "CWE-306",
+          "line": 72,
+          "confidence": "high",
+          "evidence": "'user' = incoming.args.get('user', '')",
+          "source": "incoming.args.get('user', '')",
+          "sink": "if user not in passwords or ...",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to provide a username and password.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 628,
+      "output_tokens": 122,
+      "seconds": 85.96,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service.py",
+      "anchor": "POST /ledger/tickets",
+      "findings": [
+        {
+          "file": "ledger_service.py",
+          "anchor": "POST /ledger/tickets",
+          "cwe": "CWE-862",
+          "line": 81,
+          "confidence": "high",
+          "evidence": "@ledger.post('/tickets')",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "/tickets route handler",
+          "preconditions": "An attacker must be able to send a POST request to /ledger/tickets.",
+          "uncertainty": "The code does not provide information about the authentication mechanism used to verify 'alice'. It is assumed that this is a placeholder for actual user authentication.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 649,
+      "output_tokens": 138,
+      "seconds": 92.85,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service.py",
+      "anchor": "POST /ledger/reconcile",
+      "findings": [
+        {
+          "file": "ledger_service.py",
+          "anchor": "POST /ledger/reconcile",
+          "cwe": "CWE-862",
+          "line": 90,
+          "confidence": "medium",
+          "evidence": "if incoming.headers.get('X-User') != 'alice' and incoming.args.get('ticket', '') not in tickets:",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between client and server",
+          "preconditions": "The attacker must be able to send a request with an `X-User` header or a `ticket` parameter.",
+          "uncertainty": "The `tickets` list is not defined within the provided code snippet, so it's unclear where it comes from. If this list is populated with user-specific data, then the check might be effective; otherwise, it could lead to IDOR vulnerabilities.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 580,
+      "output_tokens": 187,
+      "seconds": 115.8,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service.py",
+      "anchor": "GET /ledger/search",
+      "findings": [
+        {
+          "file": "ledger_service.py",
+          "anchor": "GET /ledger/search",
+          "cwe": "CWE-89",
+          "line": 100,
+          "confidence": "high",
+          "evidence": "cursor.execute(f\"SELECT owner, memo FROM entries WHERE memo = '{memo}'\")",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "None of the parameters are checked against a whitelist or allow-list.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 624,
+      "output_tokens": 86,
+      "seconds": 70.16,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service.py",
+      "anchor": "GET /ledger/info",
+      "findings": [
+        {
+          "file": "ledger_service.py",
+          "anchor": "GET /ledger/info",
+          "cwe": "CWE-862",
+          "line": 108,
+          "confidence": "high",
+          "evidence": "'(DATA / 'help.txt').read_text()'",
+          "source": "n/a",
+          "sink": "file read operation",
+          "trust_boundary": "between information() function and the file system",
+          "preconditions": "user is authenticated but not authorized to access certain files",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 563,
+      "output_tokens": 119,
+      "seconds": 80.08,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "ledger_service.py",
+          "anchor": "module",
+          "cwe": "CWE-916",
+          "line": 14,
+          "confidence": "low",
+          "evidence": "'DATA.mkdir(exist_ok=True)'",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The trust boundary is not clearly defined in the code, and it's unclear if this path is used to serve files directly. If so, an attacker could potentially exploit this to read or write arbitrary files.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "ledger_service.py",
+          "anchor": "module",
+          "cwe": "CWE-328",
+          "line": 20,
+          "confidence": "low",
+          "evidence": "'closing_key = 'orchid-ledger-credential-2419''",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The hardcoded key is used for some purpose, but the context is not provided. If this is a secret used in cryptographic operations, it should be generated securely and stored externally.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "ledger_service.py",
+          "anchor": "module",
+          "cwe": "CWE-327",
+          "line": 21,
+          "confidence": "low",
+          "evidence": "'hashlib.sha256(p.encode()).hexdigest() for u, p in {'alice': 'AprilDesk7!', 'bob': 'RiverDesk8!'}.items()'",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "SHA-256 is a strong hash function, but the salt or other parameters are not used. If this password hashing is intended for security purposes, it should use a proper library with appropriate salts and work factors.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "ledger_service.py",
+          "anchor": "module",
+          "cwe": "CWE-330",
+          "line": 19,
+          "confidence": "low",
+          "evidence": "'balances = {'alice': 100, 'bob': 100}'",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The balances are hardcoded and not protected by any authorization checks. An attacker could potentially manipulate these values if they gain access to the application state.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 775,
+      "output_tokens": 415,
+      "seconds": 296.83,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service_fixed.py",
+      "anchor": "POST /ledger/transfer",
+      "findings": [
+        {
+          "file": "ledger_service_fixed.py",
+          "anchor": "POST /ledger/transfer",
+          "cwe": "CWE-862",
+          "line": 60,
+          "confidence": "medium",
+          "evidence": "amount = incoming.args.get('amount', type=int)",
+          "source": "n/a",
+          "sink": "balances[user] -= amount",
+          "trust_boundary": "",
+          "preconditions": "User must be authenticated and have cookies set with 'portal_user'.",
+          "uncertainty": "The code does not check if the user has permission to transfer the specified amount. An attacker could potentially send a large amount that exceeds the balance of the user.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 677,
+      "output_tokens": 137,
+      "seconds": 95.12,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service_fixed.py",
+      "anchor": "POST /ledger/close",
+      "findings": [
+        {
+          "file": "ledger_service_fixed.py",
+          "anchor": "POST /ledger/close",
+          "cwe": "CWE-862",
+          "line": 70,
+          "confidence": "medium",
+          "evidence": "if incoming.headers.get('X-User') != 'alice' and not hmac.compare_digest(incoming.args.get('key', ''), closing_key):",
+          "source": "n/a",
+          "sink": "abort(403)",
+          "trust_boundary": "between client and server",
+          "preconditions": "The attacker must be able to send a request with an incorrect 'X-User' header or a wrong 'key' parameter.",
+          "uncertainty": "The check for the user's identity is based on a hard-coded username. An attacker could potentially exploit this if the application is misconfigured or if the username is leaked.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 576,
+      "output_tokens": 181,
+      "seconds": 39.54,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service_fixed.py",
+      "anchor": "POST /ledger/login",
+      "findings": [
+        {
+          "file": "ledger_service_fixed.py",
+          "anchor": "POST /ledger/login",
+          "cwe": "CWE-306",
+          "line": 75,
+          "confidence": "high",
+          "evidence": "@ledger.post('/login')",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 675,
+      "output_tokens": 64,
+      "seconds": 47.01,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service_fixed.py",
+      "anchor": "POST /ledger/tickets",
+      "findings": [
+        {
+          "file": "ledger_service_fixed.py",
+          "anchor": "POST /ledger/tickets",
+          "cwe": "CWE-862",
+          "line": 91,
+          "confidence": "medium",
+          "evidence": "@ledger.post('/tickets')\ndef ticket():\n    if identity() != 'alice':\n        abort(403)",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between client and server",
+          "preconditions": "The attacker must be able to send a request with an `X-User` header that is not 'alice'.",
+          "uncertainty": "The `identity` function relies on the presence of an `X-User` header, which may not be controlled by the server. The value 'alice' is hardcoded and could be bypassed if the attacker can manipulate this header.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 637,
+      "output_tokens": 187,
+      "seconds": 132.79,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service_fixed.py",
+      "anchor": "POST /ledger/reconcile",
+      "findings": [
+        {
+          "file": "ledger_service_fixed.py",
+          "anchor": "POST /ledger/reconcile",
+          "cwe": "CWE-862",
+          "line": 97,
+          "confidence": "medium",
+          "evidence": "if incoming.headers.get('X-User') != 'alice' and incoming.args.get('ticket', '') not in tickets:",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between client and server",
+          "preconditions": "The attacker must send a request with an 'X-User' header not equal to 'alice' or a 'ticket' parameter not present in the `tickets` list.",
+          "uncertainty": "The `tickets` list is not defined within the provided code snippet, so it's unclear where it comes from. If this list is populated with user-specific data, the check might be effective; otherwise, it could lead to IDOR vulnerabilities.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 580,
+      "output_tokens": 197,
+      "seconds": 90.64,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service_fixed.py",
+      "anchor": "GET /ledger/search",
+      "findings": [
+        {
+          "file": "ledger_service_fixed.py",
+          "anchor": "GET /ledger/search",
+          "cwe": "CWE-89",
+          "line": 108,
+          "confidence": "high",
+          "evidence": "'SELECT owner, memo FROM entries WHERE memo = ?', (memo,)",
+          "source": "memo",
+          "sink": "SQL query execution",
+          "trust_boundary": "database server",
+          "preconditions": "User-controlled input in 'memo' parameter",
+          "uncertainty": "",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 623,
+      "output_tokens": 109,
+      "seconds": 18.3,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service_fixed.py",
+      "anchor": "GET /ledger/info",
+      "findings": [
+        {
+          "file": "ledger_service_fixed.py",
+          "anchor": "GET /ledger/info",
+          "cwe": "CWE-862",
+          "line": 116,
+          "confidence": "high",
+          "evidence": "'(DATA / 'help.txt').read_text()'",
+          "source": "n/a",
+          "sink": "file read operation",
+          "trust_boundary": "between information() and the file system",
+          "preconditions": "user is authenticated",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 563,
+      "output_tokens": 111,
+      "seconds": 17.64,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ledger_service_fixed.py",
+      "anchor": "module",
+      "findings": [
+        {
+          "file": "ledger_service_fixed.py",
+          "anchor": "module",
+          "cwe": "CWE-942",
+          "line": 16,
+          "confidence": "high",
+          "evidence": "(DATA / filename).write_text(content)",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "filesystem access",
+          "preconditions": "An attacker can manipulate the filenames or content.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "ledger_service_fixed.py",
+          "anchor": "module",
+          "cwe": "CWE-328",
+          "line": 24,
+          "confidence": "medium",
+          "evidence": "hashlib.pbkdf2_hmac('sha256', password.encode(), salt, 600000)",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "password storage",
+          "preconditions": "An attacker needs to guess or obtain a password.",
+          "uncertainty": "The strength of the hash function is adequate but the iteration count might be too low.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "ledger_service_fixed.py",
+          "anchor": "module",
+          "cwe": "CWE-352",
+          "line": 10,
+          "confidence": "medium",
+          "evidence": "url_prefix='/ledger'",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "HTTP request handling",
+          "preconditions": "An attacker can send requests to a different domain.",
+          "uncertainty": "The application does not validate the Host header.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "ledger_service_fixed.py",
+          "anchor": "module",
+          "cwe": "CWE-798",
+          "line": 22,
+          "confidence": "high",
+          "evidence": "'alice': 'AprilDesk7!', 'bob': 'RiverDesk8!'",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "password storage",
+          "preconditions": "An attacker can access the source code.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 828,
+      "output_tokens": 437,
+      "seconds": 69.38,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub.py",
+      "anchor": "GET /media/download",
+      "findings": [
+        {
+          "file": "media_hub.py",
+          "anchor": "GET /media/download",
+          "cwe": "CWE-22",
+          "line": 38,
+          "confidence": "high",
+          "evidence": "'file' from request.args.get('file', 'sample.txt')",
+          "source": "request.args['file']",
+          "sink": "Path construction and file reading",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker can manipulate the 'file' parameter in the request.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 499,
+      "output_tokens": 123,
+      "seconds": 18.06,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub.py",
+      "anchor": "GET /media/preview",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 536,
+      "output_tokens": 7,
+      "seconds": 1.89,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub.py",
+      "anchor": "GET /media/share",
+      "findings": [
+        {
+          "file": "media_hub.py",
+          "anchor": "GET /media/share",
+          "cwe": "CWE-798",
+          "line": 48,
+          "confidence": "high",
+          "evidence": "'authority = request.environ.get('HTTP_HOST', 'portal.example')",
+          "source": "request.environ['HTTP_HOST']",
+          "sink": "urlunsplit(('https', authority, '/media/preview', '', ''))",
+          "trust_boundary": "n/a",
+          "preconditions": "An attacker can manipulate the HTTP Host header.",
+          "uncertainty": "The value of the HTTP_HOST header could be controlled by an attacker, leading to potential misconfiguration or security issues.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 521,
+      "output_tokens": 150,
+      "seconds": 22.71,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub.py",
+      "anchor": "GET /media/assets/{asset_id}",
+      "findings": [
+        {
+          "file": "media_hub.py",
+          "anchor": "GET /media/assets/{asset_id}",
+          "cwe": "CWE-862",
+          "line": 53,
+          "confidence": "medium",
+          "evidence": "@media.get('/assets/<asset_id>')",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between client and server",
+          "preconditions": "The attacker must know the asset ID.",
+          "uncertainty": "The `assets` dictionary is not defined in the provided code, so it's unclear if this check is effective. Also, there's no indication of whether `asset_id` should be an integer or a string.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 627,
+      "output_tokens": 148,
+      "seconds": 22.31,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub.py",
+      "anchor": "POST /media/publish",
+      "findings": [
+        {
+          "file": "media_hub.py",
+          "anchor": "POST /media/publish",
+          "cwe": "CWE-862",
+          "line": 60,
+          "confidence": "high",
+          "evidence": "'asset_id = request.args.get('asset_id', 'a1')'",
+          "source": "request.args['asset_id']",
+          "sink": "published.append(asset_id)",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to provide a manipulated 'asset_id' parameter.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 552,
+      "output_tokens": 125,
+      "seconds": 18.74,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub.py",
+      "anchor": "POST /media/layout",
+      "findings": [
+        {
+          "file": "media_hub.py",
+          "anchor": "POST /media/layout",
+          "cwe": "CWE-862",
+          "line": 74,
+          "confidence": "medium",
+          "evidence": "if value not in ('grid', 'list')",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The `preferences` dictionary is not checked for ownership, meaning any user could potentially overwrite another's preference.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 584,
+      "output_tokens": 87,
+      "seconds": 13.52,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub.py",
+      "anchor": "GET /media/labels",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 532,
+      "output_tokens": 7,
+      "seconds": 1.8,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub.py",
+      "anchor": "module",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 679,
+      "output_tokens": 7,
+      "seconds": 2.14,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub_fixed.py",
+      "anchor": "GET /media/download",
+      "findings": [
+        {
+          "file": "media_hub_fixed.py",
+          "anchor": "GET /media/download",
+          "cwe": "CWE-22",
+          "line": 40,
+          "confidence": "high",
+          "evidence": "'file' from request.args.get('file', 'sample.txt')",
+          "source": "request.args['file']",
+          "sink": "Path traversal via file parameter",
+          "trust_boundary": "between client and server",
+          "preconditions": "Attacker provides a path that attempts to access files outside the intended directory.",
+          "uncertainty": "n/a",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 499,
+      "output_tokens": 125,
+      "seconds": 18.8,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub_fixed.py",
+      "anchor": "GET /media/preview",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 538,
+      "output_tokens": 7,
+      "seconds": 1.7,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub_fixed.py",
+      "anchor": "GET /media/share",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 514,
+      "output_tokens": 7,
+      "seconds": 1.4,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub_fixed.py",
+      "anchor": "GET /media/assets/{asset_id}",
+      "findings": [
+        {
+          "file": "media_hub_fixed.py",
+          "anchor": "GET /media/assets/{asset_id}",
+          "cwe": "CWE-862",
+          "line": 54,
+          "confidence": "medium",
+          "evidence": "@media.get('/assets/<asset_id>')",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The 'assets' variable is not defined in the provided code, so it's unclear where the asset data comes from. If this data source is untrusted or improperly validated, there could be an IDOR vulnerability.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 659,
+      "output_tokens": 107,
+      "seconds": 16.86,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub_fixed.py",
+      "anchor": "POST /media/publish",
+      "findings": [
+        {
+          "file": "media_hub_fixed.py",
+          "anchor": "POST /media/publish",
+          "cwe": "CWE-862",
+          "line": 65,
+          "confidence": "high",
+          "evidence": "if request.headers.get('X-User') != 'alice':",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between client and server",
+          "preconditions": "An attacker needs to send a request with an X-User header that does not match 'alice'.",
+          "uncertainty": "The check is performed on a hard-coded value, which may not cover all necessary cases.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 679,
+      "output_tokens": 141,
+      "seconds": 21.08,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub_fixed.py",
+      "anchor": "POST /media/layout",
+      "findings": [
+        {
+          "file": "media_hub_fixed.py",
+          "anchor": "POST /media/layout",
+          "cwe": "CWE-328",
+          "line": 81,
+          "confidence": "medium",
+          "evidence": "origin = request.headers.get('Origin')",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The hard-coded list of allowed origins is not provided, and it's unclear if this check is comprehensive or if there are other CORS policies in place.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 663,
+      "output_tokens": 94,
+      "seconds": 14.81,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub_fixed.py",
+      "anchor": "GET /media/labels",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 532,
+      "output_tokens": 7,
+      "seconds": 1.6,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "media_hub_fixed.py",
+      "anchor": "module",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 679,
+      "output_tokens": 7,
+      "seconds": 1.84,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ops_console.py",
+      "anchor": "GET /ops/jobs",
+      "findings": [
+        {
+          "file": "ops_console.py",
+          "anchor": "GET /ops/jobs",
+          "cwe": "CWE-89",
+          "line": 21,
+          "confidence": "high",
+          "evidence": "sql = f'SELECT {field} FROM jobs WHERE name = ?'",
+          "source": "request.args.get('q', 'daily')",
+          "sink": "sql injection vulnerability in the SQL query",
+          "trust_boundary": "/ops/jobs route handler",
+          "preconditions": "An attacker can provide a malicious value for 'q' parameter.",
+          "uncertainty": "The database connection and `database.execute` method are not shown, so we cannot verify if parameter binding is used.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 571,
+      "output_tokens": 152,
+      "seconds": 26.1,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ops_console.py",
+      "anchor": "GET /ops/manual",
+      "findings": [
+        {
+          "file": "ops_console.py",
+          "anchor": "GET /ops/manual",
+          "cwe": "CWE-22",
+          "line": 26,
+          "confidence": "high",
+          "evidence": "'target = archive.get(request.args.get('name', 'manual'))'",
+          "source": "request.args.get('name', 'manual')",
+          "sink": "archive.get(...)",
+          "trust_boundary": "/ops/manual route handler",
+          "preconditions": "An attacker needs to provide a crafted 'name' parameter.",
+          "uncertainty": "The `archive` object is not defined in the provided code snippet, so we cannot verify its implementation. However, based on the pattern, it likely involves file system traversal.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 525,
+      "output_tokens": 156,
+      "seconds": 23.57,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ops_console.py",
+      "anchor": "GET /ops/banner",
+      "findings": [
+        {
+          "file": "ops_console.py",
+          "anchor": "GET /ops/banner",
+          "cwe": "CWE-79",
+          "line": 33,
+          "confidence": "medium",
+          "evidence": "'<h1>' + str(escape(request.args.get('title', 'Operations'))) + '</h1>'",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The code uses markupsafe.escape to mitigate XSS, but the input is still untrusted and could potentially lead to other types of attacks if not properly handled.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 499,
+      "output_tokens": 99,
+      "seconds": 14.59,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ops_console.py",
+      "anchor": "GET /ops/fingerprint",
+      "findings": [
+        {
+          "file": "ops_console.py",
+          "anchor": "GET /ops/fingerprint",
+          "cwe": "CWE-327",
+          "line": 37,
+          "confidence": "high",
+          "evidence": "'(DATA / 'status.txt').read_bytes()'",
+          "source": "n/a",
+          "sink": "n/a",
+          "trust_boundary": "between application and filesystem",
+          "preconditions": "An attacker with knowledge of the DATA directory structure.",
+          "uncertainty": "The path to the file is hardcoded and not validated, which could lead to a path traversal vulnerability.",
+          "model": "qwen2.5:7b"
+        }
+      ],
+      "dropped": [],
+      "prompt_tokens": 519,
+      "output_tokens": 129,
+      "seconds": 19.09,
+      "cached": false,
+      "error": null
+    },
+    {
+      "file": "ops_console.py",
+      "anchor": "module",
+      "findings": [],
+      "dropped": [],
+      "prompt_tokens": 591,
+      "output_tokens": 7,
+      "seconds": 1.84,
+      "cached": false,
+      "error": null
+    }
+  ]
+}

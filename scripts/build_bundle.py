@@ -60,8 +60,12 @@ def evaluation_section():
     v2p = R / "holdout_v2_run.json"
     if v2p.exists() and json.loads(v2p.read_text(encoding="utf-8")).get("status") == "complete":
         v2 = json.loads(v2p.read_text(encoding="utf-8"))
-        holdouts.append({"name": "holdout_v2（V2 凍結管線，執行一次）", "note": "不同作者、技術隔離產生；標籤經獨立複核",
-                         "rows": [{"name": k, "m": s["exact"]} for k, s in v2["result"]["arms"].items()]})
+        keys = ("precision", "recall", "f1", "tp", "fp", "fn", "unlabeled")
+        holdouts.append({"name": "holdout_v2（V2 凍結管線，2026-12-03 執行一次）",
+                         "note": "不同作者（隔離容器中的 Codex）產生；標籤經另一個獨立 session 複核，44 筆中 43 筆一致，"
+                                 "1 筆分歧已裁決；17 個漏洞、11 種 CWE",
+                         "rows": [{"name": k, "m": {x: s["exact"][x] for x in keys}}
+                                  for k, s in v2["result"]["arms"].items()]})
     else:
         holdouts.append({"name": "holdout_v2", "note": "尚未執行", "rows": [],
                          "empty": "V2 管線已凍結；保留集產生與標籤複核完成後只執行一次。"})
@@ -81,9 +85,13 @@ def evaluation_section():
             "V1「協作讓偵測召回從 0.2 提升」：來自固定閾值 ≥3；閾值 ≥2 即全部偵測，不是協作的證據。",
             "V1「LLM 分析」：實際是關鍵字／AST 啟發式，已改名並由 V2 真正的本機 LLM 取代。",
             "V1 開發集上的高分不代表泛化：holdout_v1 的一次性結果顯示發現能力才是瓶頸。",
+            "V2 開發集上的 PyFlow 1.0/1.0 與融合 0.9/1.0：holdout_v2 顯示這些數字是對開發資料的擬合，不是泛化表現。",
             "V1 ASan 案例的結束碼：wsl bash -c 讓 $? 被外層 shell 展開，記錄值一律為 0。",
         ],
         "negative": [
+            "holdout_v2（V2 管線，一次性）：融合結果 P 0.83／R 0.59，只確認者 P 1.00／R 0.53；開發集上的 1.0 是擬合結果。",
+            "holdout_v2：PyFlow 從開發集的 1.0/1.0 降到 0.90/0.53；本機 LLM P 0.32；Semgrep 只找到 17 個中的 1 個。",
+            "holdout_v2：驗證器的跨站判準重現不出 SameSite=None 的 session，把 2 個真實 CSRF 判成未重現；未重現不等於不存在。",
             "holdout_v1（V1 管線）：Semgrep recall 0.17、V1 啟發式 0.33；驗證去除所有誤報，但也丟掉 2 個真陽性。",
             "本機 LLM（7B）單獨使用時 precision 約 0.5，會對已修補檔案提出候選；只適合當候選證據。",
             "秘密分享不提升偵測準確度（與明文加總完全相同），且 n-of-n 在掉線時明顯較差，也無法抵抗灌水輸入。",
