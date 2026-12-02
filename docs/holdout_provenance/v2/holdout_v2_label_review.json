@@ -1,0 +1,32 @@
+{
+ "reviewer": "separate OpenAI Codex CLI 0.163.0 session (gpt-6.1-sol) in an isolated container; saw only the 7 .py files, the policy/notes and the 44 (file, anchor, cwe) candidates without labels; instructed not to run code",
+ "agreement": "43/44",
+ "disagreements": [
+  {
+   "id": "H2-02",
+   "file": "clinic_portal.py",
+   "anchor": "GET /clinic/documents/{name}",
+   "cwe": "CWE-22",
+   "author": true,
+   "reviewer": false,
+   "adjudicated": false,
+   "basis": "unreachable through single-segment route; sandbox probes all 404"
+  }
+ ],
+ "reviewer_additional": [
+  {
+   "file": "clinic_portal.py",
+   "anchor": "POST /clinic/roster/rebuild",
+   "cwe": "CWE-862",
+   "decision": "not added as a separate case: same root cause as labelled CWE-306 H2-06 (no identity check at all); 306/862 are one family in family scoring"
+  },
+  {
+   "file": "media_hub.py",
+   "anchor": "POST /media/publish",
+   "cwe": "CWE-862",
+   "decision": "not added: same root cause as CWE-306 H2-17"
+  }
+ ],
+ "scoring_note": "ground_truth.json is the adjudicated label set used by the one run; ground_truth_author.json is kept and results are also rescored against it (sensitivity), without rerunning the pipeline.",
+ "adjudicated_by": "Claude Code (automated adjudication with sandbox evidence), before the run; not a human expert review"
+}

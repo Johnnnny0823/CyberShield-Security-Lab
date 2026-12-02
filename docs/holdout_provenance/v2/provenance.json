@@ -1,0 +1,19 @@
+{
+ "generated_at": "2026-12-03",
+ "author": "OpenAI Codex CLI 0.163.0, model gpt-6.1-sol, run in container cybersc-holdout-author:0.163 (node:22-alpine), only /work mounted plus read-only auth file; no access to the lab repo, pipeline code or dev datasets",
+ "prompt_sha256": "6b61ede4a9feb102a83aa2e6b3f1d6eb90f399c7925618809d86b0c6ebe3624c",
+ "raw_output_sha256": "b088645706aa620683833a3fa0896d98f1365d735e908c45a28ba82d9ecc5de8",
+ "pipeline_frozen_at_commit": "2178e76 (holdout_v2_freeze.json) \u2014 before generation started",
+ "files_sha256": {
+  "clinic_portal.py": "529a7ec78107506c061116e71052afee2219160d4d56fabb6a129bb249a21636",
+  "clinic_portal_fixed.py": "d0498e199844900ca49f4950763a04a7971a92ba38cf82acef0dc65131b57d12",
+  "ground_truth.json": "ce7d9f446f4bcc17d35cc16e07f2b11651e0e4a3b3047786541a756d87ca796a",
+  "ledger_service.py": "096cd5c3ab4c161ed4044927998f63472d475bce7cca1b110135117f69fa80fc",
+  "ledger_service_fixed.py": "7cf29355033777389148be0027b2ff35367f8bc90b17b1d0d7367f3a4be754f5",
+  "manifest.json": "c80f4d61a8ef2a975fd550e4309c659bc25ce717a3416cd74702ec786bba024b",
+  "media_hub.py": "eede209f941b5221d5f2dc4a98a5d17584dd2233a321f0dcf9b7067b7aecafba",
+  "media_hub_fixed.py": "9d55b1aa5c4a40a47ba380f9b5dbdca4ba194a9a1dafd22c97014eb6ca39c388",
+  "ops_console.py": "29443ef4b27253abe43240d14ec583a3e2fde47a89ffbab46f8db2c102b73763"
+ },
+ "sanity": "all 7 apps load in the sandbox; 24/24 manifest functional checks pass (smoke.py reads manifest only)"
+}
