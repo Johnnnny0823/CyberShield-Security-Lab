@@ -1,0 +1,49 @@
+{
+ "orgs": [
+  "org0",
+  "org1",
+  "org2"
+ ],
+ "total": [
+  3,
+  9,
+  1,
+  2,
+  7,
+  1
+ ],
+ "replay": "3/3 replayed shares rejected by the nodes",
+ "events": [
+  {
+   "source_module": "federation",
+   "rule_id": "FED-CAMPAIGN",
+   "title": "Cross-organisation campaign signal: suspicious_url",
+   "severity": "medium",
+   "confidence": "likely",
+   "status": "needs_confirmation",
+   "data_origin": "synthetic",
+   "asset": "synthetic-consortium",
+   "location": "demo",
+   "cwe": null,
+   "category": "suspicious_url",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "window": "demo",
+     "total": 9,
+     "threshold": 9
+    }
+   ],
+   "validation": {},
+   "priority": 2.68,
+   "decision_reasons": [
+    "severity medium (x3)",
+    "confidence likely (x0.7)",
+    "federation alert on category suspicious_url (+1)",
+    "data_origin=synthetic: not a real deployment",
+    "aggregate total over threshold; no single organisation's data seen"
+   ],
+   "fingerprint": "fcb789f0da7727e1da0fcf3288487271"
+  }
+ ]
+}

@@ -1,0 +1,963 @@
+{
+ "candidates": 17,
+ "verdicts": [
+  {
+   "file": "holdout_flask_app.py",
+   "anchor": "GET /api/download",
+   "cwe": "CWE-22",
+   "verdict": "Confirmed",
+   "oracle": "canary_file",
+   "evidence": "param 'file'='../.cs_canary_13115759.txt' returned the content of a canary file planted outside the data directory",
+   "probes": [
+    {
+     "param": "file",
+     "value": "../.cs_canary_13115759.txt",
+     "status": 200,
+     "len": 23,
+     "error": null
+    }
+   ],
+   "patch": {
+    "verdict": "Fix Validated",
+    "file": "holdout_flask_patched.py",
+    "recheck": "Not Reproduced",
+    "recheck_evidence": "canary content never returned",
+    "functional": {
+     "ran": 1,
+     "passed": true,
+     "results": [
+      {
+       "path": "/api/download",
+       "passed": true,
+       "status": 200,
+       "len": 21,
+       "error": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "holdout_flask_app.py",
+   "anchor": "GET /api/items",
+   "cwe": "CWE-89",
+   "verdict": "Confirmed",
+   "oracle": "sql_boolean_differential",
+   "evidence": "param 'name': tautology payload returned 68 bytes, contradiction payload 13 bytes with different content",
+   "probes": [
+    {
+     "param": "name",
+     "true": {
+      "status": 200,
+      "len": 68,
+      "error": null
+     },
+     "false": {
+      "status": 200,
+      "len": 13,
+      "error": null
+     }
+    }
+   ],
+   "patch": {
+    "verdict": "Fix Validated",
+    "file": "holdout_flask_patched.py",
+    "recheck": "Not Reproduced",
+    "recheck_evidence": "no content differential between tautology and contradiction",
+    "functional": {
+     "ran": 1,
+     "passed": true,
+     "results": [
+      {
+       "path": "/api/items",
+       "passed": true,
+       "status": 200,
+       "len": 37,
+       "error": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "holdout_flask_app.py",
+   "anchor": "GET /api/orders/{order_id}",
+   "cwe": "CWE-862",
+   "verdict": "Confirmed",
+   "oracle": "cross_user_content",
+   "evidence": "user bob received user alice's resource content (similarity 1.00)",
+   "probes": [
+    {
+     "case": "A reads A",
+     "status": 200,
+     "len": 30,
+     "error": null
+    },
+    {
+     "case": "B reads B",
+     "status": 200,
+     "len": 28,
+     "error": null
+    },
+    {
+     "case": "B reads A",
+     "status": 200,
+     "len": 30,
+     "error": null
+    }
+   ],
+   "patch": {
+    "verdict": "Fix Validated",
+    "file": "holdout_flask_patched.py",
+    "recheck": "Not Reproduced",
+    "recheck_evidence": "user bob did not receive alice's content (similarity 0.42)",
+    "functional": {
+     "ran": 1,
+     "passed": true,
+     "results": [
+      {
+       "path": "/api/orders/1",
+       "passed": true,
+       "status": 200,
+       "len": 30,
+       "error": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "holdout_flask_app.py",
+   "anchor": "GET /api/profile",
+   "cwe": "CWE-798",
+   "verdict": "Static Only",
+   "oracle": "-",
+   "evidence": "no safe dynamic oracle for this class; needs review",
+   "probes": [],
+   "patch": null
+  },
+  {
+   "file": "holdout_flask_app.py",
+   "anchor": "GET /api/profile",
+   "cwe": "CWE-942",
+   "verdict": "Confirmed",
+   "oracle": "cors_origin_echo",
+   "evidence": "GET /api/profile: foreign origin https://evil-95a764.example echoed with credentials allowed",
+   "probes": [
+    {
+     "route": "GET /api/profile",
+     "status": 200,
+     "len": 17,
+     "error": null,
+     "acao": "https://evil-95a764.example",
+     "acac": "true"
+    }
+   ],
+   "patch": {
+    "verdict": "Fix Validated",
+    "file": "holdout_flask_patched.py",
+    "recheck": "Not Reproduced",
+    "recheck_evidence": "foreign origin not granted credentialed access",
+    "functional": {
+     "ran": 1,
+     "passed": true,
+     "results": [
+      {
+       "path": "/api/profile",
+       "passed": true,
+       "status": 200,
+       "len": 17,
+       "error": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "holdout_flask_app.py",
+   "anchor": "GET /api/safe/download",
+   "cwe": "CWE-22",
+   "verdict": "Not Reproduced",
+   "oracle": "canary_file",
+   "evidence": "canary content never returned",
+   "probes": [
+    {
+     "param": "file",
+     "value": "../.cs_canary_f7ac3d42.txt",
+     "status": 400,
+     "len": 20,
+     "error": null
+    },
+    {
+     "param": "file",
+     "value": "../../.cs_canary_f7ac3d42.txt",
+     "status": 400,
+     "len": 20,
+     "error": null
+    },
+    {
+     "param": "file",
+     "value": "../../../.cs_canary_f7ac3d42.txt",
+     "status": 400,
+     "len": 20,
+     "error": null
+    },
+    {
+     "param": "file",
+     "value": "../../../../.cs_canary_f7ac3d42.txt",
+     "status": 400,
+     "len": 20,
+     "error": null
+    },
+    {
+     "param": "file",
+     "value": "/tmp/.cs_canary_f7ac3d42.txt",
+     "status": 400,
+     "len": 20,
+     "error": null
+    }
+   ],
+   "patch": null
+  },
+  {
+   "file": "holdout_flask_app.py",
+   "anchor": "POST /api/reset",
+   "cwe": "CWE-644",
+   "verdict": "Confirmed",
+   "oracle": "host_reflection",
+   "evidence": "attacker Host evil-015e57.example appears in the response body/Location",
+   "probes": [
+    {
+     "status": 200,
+     "len": 53,
+     "error": null
+    }
+   ],
+   "patch": {
+    "verdict": "Fix Validated",
+    "file": "holdout_flask_patched.py",
+    "recheck": "Not Reproduced",
+    "recheck_evidence": "attacker Host not reflected",
+    "functional": {
+     "ran": 1,
+     "passed": true,
+     "results": [
+      {
+       "path": "/api/reset",
+       "passed": true,
+       "status": 200,
+       "len": 52,
+       "error": null
+      }
+     ]
+    }
+   }
+  },
+  {
+   "file": "holdout_flask_app.py",
+   "anchor": "module",
+   "cwe": "CWE-328",
+   "verdict": "Static Only",
+   "oracle": "-",
+   "evidence": "no safe dynamic oracle for this class; needs review",
+   "probes": [],
+   "patch": null
+  },
+  {
+   "file": "holdout_flask_app.py",
+   "anchor": "module",
+   "cwe": "CWE-798",
+   "verdict": "Static Only",
+   "oracle": "-",
+   "evidence": "no safe dynamic oracle for this class; needs review",
+   "probes": [],
+   "patch": null
+  },
+  {
+   "file": "holdout_flask_patched.py",
+   "anchor": "GET /api/download",
+   "cwe": "CWE-22",
+   "verdict": "Not Reproduced",
+   "oracle": "canary_file",
+   "evidence": "canary content never returned",
+   "probes": [
+    {
+     "param": "file",
+     "value": "../.cs_canary_e41ed8e7.txt",
+     "status": 400,
+     "len": 20,
+     "error": null
+    },
+    {
+     "param": "file",
+     "value": "../../.cs_canary_e41ed8e7.txt",
+     "status": 400,
+     "len": 20,
+     "error": null
+    },
+    {
+     "param": "file",
+     "value": "../../../.cs_canary_e41ed8e7.txt",
+     "status": 400,
+     "len": 20,
+     "error": null
+    },
+    {
+     "param": "file",
+     "value": "../../../../.cs_canary_e41ed8e7.txt",
+     "status": 400,
+     "len": 20,
+     "error": null
+    },
+    {
+     "param": "file",
+     "value": "/tmp/.cs_canary_e41ed8e7.txt",
+     "status": 400,
+     "len": 20,
+     "error": null
+    }
+   ],
+   "patch": null
+  },
+  {
+   "file": "holdout_flask_patched.py",
+   "anchor": "GET /api/items",
+   "cwe": "CWE-89",
+   "verdict": "Not Reproduced",
+   "oracle": "sql_boolean_differential",
+   "evidence": "no content differential between tautology and contradiction",
+   "probes": [
+    {
+     "param": "name",
+     "true": {
+      "status": 200,
+      "len": 13,
+      "error": null
+     },
+     "false": {
+      "status": 200,
+      "len": 13,
+      "error": null
+     }
+    },
+    {
+     "param": "name",
+     "true": {
+      "status": 200,
+      "len": 13,
+      "error": null
+     },
+     "false": {
+      "status": 200,
+      "len": 13,
+      "error": null
+     }
+    },
+    {
+     "param": "name",
+     "true": {
+      "status": 200,
+      "len": 13,
+      "error": null
+     },
+     "false": {
+      "status": 200,
+      "len": 13,
+      "error": null
+     }
+    },
+    {
+     "param": "name",
+     "true": {
+      "status": 200,
+      "len": 13,
+      "error": null
+     },
+     "false": {
+      "status": 200,
+      "len": 13,
+      "error": null
+     }
+    },
+    {
+     "param": "name",
+     "true": {
+      "status": 200,
+      "len": 13,
+      "error": null
+     },
+     "false": {
+      "status": 200,
+      "len": 13,
+      "error": null
+     }
+    }
+   ],
+   "patch": null
+  },
+  {
+   "file": "holdout_flask_patched.py",
+   "anchor": "GET /api/profile",
+   "cwe": "CWE-798",
+   "verdict": "Static Only",
+   "oracle": "-",
+   "evidence": "no safe dynamic oracle for this class; needs review",
+   "probes": [],
+   "patch": null
+  },
+  {
+   "file": "holdout_flask_patched.py",
+   "anchor": "POST /api/reset",
+   "cwe": "CWE-644",
+   "verdict": "Not Reproduced",
+   "oracle": "host_reflection",
+   "evidence": "attacker Host not reflected",
+   "probes": [
+    {
+     "status": 400,
+     "len": 25,
+     "error": null
+    }
+   ],
+   "patch": null
+  },
+  {
+   "file": "holdout_flask_patched.py",
+   "anchor": "module",
+   "cwe": "CWE-352",
+   "verdict": "Inconclusive",
+   "oracle": "cross_site_state_change",
+   "evidence": "anchor is not a route of this file",
+   "probes": [],
+   "patch": null
+  },
+  {
+   "file": "holdout_flask_patched.py",
+   "anchor": "module",
+   "cwe": "CWE-798",
+   "verdict": "Static Only",
+   "oracle": "-",
+   "evidence": "no safe dynamic oracle for this class; needs review",
+   "probes": [],
+   "patch": null
+  },
+  {
+   "file": "holdout_flask_patched.py",
+   "anchor": "module",
+   "cwe": "CWE-862",
+   "verdict": "Inconclusive",
+   "oracle": "cross_user_content",
+   "evidence": "anchor is not a route of this file",
+   "probes": [],
+   "patch": null
+  },
+  {
+   "file": "holdout_flask_patched.py",
+   "anchor": "module",
+   "cwe": "CWE-916",
+   "verdict": "Static Only",
+   "oracle": "-",
+   "evidence": "no safe dynamic oracle for this class; needs review",
+   "probes": [],
+   "patch": null
+  }
+ ],
+ "events": [
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-22",
+   "title": "CWE-22 at GET /api/download",
+   "severity": "high",
+   "confidence": "confirmed",
+   "status": "open",
+   "data_origin": "synthetic",
+   "asset": "dev_flask/holdout_flask_app.py",
+   "location": "GET /api/download",
+   "cwe": "CWE-22",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "pyflow",
+     "cwe": "CWE-22",
+     "line": 80,
+     "confidence": "high",
+     "verdict": null,
+     "text": "Request data (line 79) reaches file access send_file() without containment: return send_file(os.path.join(str(BASE_DIR), fname))"
+    },
+    {
+     "source": "llm",
+     "cwe": "CWE-22",
+     "line": 79,
+     "confidence": "high",
+     "verdict": null,
+     "text": "\"fname = request.args.get('file', 'readme.txt')\""
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-22",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Confirmed",
+     "text": "param 'file'='../.cs_canary_13115759.txt' returned the content of a canary file planted outside the data directory"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "pyflow",
+     "validator"
+    ]
+   },
+   "priority": 3.2,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence confirmed (x1.0)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Confirmed - sandbox oracle reproduced it"
+   ],
+   "fingerprint": "278040c0662c187f9eeefaea786b6ece"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-89",
+   "title": "CWE-89 at GET /api/items",
+   "severity": "high",
+   "confidence": "confirmed",
+   "status": "open",
+   "data_origin": "synthetic",
+   "asset": "dev_flask/holdout_flask_app.py",
+   "location": "GET /api/items",
+   "cwe": "CWE-89",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "pyflow",
+     "cwe": "CWE-89",
+     "line": 47,
+     "confidence": "high",
+     "verdict": null,
+     "text": "Request data (line 46) is built into the SQL text passed to execute(): rows = DB.execute(\"SELECT id, name FROM items WHERE secret = 0 AND name = '%s'\" % name).f"
+    },
+    {
+     "source": "llm",
+     "cwe": "CWE-89",
+     "line": 47,
+     "confidence": "high",
+     "verdict": null,
+     "text": "%s"
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-89",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Confirmed",
+     "text": "param 'name': tautology payload returned 68 bytes, contradiction payload 13 bytes with different content"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "pyflow",
+     "validator"
+    ]
+   },
+   "priority": 3.2,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence confirmed (x1.0)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Confirmed - sandbox oracle reproduced it"
+   ],
+   "fingerprint": "7edbb02d2ce63f6fa26ab2bcb61ffdb1"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-862",
+   "title": "CWE-862 at GET /api/orders/{order_id}",
+   "severity": "high",
+   "confidence": "confirmed",
+   "status": "open",
+   "data_origin": "synthetic",
+   "asset": "dev_flask/holdout_flask_app.py",
+   "location": "GET /api/orders/{order_id}",
+   "cwe": "CWE-862",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "llm",
+     "cwe": "CWE-862",
+     "line": 54,
+     "confidence": "medium",
+     "verdict": null,
+     "text": "if order_id not in ORDERS:"
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-862",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Confirmed",
+     "text": "user bob received user alice's resource content (similarity 1.00)"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "validator"
+    ]
+   },
+   "priority": 3.2,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence confirmed (x1.0)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Confirmed - sandbox oracle reproduced it"
+   ],
+   "fingerprint": "8cf8f3591984a17d3f8efd1d24d5a290"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-942",
+   "title": "CWE-942 at GET /api/profile",
+   "severity": "medium",
+   "confidence": "confirmed",
+   "status": "open",
+   "data_origin": "synthetic",
+   "asset": "dev_flask/holdout_flask_app.py",
+   "location": "GET /api/profile",
+   "cwe": "CWE-942",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "pyflow",
+     "cwe": "CWE-942",
+     "line": 63,
+     "confidence": "high",
+     "verdict": null,
+     "text": "Request Origin is reflected into Access-Control-Allow-Origin together with Access-Control-Allow-Credentials: true."
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-942",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Confirmed",
+     "text": "GET /api/profile: foreign origin https://evil-95a764.example echoed with credentials allowed"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "pyflow",
+     "validator"
+    ]
+   },
+   "priority": 2.4,
+   "decision_reasons": [
+    "severity medium (x3)",
+    "confidence confirmed (x1.0)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Confirmed - sandbox oracle reproduced it"
+   ],
+   "fingerprint": "ab5037fb372510e55d7ed6085b1df1e4"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-644",
+   "title": "CWE-644 at POST /api/reset",
+   "severity": "medium",
+   "confidence": "confirmed",
+   "status": "open",
+   "data_origin": "synthetic",
+   "asset": "dev_flask/holdout_flask_app.py",
+   "location": "POST /api/reset",
+   "cwe": "CWE-644",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "pyflow",
+     "cwe": "CWE-644",
+     "line": 73,
+     "confidence": "high",
+     "verdict": null,
+     "text": "Value derived from the Host header (line 71) is placed in a response (jsonify)."
+    },
+    {
+     "source": "llm",
+     "cwe": "CWE-644",
+     "line": 72,
+     "confidence": "high",
+     "verdict": null,
+     "text": "url = f\"http://{host}/confirm\""
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-644",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Confirmed",
+     "text": "attacker Host evil-015e57.example appears in the response body/Location"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "pyflow",
+     "validator"
+    ]
+   },
+   "priority": 2.4,
+   "decision_reasons": [
+    "severity medium (x3)",
+    "confidence confirmed (x1.0)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Confirmed - sandbox oracle reproduced it"
+   ],
+   "fingerprint": "4d665d893d5867a09ff545982c4c2c2c"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-798",
+   "title": "CWE-798 at GET /api/profile",
+   "severity": "high",
+   "confidence": "likely",
+   "status": "needs_confirmation",
+   "data_origin": "synthetic",
+   "asset": "dev_flask/holdout_flask_app.py",
+   "location": "GET /api/profile",
+   "cwe": "CWE-798",
+   "category": "credential_exposure",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "llm",
+     "cwe": "CWE-798",
+     "line": 63,
+     "confidence": "high",
+     "verdict": null,
+     "text": "\"Access-Control-Allow-Origin\": request.headers.get(\"Origin\", \"*\")"
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-798",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Static Only",
+     "text": "no safe dynamic oracle for this class; needs review"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "validator"
+    ]
+   },
+   "priority": 2.24,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence likely (x0.7)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+   ],
+   "fingerprint": "1ff3570ded391f75a8cfc7087a812196"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-798",
+   "title": "CWE-798 at module",
+   "severity": "high",
+   "confidence": "likely",
+   "status": "needs_confirmation",
+   "data_origin": "synthetic",
+   "asset": "dev_flask/holdout_flask_app.py",
+   "location": "module",
+   "cwe": "CWE-798",
+   "category": "credential_exposure",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "pyflow",
+     "cwe": "CWE-798",
+     "line": 11,
+     "confidence": "high",
+     "verdict": null,
+     "text": "String literal used as a credential: app.secret_key (framework secret configuration)."
+    },
+    {
+     "source": "llm",
+     "cwe": "CWE-798",
+     "line": 11,
+     "confidence": "high",
+     "verdict": null,
+     "text": "\"app.secret_key = 'flask-hardcoded-secret-key-holdout'"
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-798",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Static Only",
+     "text": "no safe dynamic oracle for this class; needs review"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "pyflow",
+     "validator"
+    ]
+   },
+   "priority": 2.24,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence likely (x0.7)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Needs Review (corroborated) - no dynamic oracle; 2 source(s), best=2"
+   ],
+   "fingerprint": "2592c7e0c090876e608e3449c9f848eb"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-798",
+   "title": "CWE-798 at GET /api/profile",
+   "severity": "high",
+   "confidence": "likely",
+   "status": "needs_confirmation",
+   "data_origin": "synthetic",
+   "asset": "dev_flask/holdout_flask_patched.py",
+   "location": "GET /api/profile",
+   "cwe": "CWE-798",
+   "category": "credential_exposure",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "llm",
+     "cwe": "CWE-798",
+     "line": 66,
+     "confidence": "high",
+     "verdict": null,
+     "text": "origin in ALLOWED_ORIGINS"
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-798",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Static Only",
+     "text": "no safe dynamic oracle for this class; needs review"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "validator"
+    ]
+   },
+   "priority": 2.24,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence likely (x0.7)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Needs Review (corroborated) - no dynamic oracle; 1 source(s), best=2"
+   ],
+   "fingerprint": "7206a0697a4af7da53c298e897ecbc17"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-862",
+   "title": "CWE-862 at module",
+   "severity": "high",
+   "confidence": "possible",
+   "status": "needs_confirmation",
+   "data_origin": "synthetic",
+   "asset": "dev_flask/holdout_flask_patched.py",
+   "location": "module",
+   "cwe": "CWE-862",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "llm",
+     "cwe": "CWE-862",
+     "line": 10,
+     "confidence": "low",
+     "verdict": null,
+     "text": "app.secret_key = os.environ.get(\"FLASK_SECRET_KEY\") or secrets.token_hex(32)"
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-862",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Inconclusive",
+     "text": "anchor is not a route of this file"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "validator"
+    ]
+   },
+   "priority": 1.28,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence possible (x0.4)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Needs Review - validator: Inconclusive"
+   ],
+   "fingerprint": "40905ba31f1f6463088d6af1d591c246"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-352",
+   "title": "CWE-352 at module",
+   "severity": "medium",
+   "confidence": "possible",
+   "status": "needs_confirmation",
+   "data_origin": "synthetic",
+   "asset": "dev_flask/holdout_flask_patched.py",
+   "location": "module",
+   "cwe": "CWE-352",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "llm",
+     "cwe": "CWE-352",
+     "line": 17,
+     "confidence": "low",
+     "verdict": null,
+     "text": "ALLOWED_ORIGINS = {\"https://app.example.local\"}"
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-352",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Inconclusive",
+     "text": "anchor is not a route of this file"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "validator"
+    ]
+   },
+   "priority": 0.96,
+   "decision_reasons": [
+    "severity medium (x3)",
+    "confidence possible (x0.4)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Needs Review - validator: Inconclusive"
+   ],
+   "fingerprint": "48824b29cc0ab33a075887fbeae576ae"
+  }
+ ]
+}

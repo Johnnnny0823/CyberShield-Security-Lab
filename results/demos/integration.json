@@ -1,0 +1,338 @@
+{
+ "events": 154,
+ "by_module": {
+  "code_lab": 111,
+  "binary": 12,
+  "federation": 20,
+  "analytics": 4,
+  "memory": 7
+ },
+ "export_checks": {
+  "sarif_results": 130,
+  "sarif_errors": [],
+  "stix_objects": 21,
+  "stix_errors": []
+ },
+ "top5": [
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-862",
+   "title": "CWE-862 at GET /api/docs/{doc_id}",
+   "severity": "high",
+   "confidence": "confirmed",
+   "status": "open",
+   "data_origin": "synthetic",
+   "asset": "dev_fastapi/vuln_fastapi_app.py",
+   "location": "GET /api/docs/{doc_id}",
+   "cwe": "CWE-862",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "semgrep",
+     "cwe": "CWE-862",
+     "line": 66,
+     "confidence": "medium",
+     "verdict": null,
+     "text": "workspace.rules.cybersc-python-missing-authz-idor"
+    },
+    {
+     "source": "pyflow",
+     "cwe": "CWE-862",
+     "line": 70,
+     "confidence": "medium",
+     "verdict": null,
+     "text": "GET /api/docs/{doc_id} looks up a per-user object by a client-supplied id (line 70) with no comparison against the caller's identity."
+    },
+    {
+     "source": "llm",
+     "cwe": "CWE-862",
+     "line": 66,
+     "confidence": "medium",
+     "verdict": null,
+     "text": "@app.get(\"/api/docs/{doc_id}\")"
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-862",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Confirmed",
+     "text": "user bob received user alice's resource content (similarity 1.00)"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "pyflow",
+     "semgrep",
+     "validator"
+    ]
+   },
+   "priority": 3.2,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence confirmed (x1.0)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Confirmed - sandbox oracle reproduced it"
+   ],
+   "fingerprint": "be47cd14f3a871a2c2c8a9721f81afdb"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-22",
+   "title": "CWE-22 at GET /api/files/download",
+   "severity": "high",
+   "confidence": "confirmed",
+   "status": "open",
+   "data_origin": "synthetic",
+   "asset": "dev_fastapi/vuln_fastapi_app.py",
+   "location": "GET /api/files/download",
+   "cwe": "CWE-22",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "semgrep",
+     "cwe": "CWE-22",
+     "line": 101,
+     "confidence": "medium",
+     "verdict": null,
+     "text": "workspace.rules.cybersc-python-path-traversal"
+    },
+    {
+     "source": "pyflow",
+     "cwe": "CWE-22",
+     "line": 104,
+     "confidence": "high",
+     "verdict": null,
+     "text": "Request data (line 100) reaches file access FileResponse() without containment: return FileResponse(target)"
+    },
+    {
+     "source": "llm",
+     "cwe": "CWE-22",
+     "line": 101,
+     "confidence": "high",
+     "verdict": null,
+     "text": "\"target = os.path.join(str(BASE_FILES_DIR), filename)\""
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-22",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Confirmed",
+     "text": "param 'filename'='../.cs_canary_bbf05abd.txt' returned the content of a canary file planted outside the data directory"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "pyflow",
+     "semgrep",
+     "validator"
+    ]
+   },
+   "priority": 3.2,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence confirmed (x1.0)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Confirmed - sandbox oracle reproduced it"
+   ],
+   "fingerprint": "01ef3e2e3c04947e63e173b9eaad9a73"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-89",
+   "title": "CWE-89 at GET /api/users/search",
+   "severity": "high",
+   "confidence": "confirmed",
+   "status": "open",
+   "data_origin": "synthetic",
+   "asset": "dev_fastapi/vuln_fastapi_app.py",
+   "location": "GET /api/users/search",
+   "cwe": "CWE-89",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "pyflow",
+     "cwe": "CWE-89",
+     "line": 77,
+     "confidence": "high",
+     "verdict": null,
+     "text": "Request data (line 75) is built into the SQL text passed to execute(): rows = DB_CONN.execute(query).fetchall()"
+    },
+    {
+     "source": "llm",
+     "cwe": "CWE-89",
+     "line": 76,
+     "confidence": "high",
+     "verdict": null,
+     "text": "query = f\"SELECT id, username, role FROM users WHERE username = '{username}'\""
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-89",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Confirmed",
+     "text": "param 'username': tautology payload returned 98 bytes, contradiction payload 14 bytes with different content"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "pyflow",
+     "validator"
+    ]
+   },
+   "priority": 3.2,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence confirmed (x1.0)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Confirmed - sandbox oracle reproduced it"
+   ],
+   "fingerprint": "d3710ae1bb29414aac23842f5cb4f5d5"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-306",
+   "title": "CWE-306 at POST /api/admin/promote",
+   "severity": "high",
+   "confidence": "confirmed",
+   "status": "open",
+   "data_origin": "synthetic",
+   "asset": "dev_fastapi/vuln_fastapi_app.py",
+   "location": "POST /api/admin/promote",
+   "cwe": "CWE-306",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "semgrep",
+     "cwe": "CWE-306",
+     "line": 60,
+     "confidence": "medium",
+     "verdict": null,
+     "text": "workspace.rules.cybersc-python-missing-auth-fastapi"
+    },
+    {
+     "source": "pyflow",
+     "cwe": "CWE-306",
+     "line": 61,
+     "confidence": "medium",
+     "verdict": null,
+     "text": "POST /api/admin/promote looks privileged (path) and no authentication check was found in the handler, its dependencies or decorators."
+    },
+    {
+     "source": "llm",
+     "cwe": "CWE-862",
+     "line": 61,
+     "confidence": "high",
+     "verdict": null,
+     "text": "\"@app.post(\"/api/admin/promote\")\\ndef promote_user(username: str):\""
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-306",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Confirmed",
+     "text": "request without credentials produced the same content as the privileged user (similarity 1.00)"
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-862",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Inconclusive",
+     "text": "policy has no ownership for route"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "pyflow",
+     "semgrep",
+     "validator"
+    ]
+   },
+   "priority": 3.2,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence confirmed (x1.0)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Confirmed - sandbox oracle reproduced it",
+    "conflict: CWE mismatch: semgrep=CWE-306, pyflow=CWE-306, llm=CWE-862"
+   ],
+   "fingerprint": "d75655d99db5ce6df4125d72c5222b40"
+  },
+  {
+   "source_module": "code_lab",
+   "rule_id": "FUSED-CWE-22",
+   "title": "CWE-22 at GET /api/download",
+   "severity": "high",
+   "confidence": "confirmed",
+   "status": "open",
+   "data_origin": "synthetic",
+   "asset": "dev_flask/holdout_flask_app.py",
+   "location": "GET /api/download",
+   "cwe": "CWE-22",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "semgrep",
+     "cwe": "CWE-22",
+     "line": 80,
+     "confidence": "medium",
+     "verdict": null,
+     "text": "workspace.rules.cybersc-python-path-traversal"
+    },
+    {
+     "source": "pyflow",
+     "cwe": "CWE-22",
+     "line": 80,
+     "confidence": "high",
+     "verdict": null,
+     "text": "Request data (line 79) reaches file access send_file() without containment: return send_file(os.path.join(str(BASE_DIR), fname))"
+    },
+    {
+     "source": "llm",
+     "cwe": "CWE-22",
+     "line": 79,
+     "confidence": "high",
+     "verdict": null,
+     "text": "\"fname = request.args.get('file', 'readme.txt')\""
+    },
+    {
+     "source": "validator",
+     "cwe": "CWE-22",
+     "line": 0,
+     "confidence": "medium",
+     "verdict": "Confirmed",
+     "text": "param 'file'='../.cs_canary_090850dd.txt' returned the content of a canary file planted outside the data directory"
+    }
+   ],
+   "validation": {
+    "sources": [
+     "llm",
+     "pyflow",
+     "semgrep",
+     "validator"
+    ]
+   },
+   "priority": 3.2,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence confirmed (x1.0)",
+    "data_origin=synthetic: not a real deployment",
+    "fusion: Confirmed - sandbox oracle reproduced it"
+   ],
+   "fingerprint": "278040c0662c187f9eeefaea786b6ece"
+  }
+ ]
+}

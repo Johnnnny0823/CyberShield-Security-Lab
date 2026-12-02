@@ -1,0 +1,258 @@
+{
+ "elf": [
+  {
+   "binary": "default",
+   "protections": {
+    "nx": true,
+    "pie": true,
+    "relro": "Full",
+    "canary": true,
+    "fortify": []
+   },
+   "events": [
+    {
+     "source_module": "binary",
+     "rule_id": "ELF-DANGEROUS-IMPORT",
+     "title": "Imports strcpy",
+     "severity": "low",
+     "confidence": "possible",
+     "status": "needs_confirmation",
+     "data_origin": "fixture",
+     "asset": "default",
+     "location": "strcpy",
+     "cwe": null,
+     "category": "binary_hardening",
+     "exposure": "unknown",
+     "evidence": [
+      {
+       "source": "pyelftools",
+       "import": "strcpy"
+      }
+     ],
+     "validation": {},
+     "priority": 0.64,
+     "decision_reasons": [
+      "severity low (x2)",
+      "confidence possible (x0.4)",
+      "data_origin=fixture: not a real deployment",
+      "an import alone does not show misuse"
+     ],
+     "fingerprint": "2706a13b77824ad9b24d1fcf8d709065"
+    }
+   ]
+  },
+  {
+   "binary": "execstack",
+   "protections": {
+    "nx": false,
+    "pie": true,
+    "relro": "Full",
+    "canary": true,
+    "fortify": []
+   },
+   "events": [
+    {
+     "source_module": "binary",
+     "rule_id": "ELF-NX",
+     "title": "Executable stack (NX disabled)",
+     "severity": "high",
+     "confidence": "confirmed",
+     "status": "open",
+     "data_origin": "fixture",
+     "asset": "execstack",
+     "location": "nx",
+     "cwe": null,
+     "category": "binary_hardening",
+     "exposure": "unknown",
+     "evidence": [
+      {
+       "source": "pyelftools",
+       "field": "nx",
+       "value": false
+      }
+     ],
+     "validation": {
+      "crosscheck": "readelf/objdump agree"
+     },
+     "priority": 3.2,
+     "decision_reasons": [
+      "severity high (x4)",
+      "confidence confirmed (x1.0)",
+      "data_origin=fixture: not a real deployment",
+      "read from ELF headers; equals readelf output"
+     ],
+     "fingerprint": "b110aed6b758b519328f4ff97e6189b1"
+    },
+    {
+     "source_module": "binary",
+     "rule_id": "ELF-DANGEROUS-IMPORT",
+     "title": "Imports strcpy",
+     "severity": "low",
+     "confidence": "possible",
+     "status": "needs_confirmation",
+     "data_origin": "fixture",
+     "asset": "execstack",
+     "location": "strcpy",
+     "cwe": null,
+     "category": "binary_hardening",
+     "exposure": "unknown",
+     "evidence": [
+      {
+       "source": "pyelftools",
+       "import": "strcpy"
+      }
+     ],
+     "validation": {},
+     "priority": 0.64,
+     "decision_reasons": [
+      "severity low (x2)",
+      "confidence possible (x0.4)",
+      "data_origin=fixture: not a real deployment",
+      "an import alone does not show misuse"
+     ],
+     "fingerprint": "c02903dddd8d0a32985908909fa705b6"
+    }
+   ]
+  },
+  {
+   "binary": "no_pie",
+   "protections": {
+    "nx": true,
+    "pie": false,
+    "relro": "Partial",
+    "canary": true,
+    "fortify": []
+   },
+   "events": [
+    {
+     "source_module": "binary",
+     "rule_id": "ELF-PIE",
+     "title": "Not position independent (no PIE)",
+     "severity": "medium",
+     "confidence": "confirmed",
+     "status": "open",
+     "data_origin": "fixture",
+     "asset": "no_pie",
+     "location": "pie",
+     "cwe": null,
+     "category": "binary_hardening",
+     "exposure": "unknown",
+     "evidence": [
+      {
+       "source": "pyelftools",
+       "field": "pie",
+       "value": false
+      }
+     ],
+     "validation": {
+      "crosscheck": "readelf/objdump agree"
+     },
+     "priority": 2.4,
+     "decision_reasons": [
+      "severity medium (x3)",
+      "confidence confirmed (x1.0)",
+      "data_origin=fixture: not a real deployment",
+      "read from ELF headers; equals readelf output"
+     ],
+     "fingerprint": "2c97ed7f754b59dcf0bea98951e8b4c6"
+    },
+    {
+     "source_module": "binary",
+     "rule_id": "ELF-RELRO",
+     "title": "RELRO Partial",
+     "severity": "low",
+     "confidence": "confirmed",
+     "status": "open",
+     "data_origin": "fixture",
+     "asset": "no_pie",
+     "location": "relro",
+     "cwe": null,
+     "category": "binary_hardening",
+     "exposure": "unknown",
+     "evidence": [
+      {
+       "source": "pyelftools",
+       "field": "relro",
+       "value": "Partial"
+      }
+     ],
+     "validation": {
+      "crosscheck": "readelf/objdump agree"
+     },
+     "priority": 1.6,
+     "decision_reasons": [
+      "severity low (x2)",
+      "confidence confirmed (x1.0)",
+      "data_origin=fixture: not a real deployment",
+      "read from ELF headers; equals readelf output"
+     ],
+     "fingerprint": "b5d1bf0db38fceb31288fad793fbc829"
+    },
+    {
+     "source_module": "binary",
+     "rule_id": "ELF-DANGEROUS-IMPORT",
+     "title": "Imports strcpy",
+     "severity": "low",
+     "confidence": "possible",
+     "status": "needs_confirmation",
+     "data_origin": "fixture",
+     "asset": "no_pie",
+     "location": "strcpy",
+     "cwe": null,
+     "category": "binary_hardening",
+     "exposure": "unknown",
+     "evidence": [
+      {
+       "source": "pyelftools",
+       "import": "strcpy"
+      }
+     ],
+     "validation": {},
+     "priority": 0.64,
+     "decision_reasons": [
+      "severity low (x2)",
+      "confidence possible (x0.4)",
+      "data_origin=fixture: not a real deployment",
+      "an import alone does not show misuse"
+     ],
+     "fingerprint": "e0aa891d527a51c7e8fc01294c7e4498"
+    }
+   ]
+  }
+ ],
+ "memory": [
+  {
+   "source_module": "memory",
+   "rule_id": "SAN-CWE-122",
+   "title": "heap-buffer-overflow",
+   "severity": "high",
+   "confidence": "confirmed",
+   "status": "remediated",
+   "data_origin": "fixture",
+   "asset": "heap_overflow.c",
+   "location": "heap_overflow.c:3",
+   "cwe": "CWE-122",
+   "category": "code_vuln",
+   "exposure": "unknown",
+   "evidence": [
+    {
+     "source": "ASan/UBSan",
+     "kind": "heap-buffer-overflow",
+     "exit_code": 1
+    }
+   ],
+   "validation": {
+    "fixed_twin_runs_clean": true
+   },
+   "priority": 0.32,
+   "decision_reasons": [
+    "severity high (x4)",
+    "confidence confirmed (x1.0)",
+    "validated fix (x0.1)",
+    "data_origin=fixture: not a real deployment",
+    "sanitizer report from a deterministic run"
+   ],
+   "fingerprint": "8b3f8a2b89eadef079b62acf4fb3a022"
+  }
+ ]
+}
