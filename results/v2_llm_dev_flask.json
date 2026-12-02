@@ -1,13 +1,13 @@
 {
   "dataset": "dev_flask",
   "model": "qwen2.5:7b",
-  "prompt_version": "llm-v2.1",
+  "prompt_version": "llm-v2.2",
   "options": {
     "temperature": 0,
     "seed": 7,
     "num_ctx": 4096
   },
-  "wall_seconds": 370.6,
+  "wall_seconds": 255.1,
   "units": [
     {
       "file": "holdout_flask_app.py",
@@ -16,7 +16,7 @@
       "dropped": [],
       "prompt_tokens": 488,
       "output_tokens": 7,
-      "seconds": 2.18,
+      "seconds": 1.7,
       "cached": false,
       "error": null
     },
@@ -30,19 +30,19 @@
           "cwe": "CWE-89",
           "line": 47,
           "confidence": "high",
-          "evidence": "\"SELECT id, name FROM items WHERE secret = 0 AND name = '%s'",
+          "evidence": "%s",
           "source": "request.args.get('name', '')",
-          "sink": "DB.execute()",
+          "sink": "DB.execute(...).fetchall()",
           "trust_boundary": "between client and server",
-          "preconditions": "An attacker needs to send a crafted 'name' query parameter.",
-          "uncertainty": "None of the other parameters are sanitized or parameterized.",
+          "preconditions": "An attacker provides a malicious 'name' parameter.",
+          "uncertainty": "",
           "model": "qwen2.5:7b"
         }
       ],
       "dropped": [],
       "prompt_tokens": 556,
-      "output_tokens": 136,
-      "seconds": 33.2,
+      "output_tokens": 109,
+      "seconds": 16.77,
       "cached": false,
       "error": null
     },
@@ -68,7 +68,7 @@
       "dropped": [],
       "prompt_tokens": 537,
       "output_tokens": 65,
-      "seconds": 16.21,
+      "seconds": 9.4,
       "cached": false,
       "error": null
     },
@@ -94,7 +94,7 @@
       "dropped": [],
       "prompt_tokens": 551,
       "output_tokens": 146,
-      "seconds": 27.41,
+      "seconds": 21.26,
       "cached": false,
       "error": null
     },
@@ -112,15 +112,15 @@
           "source": "request.host",
           "sink": "url construction",
           "trust_boundary": "n/a",
-          "preconditions": "An attacker must control the Host header.",
-          "uncertainty": "The trust boundary is not clearly defined in the code snippet, and there's no indication of how 'host' is set. If it can be controlled by an attacker, this could lead to a security issue.",
+          "preconditions": "An attacker can manipulate the Host header.",
+          "uncertainty": "The trust boundary is not clearly defined in the code snippet, and there's no check to ensure that the host provided by the client is trusted.",
           "model": "qwen2.5:7b"
         }
       ],
       "dropped": [],
       "prompt_tokens": 521,
-      "output_tokens": 146,
-      "seconds": 29.54,
+      "output_tokens": 133,
+      "seconds": 19.87,
       "cached": false,
       "error": null
     },
@@ -146,7 +146,7 @@
       "dropped": [],
       "prompt_tokens": 513,
       "output_tokens": 121,
-      "seconds": 22.12,
+      "seconds": 17.91,
       "cached": false,
       "error": null
     },
@@ -157,7 +157,7 @@
       "dropped": [],
       "prompt_tokens": 559,
       "output_tokens": 7,
-      "seconds": 1.99,
+      "seconds": 1.58,
       "cached": false,
       "error": null
     },
@@ -174,16 +174,16 @@
           "evidence": "\"fname = os.path.basename(request.args.get(\"file\", \"readme.txt\"))\"",
           "source": "request.args.get('file', 'readme.txt')",
           "sink": "os.path.basename()",
-          "trust_boundary": "between client and server",
-          "preconditions": "An attacker provides a malicious file path.",
+          "trust_boundary": "server file system",
+          "preconditions": "Attacker provides a path that, when resolved, is not relative to BASE_DIR.",
           "uncertainty": "n/a",
           "model": "qwen2.5:7b"
         }
       ],
       "dropped": [],
       "prompt_tokens": 573,
-      "output_tokens": 127,
-      "seconds": 34.61,
+      "output_tokens": 135,
+      "seconds": 19.29,
       "cached": false,
       "error": null
     },
@@ -223,7 +223,7 @@
       "dropped": [],
       "prompt_tokens": 627,
       "output_tokens": 145,
-      "seconds": 33.47,
+      "seconds": 23.11,
       "cached": false,
       "error": null
     },
@@ -234,7 +234,7 @@
       "dropped": [],
       "prompt_tokens": 495,
       "output_tokens": 7,
-      "seconds": 2.02,
+      "seconds": 1.49,
       "cached": false,
       "error": null
     },
@@ -260,7 +260,7 @@
       "dropped": [],
       "prompt_tokens": 562,
       "output_tokens": 102,
-      "seconds": 22.37,
+      "seconds": 14.99,
       "cached": false,
       "error": null
     },
@@ -271,7 +271,7 @@
       "dropped": [],
       "prompt_tokens": 633,
       "output_tokens": 7,
-      "seconds": 2.77,
+      "seconds": 1.77,
       "cached": false,
       "error": null
     },
@@ -288,16 +288,16 @@
           "evidence": "origin in ALLOWED_ORIGINS",
           "source": "n/a",
           "sink": "n/a",
-          "trust_boundary": "browser-to-server",
-          "preconditions": "An attacker needs to send a request from an origin that is not in ALLOWED_ORIGINS.",
+          "trust_boundary": "client",
+          "preconditions": "An attacker needs to send a request with an Origin header that matches one of the hardcoded values in ALLOWED_ORIGINS.",
           "uncertainty": "The definition of ALLOWED_ORIGINS is not provided, so we cannot verify if it contains hard-coded values.",
           "model": "qwen2.5:7b"
         }
       ],
       "dropped": [],
       "prompt_tokens": 582,
-      "output_tokens": 138,
-      "seconds": 33.45,
+      "output_tokens": 141,
+      "seconds": 19.48,
       "cached": false,
       "error": null
     },
@@ -315,15 +315,15 @@
           "source": "request.host",
           "sink": "https://app.example.local/confirm",
           "trust_boundary": "n/a",
-          "preconditions": "The host header must be manipulated to bypass the check.",
-          "uncertainty": "The ALLOWED_HOSTS list is not provided, so we cannot verify its contents.",
+          "preconditions": "The attacker must send a request with an invalid host header.",
+          "uncertainty": "The ALLOWED_HOSTS list is not shown, so we cannot verify its contents.",
           "model": "qwen2.5:7b"
         }
       ],
       "dropped": [],
       "prompt_tokens": 564,
-      "output_tokens": 133,
-      "seconds": 27.37,
+      "output_tokens": 134,
+      "seconds": 18.59,
       "cached": false,
       "error": null
     },
@@ -349,7 +349,7 @@
       "dropped": [],
       "prompt_tokens": 587,
       "output_tokens": 127,
-      "seconds": 22.53,
+      "seconds": 19.1,
       "cached": false,
       "error": null
     },
@@ -357,6 +357,20 @@
       "file": "holdout_flask_patched.py",
       "anchor": "module",
       "findings": [
+        {
+          "file": "holdout_flask_patched.py",
+          "anchor": "module",
+          "cwe": "CWE-798",
+          "line": 10,
+          "confidence": "low",
+          "evidence": "app.secret_key = os.environ.get(\"FLASK_SECRET_KEY\") or secrets.token_hex(32)",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The secret key is hardcoded as a fallback, which could be a security risk if the environment variable is not set.",
+          "model": "qwen2.5:7b"
+        },
         {
           "file": "holdout_flask_patched.py",
           "anchor": "module",
@@ -368,42 +382,42 @@
           "sink": "",
           "trust_boundary": "",
           "preconditions": "",
-          "uncertainty": "The secret key is derived from an environment variable, but the source of this variable is not verified. An attacker could potentially set a weak or predictable secret key.",
+          "uncertainty": "The secret key is not checked for ownership, which could lead to IDOR vulnerabilities.",
           "model": "qwen2.5:7b"
         },
         {
           "file": "holdout_flask_patched.py",
           "anchor": "module",
-          "cwe": "CWE-942",
-          "line": 18,
+          "cwe": "CWE-916",
+          "line": 15,
+          "confidence": "low",
+          "evidence": "(BASE_DIR / \"readme.txt\").write_text(\"holdout public readme\", encoding=\"utf-8\")",
+          "source": "",
+          "sink": "",
+          "trust_boundary": "",
+          "preconditions": "",
+          "uncertainty": "The file path is hardcoded, which could be a security risk if the application is deployed in a different directory.",
+          "model": "qwen2.5:7b"
+        },
+        {
+          "file": "holdout_flask_patched.py",
+          "anchor": "module",
+          "cwe": "CWE-352",
+          "line": 17,
           "confidence": "low",
           "evidence": "ALLOWED_ORIGINS = {\"https://app.example.local\"}",
           "source": "",
           "sink": "",
           "trust_boundary": "",
           "preconditions": "",
-          "uncertainty": "The allowed origins are hardcoded. An attacker could potentially bypass this restriction if the application is deployed in a different environment.",
-          "model": "qwen2.5:7b"
-        },
-        {
-          "file": "holdout_flask_patched.py",
-          "anchor": "module",
-          "cwe": "CWE-327",
-          "line": 4,
-          "confidence": "low",
-          "evidence": "import secrets",
-          "source": "",
-          "sink": "",
-          "trust_boundary": "",
-          "preconditions": "",
-          "uncertainty": "The `secrets` module is imported, but no specific usage of its functions is shown. The randomness used for session keys and other security values should be verified.",
+          "uncertainty": "The allowed origins are hardcoded, which could be a security risk if the application needs to support more origins.",
           "model": "qwen2.5:7b"
         }
       ],
       "dropped": [],
       "prompt_tokens": 682,
-      "output_tokens": 269,
-      "seconds": 58.19,
+      "output_tokens": 351,
+      "seconds": 48.54,
       "cached": false,
       "error": null
     }

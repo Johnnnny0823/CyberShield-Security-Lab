@@ -2,14 +2,14 @@
   {
     "dataset": "dev_fastapi",
     "cost": {
-      "semgrep_s": 106.25,
-      "pyflow_s": 0.03,
-      "llm_s": 966.6,
-      "llm_tokens": 13963,
+      "semgrep_s": 11.89,
+      "pyflow_s": 0.02,
+      "llm_s": 737.0,
+      "llm_tokens": 14254,
       "llm_units": 19,
       "llm_errors": 0,
       "llm_dropped": 0,
-      "validator_s": 7.5
+      "validator_s": 7.8
     },
     "arms": {
       "A Semgrep (all findings)": {
@@ -122,13 +122,13 @@
       },
       "C LLM qwen2.5:7b (all)": {
         "exact": {
-          "tp": 6,
+          "tp": 4,
           "fp": 4,
-          "fn": 2,
-          "unlabeled": 9,
-          "precision": 0.6,
-          "recall": 0.75,
-          "f1": 0.667,
+          "fn": 4,
+          "unlabeled": 12,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
           "fp_items": [
             [
               "benign_edge_cases.py",
@@ -161,6 +161,16 @@
               "vuln_fastapi_app.py",
               "POST /api/password-reset",
               "CWE-644"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-798"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-942"
             ]
           ],
           "unlabeled_items": [
@@ -168,6 +178,11 @@
               "benign_edge_cases.py",
               "POST /api/admin/ping",
               "CWE-862"
+            ],
+            [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-644"
             ],
             [
               "patched_fastapi_app.py",
@@ -207,18 +222,28 @@
             [
               "vuln_fastapi_app.py",
               "module",
+              "CWE-328"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
               "CWE-352"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-916"
             ]
           ]
         },
         "family": {
-          "tp": 7,
+          "tp": 5,
           "fp": 5,
-          "fn": 1,
-          "unlabeled": 7,
-          "precision": 0.583,
-          "recall": 0.875,
-          "f1": 0.7,
+          "fn": 3,
+          "unlabeled": 9,
+          "precision": 0.5,
+          "recall": 0.625,
+          "f1": 0.556,
           "fp_items": [
             [
               "benign_edge_cases.py",
@@ -251,6 +276,16 @@
               "vuln_fastapi_app.py",
               "POST /api/password-reset",
               "CWE-644"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-798"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-942"
             ]
           ],
           "unlabeled_items": [
@@ -258,6 +293,11 @@
               "benign_edge_cases.py",
               "POST /api/admin/ping",
               "family:0"
+            ],
+            [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-644"
             ],
             [
               "patched_fastapi_app.py",
@@ -288,24 +328,34 @@
               "vuln_fastapi_app.py",
               "module",
               "CWE-352"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "family:1"
             ]
           ]
         }
       },
       "C' LLM qwen2.5:7b (>= medium)": {
         "exact": {
-          "tp": 6,
-          "fp": 3,
-          "fn": 2,
-          "unlabeled": 8,
-          "precision": 0.667,
-          "recall": 0.75,
-          "f1": 0.706,
+          "tp": 4,
+          "fp": 4,
+          "fn": 4,
+          "unlabeled": 11,
+          "precision": 0.5,
+          "recall": 0.5,
+          "f1": 0.5,
           "fp_items": [
             [
               "benign_edge_cases.py",
               "GET /api/public/file",
               "CWE-22"
+            ],
+            [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-798"
             ],
             [
               "patched_fastapi_app.py",
@@ -328,6 +378,16 @@
               "vuln_fastapi_app.py",
               "POST /api/password-reset",
               "CWE-644"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-798"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-942"
             ]
           ],
           "unlabeled_items": [
@@ -335,6 +395,11 @@
               "benign_edge_cases.py",
               "POST /api/admin/ping",
               "CWE-862"
+            ],
+            [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-644"
             ],
             [
               "patched_fastapi_app.py",
@@ -354,7 +419,7 @@
             [
               "patched_fastapi_app.py",
               "module",
-              "CWE-862"
+              "CWE-352"
             ],
             [
               "vuln_fastapi_app.py",
@@ -369,23 +434,38 @@
             [
               "vuln_fastapi_app.py",
               "module",
+              "CWE-328"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
               "CWE-352"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-916"
             ]
           ]
         },
         "family": {
-          "tp": 7,
-          "fp": 4,
-          "fn": 1,
-          "unlabeled": 6,
-          "precision": 0.636,
-          "recall": 0.875,
-          "f1": 0.737,
+          "tp": 5,
+          "fp": 5,
+          "fn": 3,
+          "unlabeled": 8,
+          "precision": 0.5,
+          "recall": 0.625,
+          "f1": 0.556,
           "fp_items": [
             [
               "benign_edge_cases.py",
               "GET /api/public/file",
               "CWE-22"
+            ],
+            [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-798"
             ],
             [
               "patched_fastapi_app.py",
@@ -408,6 +488,16 @@
               "vuln_fastapi_app.py",
               "POST /api/password-reset",
               "CWE-644"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-798"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-942"
             ]
           ],
           "unlabeled_items": [
@@ -417,6 +507,11 @@
               "family:0"
             ],
             [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-644"
+            ],
+            [
               "patched_fastapi_app.py",
               "POST /api/password-reset",
               "CWE-798"
@@ -424,7 +519,7 @@
             [
               "patched_fastapi_app.py",
               "module",
-              "family:0"
+              "CWE-352"
             ],
             [
               "patched_fastapi_app.py",
@@ -440,6 +535,11 @@
               "vuln_fastapi_app.py",
               "module",
               "CWE-352"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "family:1"
             ]
           ]
         }
@@ -449,7 +549,7 @@
           "tp": 8,
           "fp": 5,
           "fn": 0,
-          "unlabeled": 10,
+          "unlabeled": 13,
           "precision": 0.615,
           "recall": 1.0,
           "f1": 0.762,
@@ -493,6 +593,11 @@
               "CWE-862"
             ],
             [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-644"
+            ],
+            [
               "patched_fastapi_app.py",
               "POST /api/admin/promote",
               "CWE-862"
@@ -530,7 +635,17 @@
             [
               "vuln_fastapi_app.py",
               "module",
+              "CWE-328"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
               "CWE-352"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-916"
             ]
           ]
         },
@@ -538,7 +653,7 @@
           "tp": 8,
           "fp": 6,
           "fn": 0,
-          "unlabeled": 7,
+          "unlabeled": 9,
           "precision": 0.571,
           "recall": 1.0,
           "f1": 0.727,
@@ -582,6 +697,11 @@
               "family:0"
             ],
             [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-644"
+            ],
+            [
               "patched_fastapi_app.py",
               "POST /api/password-reset",
               "CWE-798"
@@ -610,6 +730,11 @@
               "vuln_fastapi_app.py",
               "module",
               "CWE-352"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "family:1"
             ]
           ]
         }
@@ -617,19 +742,30 @@
       "E Fused + validator (reported statuses)": {
         "exact": {
           "tp": 8,
-          "fp": 0,
+          "fp": 1,
           "fn": 0,
-          "unlabeled": 8,
-          "precision": 1.0,
+          "unlabeled": 9,
+          "precision": 0.889,
           "recall": 1.0,
-          "f1": 1.0,
-          "fp_items": [],
+          "f1": 0.941,
+          "fp_items": [
+            [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-798"
+            ]
+          ],
           "fn_items": [],
           "unlabeled_items": [
             [
               "benign_edge_cases.py",
               "POST /api/admin/ping",
               "CWE-306"
+            ],
+            [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-644"
             ],
             [
               "patched_fastapi_app.py",
@@ -644,11 +780,6 @@
             [
               "patched_fastapi_app.py",
               "module",
-              "CWE-328"
-            ],
-            [
-              "patched_fastapi_app.py",
-              "module",
               "CWE-352"
             ],
             [
@@ -665,18 +796,28 @@
               "vuln_fastapi_app.py",
               "module",
               "CWE-352"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "CWE-916"
             ]
           ]
         },
         "family": {
           "tp": 8,
-          "fp": 1,
+          "fp": 2,
           "fn": 0,
-          "unlabeled": 7,
-          "precision": 0.889,
+          "unlabeled": 8,
+          "precision": 0.8,
           "recall": 1.0,
-          "f1": 0.941,
+          "f1": 0.889,
           "fp_items": [
+            [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-798"
+            ],
             [
               "patched_fastapi_app.py",
               "POST /api/admin/promote",
@@ -691,6 +832,11 @@
               "family:0"
             ],
             [
+              "benign_edge_cases.py",
+              "module",
+              "CWE-644"
+            ],
+            [
               "patched_fastapi_app.py",
               "POST /api/password-reset",
               "CWE-798"
@@ -706,11 +852,6 @@
               "family:0"
             ],
             [
-              "patched_fastapi_app.py",
-              "module",
-              "family:1"
-            ],
-            [
               "vuln_fastapi_app.py",
               "POST /api/password-reset",
               "CWE-798"
@@ -719,6 +860,11 @@
               "vuln_fastapi_app.py",
               "module",
               "CWE-352"
+            ],
+            [
+              "vuln_fastapi_app.py",
+              "module",
+              "family:1"
             ]
           ]
         }
@@ -862,8 +1008,42 @@
       {
         "file": "benign_edge_cases.py",
         "anchor": "module",
+        "cwe": "CWE-644",
+        "status": "Needs Review",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "benign_edge_cases.py",
+            "anchor": "module",
+            "cwe": "CWE-644",
+            "line": 21,
+            "confidence": "high",
+            "text": "allow_origins=['*']",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "benign_edge_cases.py",
+            "anchor": "module",
+            "cwe": "CWE-644",
+            "line": 0,
+            "confidence": "medium",
+            "text": "anchor is not a route of this file",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "validator: Inconclusive"
+      },
+      {
+        "file": "benign_edge_cases.py",
+        "anchor": "module",
         "cwe": "CWE-798",
-        "status": "Candidate",
+        "status": "Needs Review (corroborated)",
         "sources": [
           "llm",
           "validator"
@@ -875,8 +1055,8 @@
             "anchor": "module",
             "cwe": "CWE-798",
             "line": 12,
-            "confidence": "low",
-            "text": "\"APP_SECRET_KEY\"",
+            "confidence": "high",
+            "text": "SECRET_KEY = os.environ.get(\"APP_SECRET_KEY\", \"\")",
             "verdict": null
           },
           {
@@ -891,7 +1071,7 @@
           }
         ],
         "conflicts": [],
-        "rationale": "no dynamic oracle; single weak source"
+        "rationale": "no dynamic oracle; 1 source(s), best=2"
       },
       {
         "file": "patched_fastapi_app.py",
@@ -1079,8 +1259,8 @@
             "anchor": "module",
             "cwe": "CWE-352",
             "line": 26,
-            "confidence": "low",
-            "text": "allow_origins=['https://app.example.local']",
+            "confidence": "high",
+            "text": "app.add_middleware(CORSMiddleware, allow_origins=['https://app.example.local'], allow_credentials=True)",
             "verdict": null
           },
           {
@@ -1112,9 +1292,9 @@
             "file": "patched_fastapi_app.py",
             "anchor": "module",
             "cwe": "CWE-862",
-            "line": 17,
-            "confidence": "medium",
-            "text": "(BASE_FILES_DIR / 'public.txt').write_text('hello public file', encoding='utf-8')",
+            "line": 49,
+            "confidence": "low",
+            "text": "DOCUMENTS = {'101': {'owner': 'alice', 'content': 'Alice private note'}, '102': {'owner': 'bob', 'content': 'Bob confidential salary'}}",
             "verdict": null
           },
           {
@@ -1135,7 +1315,7 @@
         "file": "patched_fastapi_app.py",
         "anchor": "module",
         "cwe": "CWE-328",
-        "status": "Needs Review (corroborated)",
+        "status": "Candidate",
         "sources": [
           "llm",
           "validator"
@@ -1147,7 +1327,7 @@
             "anchor": "module",
             "cwe": "CWE-328",
             "line": 14,
-            "confidence": "high",
+            "confidence": "medium",
             "text": "SECRET_KEY = os.environ.get('CYBERSC_LAB_SECRET') or secrets.token_hex(32)",
             "verdict": null
           },
@@ -1163,7 +1343,7 @@
           }
         ],
         "conflicts": [],
-        "rationale": "no dynamic oracle; 1 source(s), best=2"
+        "rationale": "no dynamic oracle; single weak source"
       },
       {
         "file": "vuln_fastapi_app.py",
@@ -1270,7 +1450,7 @@
             "cwe": "CWE-22",
             "line": 0,
             "confidence": "medium",
-            "text": "param 'filename'='../.cs_canary_bbf05abd.txt' returned the content of a canary file planted outside the data directory",
+            "text": "param 'filename'='../.cs_canary_b9fd95f4.txt' returned the content of a canary file planted outside the data directory",
             "verdict": "Confirmed"
           }
         ],
@@ -1473,7 +1653,7 @@
             "cwe": "CWE-644",
             "line": 0,
             "confidence": "medium",
-            "text": "attacker Host evil-118854.example appears in the response body/Location",
+            "text": "attacker Host evil-03d742.example appears in the response body/Location",
             "verdict": "Confirmed"
           }
         ],
@@ -1529,9 +1709,9 @@
             "file": "vuln_fastapi_app.py",
             "anchor": "module",
             "cwe": "CWE-352",
-            "line": 13,
+            "line": 17,
             "confidence": "high",
-            "text": "SECRET_KEY = \"dev-super-secret-jwt-signing-key-12345\"",
+            "text": "(BASE_FILES_DIR / \"public.txt\").write_text(\"hello public file\", encoding=\"utf-8\")",
             "verdict": null
           },
           {
@@ -1554,7 +1734,6 @@
         "cwe": "CWE-798",
         "status": "Needs Review (corroborated)",
         "sources": [
-          "llm",
           "pyflow",
           "validator"
         ],
@@ -1570,16 +1749,6 @@
             "verdict": null
           },
           {
-            "source": "llm",
-            "file": "vuln_fastapi_app.py",
-            "anchor": "module",
-            "cwe": "CWE-798",
-            "line": 22,
-            "confidence": "high",
-            "text": "allow_origins=['*']",
-            "verdict": null
-          },
-          {
             "source": "validator",
             "file": "vuln_fastapi_app.py",
             "anchor": "module",
@@ -1591,7 +1760,7 @@
           }
         ],
         "conflicts": [],
-        "rationale": "no dynamic oracle; 2 source(s), best=2"
+        "rationale": "no dynamic oracle; 1 source(s), best=2"
       },
       {
         "file": "vuln_fastapi_app.py",
@@ -1599,7 +1768,6 @@
         "cwe": "CWE-942",
         "status": "Confirmed",
         "sources": [
-          "llm",
           "pyflow",
           "semgrep",
           "validator"
@@ -1626,30 +1794,74 @@
             "verdict": null
           },
           {
-            "source": "llm",
-            "file": "vuln_fastapi_app.py",
-            "anchor": "module",
-            "cwe": "CWE-942",
-            "line": 40,
-            "confidence": "medium",
-            "text": "DB_CONN = get_db()",
-            "verdict": null
-          },
-          {
             "source": "validator",
             "file": "vuln_fastapi_app.py",
             "anchor": "module",
             "cwe": "CWE-942",
             "line": 0,
             "confidence": "medium",
-            "text": "GET /health: foreign origin https://evil-d88999.example echoed with credentials allowed",
+            "text": "GET /health: foreign origin https://evil-8a9715.example echoed with credentials allowed",
             "verdict": "Confirmed"
           }
         ],
-        "conflicts": [
-          "locations differ: lines [22, 40]"
-        ],
+        "conflicts": [],
         "rationale": "sandbox oracle reproduced it"
+      },
+      {
+        "file": "vuln_fastapi_app.py",
+        "anchor": "module",
+        "cwe": "CWE-916",
+        "status": "Needs Review (corroborated)",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "vuln_fastapi_app.py",
+            "anchor": "module",
+            "cwe": "CWE-916",
+            "line": 22,
+            "confidence": "high",
+            "text": "app.add_middleware(CORSMiddleware, allow_origins=['*'], allow_credentials=True)",
+            "verdict": null
+          },
+          {
+            "source": "llm",
+            "file": "vuln_fastapi_app.py",
+            "anchor": "module",
+            "cwe": "CWE-328",
+            "line": 13,
+            "confidence": "high",
+            "text": "SECRET_KEY = \"dev-super-secret-jwt-signing-key-12345\"",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "vuln_fastapi_app.py",
+            "anchor": "module",
+            "cwe": "CWE-328",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          },
+          {
+            "source": "validator",
+            "file": "vuln_fastapi_app.py",
+            "anchor": "module",
+            "cwe": "CWE-916",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [
+          "CWE mismatch: llm=CWE-916, llm=CWE-328"
+        ],
+        "rationale": "no dynamic oracle; 1 source(s), best=2"
       }
     ],
     "verdicts": [
@@ -1678,6 +1890,15 @@
         "verdict": "Inconclusive",
         "oracle": "cross_user_content",
         "evidence": "policy has no ownership for route",
+        "patch": null
+      },
+      {
+        "file": "benign_edge_cases.py",
+        "anchor": "module",
+        "cwe": "CWE-644",
+        "verdict": "Inconclusive",
+        "oracle": "host_reflection",
+        "evidence": "anchor is not a route of this file",
         "patch": null
       },
       {
@@ -1794,7 +2015,7 @@
         "cwe": "CWE-22",
         "verdict": "Confirmed",
         "oracle": "canary_file",
-        "evidence": "param 'filename'='../.cs_canary_bbf05abd.txt' returned the content of a canary file planted outside the data directory",
+        "evidence": "param 'filename'='../.cs_canary_b9fd95f4.txt' returned the content of a canary file planted outside the data directory",
         "patch": {
           "verdict": "Fix Validated",
           "file": "patched_fastapi_app.py",
@@ -1880,7 +2101,7 @@
           "verdict": "Fix Validated",
           "file": "patched_fastapi_app.py",
           "recheck": "Not Reproduced",
-          "recheck_evidence": "unauthenticated response differs from the authenticated one (similarity 0.74)",
+          "recheck_evidence": "unauthenticated response differs from the authenticated one (similarity 0.17)",
           "functional": {
             "ran": 1,
             "passed": true,
@@ -1911,7 +2132,7 @@
         "cwe": "CWE-644",
         "verdict": "Confirmed",
         "oracle": "host_reflection",
-        "evidence": "attacker Host evil-118854.example appears in the response body/Location",
+        "evidence": "attacker Host evil-03d742.example appears in the response body/Location",
         "patch": {
           "verdict": "Fix Validated",
           "file": "patched_fastapi_app.py",
@@ -1944,6 +2165,15 @@
       {
         "file": "vuln_fastapi_app.py",
         "anchor": "module",
+        "cwe": "CWE-328",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "vuln_fastapi_app.py",
+        "anchor": "module",
         "cwe": "CWE-352",
         "verdict": "Inconclusive",
         "oracle": "cross_site_state_change",
@@ -1962,10 +2192,19 @@
       {
         "file": "vuln_fastapi_app.py",
         "anchor": "module",
+        "cwe": "CWE-916",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "vuln_fastapi_app.py",
+        "anchor": "module",
         "cwe": "CWE-942",
         "verdict": "Confirmed",
         "oracle": "cors_origin_echo",
-        "evidence": "GET /health: foreign origin https://evil-d88999.example echoed with credentials allowed",
+        "evidence": "GET /health: foreign origin https://evil-8a9715.example echoed with credentials allowed",
         "patch": {
           "verdict": "Fix Validated",
           "file": "patched_fastapi_app.py",
@@ -1991,14 +2230,14 @@
   {
     "dataset": "dev_flask",
     "cost": {
-      "semgrep_s": 99.61,
+      "semgrep_s": 12.34,
       "pyflow_s": 0.02,
-      "llm_s": 369.4,
-      "llm_tokens": 10713,
+      "llm_s": 254.8,
+      "llm_tokens": 10767,
       "llm_units": 16,
       "llm_errors": 0,
       "llm_dropped": 0,
-      "validator_s": 4.0
+      "validator_s": 6.6
     },
     "arms": {
       "A Semgrep (all findings)": {
@@ -2110,12 +2349,12 @@
       "C LLM qwen2.5:7b (all)": {
         "exact": {
           "tp": 5,
-          "fp": 4,
+          "fp": 6,
           "fn": 2,
-          "unlabeled": 6,
-          "precision": 0.556,
+          "unlabeled": 5,
+          "precision": 0.455,
           "recall": 0.714,
-          "f1": 0.625,
+          "f1": 0.556,
           "fp_items": [
             [
               "holdout_flask_app.py",
@@ -2136,6 +2375,16 @@
               "holdout_flask_patched.py",
               "POST /api/reset",
               "CWE-644"
+            ],
+            [
+              "holdout_flask_patched.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "holdout_flask_patched.py",
+              "module",
+              "CWE-798"
             ]
           ],
           "fn_items": [
@@ -2169,28 +2418,23 @@
             [
               "holdout_flask_patched.py",
               "module",
-              "CWE-327"
-            ],
-            [
-              "holdout_flask_patched.py",
-              "module",
               "CWE-862"
             ],
             [
               "holdout_flask_patched.py",
               "module",
-              "CWE-942"
+              "CWE-916"
             ]
           ]
         },
         "family": {
           "tp": 5,
-          "fp": 4,
+          "fp": 6,
           "fn": 2,
-          "unlabeled": 6,
-          "precision": 0.556,
+          "unlabeled": 5,
+          "precision": 0.455,
           "recall": 0.714,
-          "f1": 0.625,
+          "f1": 0.556,
           "fp_items": [
             [
               "holdout_flask_app.py",
@@ -2211,6 +2455,16 @@
               "holdout_flask_patched.py",
               "POST /api/reset",
               "CWE-644"
+            ],
+            [
+              "holdout_flask_patched.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "holdout_flask_patched.py",
+              "module",
+              "CWE-798"
             ]
           ],
           "fn_items": [
@@ -2240,11 +2494,6 @@
               "holdout_flask_patched.py",
               "GET /api/profile",
               "CWE-798"
-            ],
-            [
-              "holdout_flask_patched.py",
-              "module",
-              "CWE-942"
             ],
             [
               "holdout_flask_patched.py",
@@ -2384,12 +2633,12 @@
       "D Union A+B+C, no validation": {
         "exact": {
           "tp": 7,
-          "fp": 4,
+          "fp": 6,
           "fn": 0,
-          "unlabeled": 6,
-          "precision": 0.636,
+          "unlabeled": 5,
+          "precision": 0.538,
           "recall": 1.0,
-          "f1": 0.778,
+          "f1": 0.7,
           "fp_items": [
             [
               "holdout_flask_app.py",
@@ -2410,6 +2659,16 @@
               "holdout_flask_patched.py",
               "POST /api/reset",
               "CWE-644"
+            ],
+            [
+              "holdout_flask_patched.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "holdout_flask_patched.py",
+              "module",
+              "CWE-798"
             ]
           ],
           "fn_items": [],
@@ -2432,28 +2691,23 @@
             [
               "holdout_flask_patched.py",
               "module",
-              "CWE-327"
-            ],
-            [
-              "holdout_flask_patched.py",
-              "module",
               "CWE-862"
             ],
             [
               "holdout_flask_patched.py",
               "module",
-              "CWE-942"
+              "CWE-916"
             ]
           ]
         },
         "family": {
           "tp": 7,
-          "fp": 4,
+          "fp": 6,
           "fn": 0,
-          "unlabeled": 6,
-          "precision": 0.636,
+          "unlabeled": 5,
+          "precision": 0.538,
           "recall": 1.0,
-          "f1": 0.778,
+          "f1": 0.7,
           "fp_items": [
             [
               "holdout_flask_app.py",
@@ -2474,6 +2728,16 @@
               "holdout_flask_patched.py",
               "POST /api/reset",
               "CWE-644"
+            ],
+            [
+              "holdout_flask_patched.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "holdout_flask_patched.py",
+              "module",
+              "CWE-798"
             ]
           ],
           "fn_items": [],
@@ -2496,11 +2760,6 @@
             [
               "holdout_flask_patched.py",
               "module",
-              "CWE-942"
-            ],
-            [
-              "holdout_flask_patched.py",
-              "module",
               "family:0"
             ],
             [
@@ -2514,13 +2773,19 @@
       "E Fused + validator (reported statuses)": {
         "exact": {
           "tp": 7,
-          "fp": 0,
+          "fp": 1,
           "fn": 0,
           "unlabeled": 3,
-          "precision": 1.0,
+          "precision": 0.875,
           "recall": 1.0,
-          "f1": 1.0,
-          "fp_items": [],
+          "f1": 0.933,
+          "fp_items": [
+            [
+              "holdout_flask_patched.py",
+              "module",
+              "CWE-352"
+            ]
+          ],
           "fn_items": [],
           "unlabeled_items": [
             [
@@ -2542,13 +2807,19 @@
         },
         "family": {
           "tp": 7,
-          "fp": 0,
+          "fp": 1,
           "fn": 0,
           "unlabeled": 3,
-          "precision": 1.0,
+          "precision": 0.875,
           "recall": 1.0,
-          "f1": 1.0,
-          "fp_items": [],
+          "f1": 0.933,
+          "fp_items": [
+            [
+              "holdout_flask_patched.py",
+              "module",
+              "CWE-352"
+            ]
+          ],
           "fn_items": [],
           "unlabeled_items": [
             [
@@ -2673,7 +2944,7 @@
             "cwe": "CWE-22",
             "line": 0,
             "confidence": "medium",
-            "text": "param 'file'='../.cs_canary_090850dd.txt' returned the content of a canary file planted outside the data directory",
+            "text": "param 'file'='../.cs_canary_df206fa0.txt' returned the content of a canary file planted outside the data directory",
             "verdict": "Confirmed"
           }
         ],
@@ -2719,7 +2990,7 @@
             "cwe": "CWE-89",
             "line": 47,
             "confidence": "high",
-            "text": "\"SELECT id, name FROM items WHERE secret = 0 AND name = '%s'",
+            "text": "%s",
             "verdict": null
           },
           {
@@ -2853,7 +3124,7 @@
             "cwe": "CWE-942",
             "line": 0,
             "confidence": "medium",
-            "text": "GET /api/profile: foreign origin https://evil-144dd8.example echoed with credentials allowed",
+            "text": "GET /api/profile: foreign origin https://evil-bfd1ed.example echoed with credentials allowed",
             "verdict": "Confirmed"
           }
         ],
@@ -2932,7 +3203,7 @@
             "cwe": "CWE-644",
             "line": 0,
             "confidence": "medium",
-            "text": "attacker Host evil-8e1339.example appears in the response body/Location",
+            "text": "attacker Host evil-5dcf75.example appears in the response body/Location",
             "verdict": "Confirmed"
           }
         ],
@@ -3191,8 +3462,8 @@
       {
         "file": "holdout_flask_patched.py",
         "anchor": "module",
-        "cwe": "CWE-942",
-        "status": "Not Reproduced",
+        "cwe": "CWE-352",
+        "status": "Needs Review",
         "sources": [
           "llm",
           "validator"
@@ -3202,8 +3473,8 @@
             "source": "llm",
             "file": "holdout_flask_patched.py",
             "anchor": "module",
-            "cwe": "CWE-942",
-            "line": 18,
+            "cwe": "CWE-352",
+            "line": 17,
             "confidence": "low",
             "text": "ALLOWED_ORIGINS = {\"https://app.example.local\"}",
             "verdict": null
@@ -3212,15 +3483,49 @@
             "source": "validator",
             "file": "holdout_flask_patched.py",
             "anchor": "module",
-            "cwe": "CWE-942",
+            "cwe": "CWE-352",
             "line": 0,
             "confidence": "medium",
-            "text": "foreign origin not granted credentialed access",
-            "verdict": "Not Reproduced"
+            "text": "anchor is not a route of this file",
+            "verdict": "Inconclusive"
           }
         ],
         "conflicts": [],
-        "rationale": "dynamic check did not reproduce; static evidence weak"
+        "rationale": "validator: Inconclusive"
+      },
+      {
+        "file": "holdout_flask_patched.py",
+        "anchor": "module",
+        "cwe": "CWE-798",
+        "status": "Candidate",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "holdout_flask_patched.py",
+            "anchor": "module",
+            "cwe": "CWE-798",
+            "line": 10,
+            "confidence": "low",
+            "text": "app.secret_key = os.environ.get(\"FLASK_SECRET_KEY\") or secrets.token_hex(32)",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "holdout_flask_patched.py",
+            "anchor": "module",
+            "cwe": "CWE-798",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "no dynamic oracle; single weak source"
       },
       {
         "file": "holdout_flask_patched.py",
@@ -3259,7 +3564,7 @@
       {
         "file": "holdout_flask_patched.py",
         "anchor": "module",
-        "cwe": "CWE-327",
+        "cwe": "CWE-916",
         "status": "Candidate",
         "sources": [
           "llm",
@@ -3270,17 +3575,17 @@
             "source": "llm",
             "file": "holdout_flask_patched.py",
             "anchor": "module",
-            "cwe": "CWE-327",
-            "line": 4,
+            "cwe": "CWE-916",
+            "line": 15,
             "confidence": "low",
-            "text": "import secrets",
+            "text": "(BASE_DIR / \"readme.txt\").write_text(\"holdout public readme\", encoding=\"utf-8\")",
             "verdict": null
           },
           {
             "source": "validator",
             "file": "holdout_flask_patched.py",
             "anchor": "module",
-            "cwe": "CWE-327",
+            "cwe": "CWE-916",
             "line": 0,
             "confidence": "medium",
             "text": "no safe dynamic oracle for this class; needs review",
@@ -3298,7 +3603,7 @@
         "cwe": "CWE-22",
         "verdict": "Confirmed",
         "oracle": "canary_file",
-        "evidence": "param 'file'='../.cs_canary_090850dd.txt' returned the content of a canary file planted outside the data directory",
+        "evidence": "param 'file'='../.cs_canary_df206fa0.txt' returned the content of a canary file planted outside the data directory",
         "patch": {
           "verdict": "Fix Validated",
           "file": "holdout_flask_patched.py",
@@ -3388,7 +3693,7 @@
         "cwe": "CWE-942",
         "verdict": "Confirmed",
         "oracle": "cors_origin_echo",
-        "evidence": "GET /api/profile: foreign origin https://evil-144dd8.example echoed with credentials allowed",
+        "evidence": "GET /api/profile: foreign origin https://evil-bfd1ed.example echoed with credentials allowed",
         "patch": {
           "verdict": "Fix Validated",
           "file": "holdout_flask_patched.py",
@@ -3424,7 +3729,7 @@
         "cwe": "CWE-644",
         "verdict": "Confirmed",
         "oracle": "host_reflection",
-        "evidence": "attacker Host evil-8e1339.example appears in the response body/Location",
+        "evidence": "attacker Host evil-5dcf75.example appears in the response body/Location",
         "patch": {
           "verdict": "Fix Validated",
           "file": "holdout_flask_patched.py",
@@ -3511,7 +3816,16 @@
       {
         "file": "holdout_flask_patched.py",
         "anchor": "module",
-        "cwe": "CWE-327",
+        "cwe": "CWE-352",
+        "verdict": "Inconclusive",
+        "oracle": "cross_site_state_change",
+        "evidence": "anchor is not a route of this file",
+        "patch": null
+      },
+      {
+        "file": "holdout_flask_patched.py",
+        "anchor": "module",
+        "cwe": "CWE-798",
         "verdict": "Static Only",
         "oracle": "-",
         "evidence": "no safe dynamic oracle for this class; needs review",
@@ -3529,10 +3843,10 @@
       {
         "file": "holdout_flask_patched.py",
         "anchor": "module",
-        "cwe": "CWE-942",
-        "verdict": "Not Reproduced",
-        "oracle": "cors_origin_echo",
-        "evidence": "foreign origin not granted credentialed access",
+        "cwe": "CWE-916",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
         "patch": null
       }
     ]
@@ -3540,14 +3854,14 @@
   {
     "dataset": "holdout_v1",
     "cost": {
-      "semgrep_s": 92.77,
-      "pyflow_s": 0.07,
-      "llm_s": 905.6,
-      "llm_tokens": 25948,
+      "semgrep_s": 12.99,
+      "pyflow_s": 0.03,
+      "llm_s": 672.6,
+      "llm_tokens": 26077,
       "llm_units": 34,
       "llm_errors": 0,
       "llm_dropped": 0,
-      "validator_s": 8.0
+      "validator_s": 9.0
     },
     "arms": {
       "A Semgrep (all findings)": {
@@ -3741,7 +4055,7 @@
           "tp": 8,
           "fp": 9,
           "fn": 4,
-          "unlabeled": 19,
+          "unlabeled": 21,
           "precision": 0.471,
           "recall": 0.667,
           "f1": 0.552,
@@ -3831,24 +4145,14 @@
               "CWE-862"
             ],
             [
-              "admin_tools.py",
-              "module",
-              "CWE-327"
-            ],
-            [
-              "admin_tools.py",
-              "module",
-              "CWE-352"
-            ],
-            [
-              "notes_app.py",
-              "GET /notes/{note_id}",
-              "CWE-22"
-            ],
-            [
               "notes_app.py",
               "POST /notes/maintenance",
               "CWE-306"
+            ],
+            [
+              "notes_app_fixed.py",
+              "GET /notes/search",
+              "CWE-798"
             ],
             [
               "notes_app_fixed.py",
@@ -3868,7 +4172,27 @@
             [
               "notes_app_fixed.py",
               "module",
+              "CWE-327"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
               "CWE-328"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-330"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-862"
             ],
             [
               "notes_app_fixed.py",
@@ -3916,7 +4240,7 @@
           "tp": 8,
           "fp": 11,
           "fn": 4,
-          "unlabeled": 16,
+          "unlabeled": 17,
           "precision": 0.421,
           "recall": 0.667,
           "f1": 0.516,
@@ -4011,24 +4335,14 @@
               "CWE-22"
             ],
             [
-              "admin_tools.py",
-              "module",
-              "CWE-352"
-            ],
-            [
-              "admin_tools.py",
-              "module",
-              "family:1"
-            ],
-            [
-              "notes_app.py",
-              "GET /notes/{note_id}",
-              "CWE-22"
-            ],
-            [
               "notes_app.py",
               "POST /notes/maintenance",
               "family:0"
+            ],
+            [
+              "notes_app_fixed.py",
+              "GET /notes/search",
+              "CWE-798"
             ],
             [
               "notes_app_fixed.py",
@@ -4043,6 +4357,21 @@
             [
               "notes_app_fixed.py",
               "POST /notes/{note_id}/title",
+              "family:0"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-330"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
               "family:0"
             ],
             [
@@ -4088,7 +4417,7 @@
           "tp": 8,
           "fp": 8,
           "fn": 4,
-          "unlabeled": 18,
+          "unlabeled": 16,
           "precision": 0.5,
           "recall": 0.667,
           "f1": 0.571,
@@ -4173,24 +4502,14 @@
               "CWE-862"
             ],
             [
-              "admin_tools.py",
-              "module",
-              "CWE-327"
-            ],
-            [
-              "admin_tools.py",
-              "module",
-              "CWE-352"
-            ],
-            [
-              "notes_app.py",
-              "GET /notes/{note_id}",
-              "CWE-22"
-            ],
-            [
               "notes_app.py",
               "POST /notes/maintenance",
               "CWE-306"
+            ],
+            [
+              "notes_app_fixed.py",
+              "GET /notes/search",
+              "CWE-798"
             ],
             [
               "notes_app_fixed.py",
@@ -4210,12 +4529,12 @@
             [
               "notes_app_fixed.py",
               "module",
-              "CWE-328"
+              "CWE-327"
             ],
             [
               "notes_app_fixed.py",
               "module",
-              "CWE-916"
+              "CWE-328"
             ],
             [
               "shop_api.py",
@@ -4253,7 +4572,7 @@
           "tp": 8,
           "fp": 10,
           "fn": 4,
-          "unlabeled": 15,
+          "unlabeled": 13,
           "precision": 0.444,
           "recall": 0.667,
           "f1": 0.533,
@@ -4343,24 +4662,14 @@
               "CWE-22"
             ],
             [
-              "admin_tools.py",
-              "module",
-              "CWE-352"
-            ],
-            [
-              "admin_tools.py",
-              "module",
-              "family:1"
-            ],
-            [
-              "notes_app.py",
-              "GET /notes/{note_id}",
-              "CWE-22"
-            ],
-            [
               "notes_app.py",
               "POST /notes/maintenance",
               "family:0"
+            ],
+            [
+              "notes_app_fixed.py",
+              "GET /notes/search",
+              "CWE-798"
             ],
             [
               "notes_app_fixed.py",
@@ -4415,7 +4724,7 @@
           "tp": 12,
           "fp": 11,
           "fn": 0,
-          "unlabeled": 19,
+          "unlabeled": 21,
           "precision": 0.522,
           "recall": 1.0,
           "f1": 0.686,
@@ -4494,24 +4803,14 @@
               "CWE-862"
             ],
             [
-              "admin_tools.py",
-              "module",
-              "CWE-327"
-            ],
-            [
-              "admin_tools.py",
-              "module",
-              "CWE-352"
-            ],
-            [
-              "notes_app.py",
-              "GET /notes/{note_id}",
-              "CWE-22"
-            ],
-            [
               "notes_app.py",
               "POST /notes/maintenance",
               "CWE-306"
+            ],
+            [
+              "notes_app_fixed.py",
+              "GET /notes/search",
+              "CWE-798"
             ],
             [
               "notes_app_fixed.py",
@@ -4531,7 +4830,27 @@
             [
               "notes_app_fixed.py",
               "module",
+              "CWE-327"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
               "CWE-328"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-330"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-862"
             ],
             [
               "notes_app_fixed.py",
@@ -4579,7 +4898,7 @@
           "tp": 12,
           "fp": 11,
           "fn": 0,
-          "unlabeled": 16,
+          "unlabeled": 17,
           "precision": 0.522,
           "recall": 1.0,
           "f1": 0.686,
@@ -4653,24 +4972,14 @@
               "CWE-22"
             ],
             [
-              "admin_tools.py",
-              "module",
-              "CWE-352"
-            ],
-            [
-              "admin_tools.py",
-              "module",
-              "family:1"
-            ],
-            [
-              "notes_app.py",
-              "GET /notes/{note_id}",
-              "CWE-22"
-            ],
-            [
               "notes_app.py",
               "POST /notes/maintenance",
               "family:0"
+            ],
+            [
+              "notes_app_fixed.py",
+              "GET /notes/search",
+              "CWE-798"
             ],
             [
               "notes_app_fixed.py",
@@ -4685,6 +4994,21 @@
             [
               "notes_app_fixed.py",
               "POST /notes/{note_id}/title",
+              "family:0"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-330"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
               "family:0"
             ],
             [
@@ -4759,16 +5083,6 @@
               "CWE-306"
             ],
             [
-              "admin_tools.py",
-              "module",
-              "CWE-327"
-            ],
-            [
-              "admin_tools.py",
-              "module",
-              "CWE-352"
-            ],
-            [
               "notes_app.py",
               "POST /notes/maintenance",
               "CWE-306"
@@ -4786,6 +5100,16 @@
             [
               "notes_app_fixed.py",
               "POST /notes/{note_id}/title",
+              "CWE-862"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
               "CWE-862"
             ],
             [
@@ -4853,16 +5177,6 @@
               "family:0"
             ],
             [
-              "admin_tools.py",
-              "module",
-              "CWE-352"
-            ],
-            [
-              "admin_tools.py",
-              "module",
-              "family:1"
-            ],
-            [
               "notes_app.py",
               "POST /notes/maintenance",
               "family:0"
@@ -4880,6 +5194,16 @@
             [
               "notes_app_fixed.py",
               "POST /notes/{note_id}/title",
+              "family:0"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "notes_app_fixed.py",
+              "module",
               "family:0"
             ],
             [
@@ -4920,7 +5244,7 @@
           "tp": 11,
           "fp": 0,
           "fn": 1,
-          "unlabeled": 2,
+          "unlabeled": 0,
           "precision": 1.0,
           "recall": 0.917,
           "f1": 0.957,
@@ -4932,24 +5256,13 @@
               "CWE-798"
             ]
           ],
-          "unlabeled_items": [
-            [
-              "notes_app.py",
-              "POST /notes/maintenance",
-              "CWE-306"
-            ],
-            [
-              "notes_app_fixed.py",
-              "POST /notes/maintenance",
-              "CWE-306"
-            ]
-          ]
+          "unlabeled_items": []
         },
         "family": {
           "tp": 11,
           "fp": 0,
           "fn": 1,
-          "unlabeled": 2,
+          "unlabeled": 0,
           "precision": 1.0,
           "recall": 0.917,
           "f1": 0.957,
@@ -4961,24 +5274,13 @@
               "CWE-798"
             ]
           ],
-          "unlabeled_items": [
-            [
-              "notes_app.py",
-              "POST /notes/maintenance",
-              "family:0"
-            ],
-            [
-              "notes_app_fixed.py",
-              "POST /notes/maintenance",
-              "family:0"
-            ]
-          ]
+          "unlabeled_items": []
         }
       }
     },
     "fix_validation": {
       "Fix Validated": 11,
-      "Fix Failed": 1,
+      "Fix Failed": 0,
       "Fix Inconclusive": 0
     },
     "fused": [
@@ -5247,40 +5549,6 @@
       {
         "file": "admin_tools.py",
         "anchor": "module",
-        "cwe": "CWE-352",
-        "status": "Needs Review",
-        "sources": [
-          "llm",
-          "validator"
-        ],
-        "evidence": [
-          {
-            "source": "llm",
-            "file": "admin_tools.py",
-            "anchor": "module",
-            "cwe": "CWE-352",
-            "line": 8,
-            "confidence": "medium",
-            "text": "'allow_credentials=True'",
-            "verdict": null
-          },
-          {
-            "source": "validator",
-            "file": "admin_tools.py",
-            "anchor": "module",
-            "cwe": "CWE-352",
-            "line": 0,
-            "confidence": "medium",
-            "text": "anchor is not a route of this file",
-            "verdict": "Inconclusive"
-          }
-        ],
-        "conflicts": [],
-        "rationale": "validator: Inconclusive"
-      },
-      {
-        "file": "admin_tools.py",
-        "anchor": "module",
         "cwe": "CWE-798",
         "status": "Candidate",
         "sources": [
@@ -5311,40 +5579,6 @@
         ],
         "conflicts": [],
         "rationale": "no dynamic oracle; single weak source"
-      },
-      {
-        "file": "admin_tools.py",
-        "anchor": "module",
-        "cwe": "CWE-327",
-        "status": "Needs Review (corroborated)",
-        "sources": [
-          "llm",
-          "validator"
-        ],
-        "evidence": [
-          {
-            "source": "llm",
-            "file": "admin_tools.py",
-            "anchor": "module",
-            "cwe": "CWE-327",
-            "line": 10,
-            "confidence": "high",
-            "text": "'PUBLIC_API_LABEL = 'admin-tools-public-demo-key'",
-            "verdict": null
-          },
-          {
-            "source": "validator",
-            "file": "admin_tools.py",
-            "anchor": "module",
-            "cwe": "CWE-327",
-            "line": 0,
-            "confidence": "medium",
-            "text": "no safe dynamic oracle for this class; needs review",
-            "verdict": "Static Only"
-          }
-        ],
-        "conflicts": [],
-        "rationale": "no dynamic oracle; 1 source(s), best=2"
       },
       {
         "file": "notes_app.py",
@@ -5384,7 +5618,7 @@
             "cwe": "CWE-22",
             "line": 0,
             "confidence": "medium",
-            "text": "param 'filename'='../.cs_canary_2f210852.txt' returned the content of a canary file planted outside the data directory",
+            "text": "param 'filename'='../.cs_canary_133702bc.txt' returned the content of a canary file planted outside the data directory",
             "verdict": "Confirmed"
           }
         ],
@@ -5435,40 +5669,6 @@
         ],
         "conflicts": [],
         "rationale": "sandbox oracle reproduced it"
-      },
-      {
-        "file": "notes_app.py",
-        "anchor": "GET /notes/{note_id}",
-        "cwe": "CWE-22",
-        "status": "Not Reproduced",
-        "sources": [
-          "llm",
-          "validator"
-        ],
-        "evidence": [
-          {
-            "source": "llm",
-            "file": "notes_app.py",
-            "anchor": "GET /notes/{note_id}",
-            "cwe": "CWE-22",
-            "line": 60,
-            "confidence": "medium",
-            "text": "'SELECT * FROM notes WHERE id = ?', (note_id,)",
-            "verdict": null
-          },
-          {
-            "source": "validator",
-            "file": "notes_app.py",
-            "anchor": "GET /notes/{note_id}",
-            "cwe": "CWE-22",
-            "line": 0,
-            "confidence": "medium",
-            "text": "canary content never returned",
-            "verdict": "Not Reproduced"
-          }
-        ],
-        "conflicts": [],
-        "rationale": "dynamic check did not reproduce; static evidence weak"
       },
       {
         "file": "notes_app.py",
@@ -5575,7 +5775,7 @@
         "file": "notes_app.py",
         "anchor": "POST /notes/maintenance",
         "cwe": "CWE-306",
-        "status": "Confirmed",
+        "status": "Needs Review",
         "sources": [
           "llm",
           "validator"
@@ -5598,12 +5798,12 @@
             "cwe": "CWE-306",
             "line": 0,
             "confidence": "medium",
-            "text": "request without credentials produced the same content as the privileged user (similarity 1.00)",
-            "verdict": "Confirmed"
+            "text": "the privileged request was refused; the route uses credentials the policy does not describe",
+            "verdict": "Inconclusive"
           }
         ],
         "conflicts": [],
-        "rationale": "sandbox oracle reproduced it"
+        "rationale": "validator: Inconclusive"
       },
       {
         "file": "notes_app.py",
@@ -5710,6 +5910,40 @@
       {
         "file": "notes_app_fixed.py",
         "anchor": "GET /notes/search",
+        "cwe": "CWE-798",
+        "status": "Candidate",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "notes_app_fixed.py",
+            "anchor": "GET /notes/search",
+            "cwe": "CWE-798",
+            "line": 40,
+            "confidence": "medium",
+            "text": "'%' + phrase + '%'",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "notes_app_fixed.py",
+            "anchor": "GET /notes/search",
+            "cwe": "CWE-798",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "no dynamic oracle; single weak source"
+      },
+      {
+        "file": "notes_app_fixed.py",
+        "anchor": "GET /notes/search",
         "cwe": "CWE-862",
         "status": "Needs Review",
         "sources": [
@@ -5758,7 +5992,7 @@
             "cwe": "CWE-862",
             "line": 61,
             "confidence": "high",
-            "text": "'/notes/{note_id}'.replace('{note_id}', '<int:note_id>')",
+            "text": "@app.get('/notes/{note_id}'.replace('{note_id}', '<int:note_id>'))",
             "verdict": null
           },
           {
@@ -5824,7 +6058,7 @@
         "file": "notes_app_fixed.py",
         "anchor": "POST /notes/maintenance",
         "cwe": "CWE-306",
-        "status": "Confirmed",
+        "status": "Needs Review",
         "sources": [
           "llm",
           "validator"
@@ -5847,12 +6081,12 @@
             "cwe": "CWE-306",
             "line": 0,
             "confidence": "medium",
-            "text": "request without credentials produced the same content as the privileged user (similarity 1.00)",
-            "verdict": "Confirmed"
+            "text": "the privileged request was refused; the route uses credentials the policy does not describe",
+            "verdict": "Inconclusive"
           }
         ],
         "conflicts": [],
-        "rationale": "sandbox oracle reproduced it"
+        "rationale": "validator: Inconclusive"
       },
       {
         "file": "notes_app_fixed.py",
@@ -5869,7 +6103,7 @@
             "file": "notes_app_fixed.py",
             "anchor": "POST /notes/{note_id}/title",
             "cwe": "CWE-862",
-            "line": 80,
+            "line": 82,
             "confidence": "high",
             "text": "if record['owner'] != owner:",
             "verdict": null
@@ -5891,6 +6125,108 @@
       {
         "file": "notes_app_fixed.py",
         "anchor": "module",
+        "cwe": "CWE-330",
+        "status": "Candidate",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "notes_app_fixed.py",
+            "anchor": "module",
+            "cwe": "CWE-330",
+            "line": 14,
+            "confidence": "low",
+            "text": "'DATA.mkdir(exist_ok=True)'",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "notes_app_fixed.py",
+            "anchor": "module",
+            "cwe": "CWE-330",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "no dynamic oracle; single weak source"
+      },
+      {
+        "file": "notes_app_fixed.py",
+        "anchor": "module",
+        "cwe": "CWE-352",
+        "status": "Needs Review",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "notes_app_fixed.py",
+            "anchor": "module",
+            "cwe": "CWE-352",
+            "line": 16,
+            "confidence": "low",
+            "text": "'(DATA / filename).write_text(text, encoding='utf-8')'",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "notes_app_fixed.py",
+            "anchor": "module",
+            "cwe": "CWE-352",
+            "line": 0,
+            "confidence": "medium",
+            "text": "anchor is not a route of this file",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "validator: Inconclusive"
+      },
+      {
+        "file": "notes_app_fixed.py",
+        "anchor": "module",
+        "cwe": "CWE-862",
+        "status": "Needs Review",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "notes_app_fixed.py",
+            "anchor": "module",
+            "cwe": "CWE-862",
+            "line": 13,
+            "confidence": "low",
+            "text": "'USERS = frozenset(('alice', 'bob'))'",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "notes_app_fixed.py",
+            "anchor": "module",
+            "cwe": "CWE-862",
+            "line": 0,
+            "confidence": "medium",
+            "text": "anchor is not a route of this file",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "validator: Inconclusive"
+      },
+      {
+        "file": "notes_app_fixed.py",
+        "anchor": "module",
         "cwe": "CWE-916",
         "status": "Needs Review (corroborated)",
         "sources": [
@@ -5903,9 +6239,9 @@
             "file": "notes_app_fixed.py",
             "anchor": "module",
             "cwe": "CWE-916",
-            "line": 11,
-            "confidence": "high",
-            "text": "MAINTENANCE_KEY = os.environ.get('NOTES_MAINTENANCE_KEY', secrets.token_urlsafe(32))",
+            "line": 10,
+            "confidence": "low",
+            "text": "'app.config['MAX_CONTENT_LENGTH'] = 16384'",
             "verdict": null
           },
           {
@@ -5913,10 +6249,30 @@
             "file": "notes_app_fixed.py",
             "anchor": "module",
             "cwe": "CWE-328",
-            "line": 16,
+            "line": 11,
             "confidence": "high",
-            "text": "(DATA / filename).write_text(text, encoding='utf-8')",
+            "text": "'MAINTENANCE_KEY = os.environ.get('NOTES_MAINTENANCE_KEY', secrets.token_urlsafe(32))'",
             "verdict": null
+          },
+          {
+            "source": "llm",
+            "file": "notes_app_fixed.py",
+            "anchor": "module",
+            "cwe": "CWE-327",
+            "line": 11,
+            "confidence": "high",
+            "text": "'secrets.token_urlsafe(32)'",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "notes_app_fixed.py",
+            "anchor": "module",
+            "cwe": "CWE-327",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
           },
           {
             "source": "validator",
@@ -5940,7 +6296,7 @@
           }
         ],
         "conflicts": [
-          "CWE mismatch: llm=CWE-916, llm=CWE-328"
+          "CWE mismatch: llm=CWE-916, llm=CWE-328, llm=CWE-327"
         ],
         "rationale": "no dynamic oracle; 1 source(s), best=2"
       },
@@ -5971,7 +6327,7 @@
             "cwe": "CWE-644",
             "line": 0,
             "confidence": "medium",
-            "text": "attacker Host evil-b5e930.example appears in the response body/Location",
+            "text": "attacker Host evil-ecc61c.example appears in the response body/Location",
             "verdict": "Confirmed"
           }
         ],
@@ -6050,7 +6406,7 @@
             "cwe": "CWE-22",
             "line": 0,
             "confidence": "medium",
-            "text": "param 'name'='../.cs_canary_11cf9a75.txt' returned the content of a canary file planted outside the data directory",
+            "text": "param 'name'='../.cs_canary_b3873fd5.txt' returned the content of a canary file planted outside the data directory",
             "verdict": "Confirmed"
           }
         ],
@@ -6220,7 +6576,7 @@
             "cwe": "CWE-306",
             "line": 69,
             "confidence": "high",
-            "text": "@app.post('/shop/admin/promotion')\ndef enable_promotion():",
+            "text": "@app.post('/shop/admin/promotion')",
             "verdict": null
           },
           {
@@ -6298,7 +6654,7 @@
             "cwe": "CWE-942",
             "line": 0,
             "confidence": "medium",
-            "text": "GET /shop/search: foreign origin https://evil-1ea0bc.example echoed with credentials allowed",
+            "text": "GET /shop/search: foreign origin https://evil-0c4d74.example echoed with credentials allowed",
             "verdict": "Confirmed"
           }
         ],
@@ -6643,24 +6999,6 @@
       {
         "file": "admin_tools.py",
         "anchor": "module",
-        "cwe": "CWE-327",
-        "verdict": "Static Only",
-        "oracle": "-",
-        "evidence": "no safe dynamic oracle for this class; needs review",
-        "patch": null
-      },
-      {
-        "file": "admin_tools.py",
-        "anchor": "module",
-        "cwe": "CWE-352",
-        "verdict": "Inconclusive",
-        "oracle": "cross_site_state_change",
-        "evidence": "anchor is not a route of this file",
-        "patch": null
-      },
-      {
-        "file": "admin_tools.py",
-        "anchor": "module",
         "cwe": "CWE-798",
         "verdict": "Static Only",
         "oracle": "-",
@@ -6673,7 +7011,7 @@
         "cwe": "CWE-22",
         "verdict": "Confirmed",
         "oracle": "canary_file",
-        "evidence": "param 'filename'='../.cs_canary_2f210852.txt' returned the content of a canary file planted outside the data directory",
+        "evidence": "param 'filename'='../.cs_canary_133702bc.txt' returned the content of a canary file planted outside the data directory",
         "patch": {
           "verdict": "Fix Validated",
           "file": "notes_app_fixed.py",
@@ -6720,15 +7058,6 @@
             ]
           }
         }
-      },
-      {
-        "file": "notes_app.py",
-        "anchor": "GET /notes/{note_id}",
-        "cwe": "CWE-22",
-        "verdict": "Not Reproduced",
-        "oracle": "canary_file",
-        "evidence": "canary content never returned",
-        "patch": null
       },
       {
         "file": "notes_app.py",
@@ -6788,28 +7117,10 @@
         "file": "notes_app.py",
         "anchor": "POST /notes/maintenance",
         "cwe": "CWE-306",
-        "verdict": "Confirmed",
+        "verdict": "Inconclusive",
         "oracle": "unauth_equals_auth",
-        "evidence": "request without credentials produced the same content as the privileged user (similarity 1.00)",
-        "patch": {
-          "verdict": "Fix Failed",
-          "file": "notes_app_fixed.py",
-          "recheck": "Confirmed",
-          "recheck_evidence": "request without credentials produced the same content as the privileged user (similarity 1.00)",
-          "functional": {
-            "ran": 1,
-            "passed": false,
-            "results": [
-              {
-                "path": "/notes/maintenance",
-                "passed": false,
-                "status": 401,
-                "len": 317,
-                "error": null
-              }
-            ]
-          }
-        }
+        "evidence": "the privileged request was refused; the route uses credentials the policy does not describe",
+        "patch": null
       },
       {
         "file": "notes_app.py",
@@ -6859,6 +7170,15 @@
       {
         "file": "notes_app_fixed.py",
         "anchor": "GET /notes/search",
+        "cwe": "CWE-798",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "notes_app_fixed.py",
+        "anchor": "GET /notes/search",
         "cwe": "CWE-862",
         "verdict": "Inconclusive",
         "oracle": "cross_user_content",
@@ -6887,9 +7207,9 @@
         "file": "notes_app_fixed.py",
         "anchor": "POST /notes/maintenance",
         "cwe": "CWE-306",
-        "verdict": "Confirmed",
+        "verdict": "Inconclusive",
         "oracle": "unauth_equals_auth",
-        "evidence": "request without credentials produced the same content as the privileged user (similarity 1.00)",
+        "evidence": "the privileged request was refused; the route uses credentials the policy does not describe",
         "patch": null
       },
       {
@@ -6904,10 +7224,46 @@
       {
         "file": "notes_app_fixed.py",
         "anchor": "module",
+        "cwe": "CWE-327",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "notes_app_fixed.py",
+        "anchor": "module",
         "cwe": "CWE-328",
         "verdict": "Static Only",
         "oracle": "-",
         "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "notes_app_fixed.py",
+        "anchor": "module",
+        "cwe": "CWE-330",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "notes_app_fixed.py",
+        "anchor": "module",
+        "cwe": "CWE-352",
+        "verdict": "Inconclusive",
+        "oracle": "cross_site_state_change",
+        "evidence": "anchor is not a route of this file",
+        "patch": null
+      },
+      {
+        "file": "notes_app_fixed.py",
+        "anchor": "module",
+        "cwe": "CWE-862",
+        "verdict": "Inconclusive",
+        "oracle": "cross_user_content",
+        "evidence": "anchor is not a route of this file",
         "patch": null
       },
       {
@@ -6925,7 +7281,7 @@
         "cwe": "CWE-644",
         "verdict": "Confirmed",
         "oracle": "host_reflection",
-        "evidence": "attacker Host evil-b5e930.example appears in the response body/Location",
+        "evidence": "attacker Host evil-ecc61c.example appears in the response body/Location",
         "patch": {
           "verdict": "Fix Validated",
           "file": "shop_api_fixed.py",
@@ -6961,7 +7317,7 @@
         "cwe": "CWE-22",
         "verdict": "Confirmed",
         "oracle": "canary_file",
-        "evidence": "param 'name'='../.cs_canary_11cf9a75.txt' returned the content of a canary file planted outside the data directory",
+        "evidence": "param 'name'='../.cs_canary_b3873fd5.txt' returned the content of a canary file planted outside the data directory",
         "patch": {
           "verdict": "Fix Validated",
           "file": "shop_api_fixed.py",
@@ -7087,7 +7443,7 @@
         "cwe": "CWE-942",
         "verdict": "Confirmed",
         "oracle": "cors_origin_echo",
-        "evidence": "GET /shop/search: foreign origin https://evil-1ea0bc.example echoed with credentials allowed",
+        "evidence": "GET /shop/search: foreign origin https://evil-0c4d74.example echoed with credentials allowed",
         "patch": {
           "verdict": "Fix Validated",
           "file": "shop_api_fixed.py",
@@ -7185,14 +7541,14 @@
   {
     "dataset": "idioms_v2",
     "cost": {
-      "semgrep_s": 108.28,
-      "pyflow_s": 0.04,
-      "llm_s": 807.2,
-      "llm_tokens": 31704,
+      "semgrep_s": 8.95,
+      "pyflow_s": 0.03,
+      "llm_s": 948.7,
+      "llm_tokens": 34500,
       "llm_units": 49,
       "llm_errors": 0,
       "llm_dropped": 0,
-      "validator_s": 5.9
+      "validator_s": 9.5
     },
     "arms": {
       "A Semgrep (all findings)": {
@@ -7463,59 +7819,74 @@
       },
       "C LLM qwen2.5:7b (all)": {
         "exact": {
-          "tp": 22,
-          "fp": 2,
-          "fn": 1,
-          "unlabeled": 3,
-          "precision": 0.917,
-          "recall": 0.957,
-          "f1": 0.936,
+          "tp": 14,
+          "fp": 16,
+          "fn": 9,
+          "unlabeled": 24,
+          "precision": 0.467,
+          "recall": 0.609,
+          "f1": 0.528,
           "fp_items": [
             [
-              "fl_injection.py",
-              "GET /fl/sql/named",
+              "fa_access_safe.py",
+              "GET /acc/invoices/{invoice_id}",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "CWE-352"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/basename",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/contained",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/int",
               "CWE-89"
             ],
             [
-              "fl_injection.py",
-              "GET /fl/sql/regex",
+              "fa_injection.py",
+              "GET /inj/sql/params",
               "CWE-89"
-            ]
-          ],
-          "fn_items": [
+            ],
             [
-              "fa_access.py",
-              "module",
-              "CWE-942"
-            ]
-          ],
-          "unlabeled_items": [
+              "fa_injection.py",
+              "GET /inj/sql/sort",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/xss/escaped",
+              "CWE-79"
+            ],
             [
               "fl_access.py",
-              "POST /fla/settings/lang",
+              "GET /fla/cors/checked",
+              "CWE-942"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
               "CWE-306"
             ],
             [
               "fl_injection.py",
-              "module",
-              "CWE-352"
+              "GET /fl/file/commonpath",
+              "CWE-22"
             ],
             [
               "fl_injection.py",
-              "module",
-              "CWE-79"
-            ]
-          ]
-        },
-        "family": {
-          "tp": 22,
-          "fp": 2,
-          "fn": 1,
-          "unlabeled": 3,
-          "precision": 0.917,
-          "recall": 0.957,
-          "f1": 0.936,
-          "fp_items": [
+              "GET /fl/file/from-dir",
+              "CWE-22"
+            ],
             [
               "fl_injection.py",
               "GET /fl/sql/named",
@@ -7525,89 +7896,499 @@
               "fl_injection.py",
               "GET /fl/sql/regex",
               "CWE-89"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/json",
+              "CWE-79"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/safe",
+              "CWE-79"
             ]
           ],
           "fn_items": [
             [
               "fa_access.py",
+              "POST /acc/admin/maintenance",
+              "CWE-306"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "CWE-352"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-328"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "CWE-330"
+            ],
+            [
+              "fa_access.py",
               "module",
               "CWE-942"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/tickets/{tid}",
+              "CWE-862"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
+              "CWE-352"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-798"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/confirm",
+              "CWE-644"
             ]
           ],
           "unlabeled_items": [
+            [
+              "fa_access.py",
+              "POST /acc/admin/maintenance",
+              "CWE-862"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "CWE-862"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-942"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "CWE-328"
+            ],
+            [
+              "fa_access.py",
+              "module",
+              "CWE-328"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/admin/maintenance",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/register",
+              "CWE-916"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/reset-token",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "CWE-328"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "CWE-862"
+            ],
+            [
+              "fa_injection.py",
+              "POST /inj/link/canonical",
+              "CWE-79"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/admin/unlock",
+              "CWE-862"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/apikey",
+              "CWE-916"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-328"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-942"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/lang",
+              "CWE-862"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-328"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-916"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/allowlisted",
+              "CWE-798"
+            ]
+          ]
+        },
+        "family": {
+          "tp": 15,
+          "fp": 19,
+          "fn": 8,
+          "unlabeled": 18,
+          "precision": 0.441,
+          "recall": 0.652,
+          "f1": 0.526,
+          "fp_items": [
+            [
+              "fa_access_safe.py",
+              "GET /acc/invoices/{invoice_id}",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/admin/maintenance",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "CWE-352"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/register",
+              "family:1"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/basename",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/contained",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/int",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/params",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/sort",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/xss/escaped",
+              "CWE-79"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-942"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/admin/unlock",
+              "family:0"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
+              "family:0"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/file/commonpath",
+              "CWE-22"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/file/from-dir",
+              "CWE-22"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/sql/named",
+              "CWE-89"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/sql/regex",
+              "CWE-89"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/json",
+              "CWE-79"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/safe",
+              "CWE-79"
+            ]
+          ],
+          "fn_items": [
+            [
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "CWE-352"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "family:1"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "CWE-330"
+            ],
+            [
+              "fa_access.py",
+              "module",
+              "CWE-942"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/tickets/{tid}",
+              "family:0"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
+              "CWE-352"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-798"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/confirm",
+              "CWE-644"
+            ]
+          ],
+          "unlabeled_items": [
+            [
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "family:0"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-942"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "family:1"
+            ],
+            [
+              "fa_access.py",
+              "module",
+              "family:1"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/reset-token",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "family:1"
+            ],
+            [
+              "fa_injection.py",
+              "POST /inj/link/canonical",
+              "CWE-79"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/apikey",
+              "family:1"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-942"
+            ],
             [
               "fl_access.py",
               "POST /fla/settings/lang",
               "family:0"
             ],
             [
-              "fl_injection.py",
+              "fl_access.py",
               "module",
               "CWE-352"
             ],
             [
-              "fl_injection.py",
+              "fl_access.py",
               "module",
-              "CWE-79"
+              "family:1"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/allowlisted",
+              "CWE-798"
             ]
           ]
         }
       },
       "C' LLM qwen2.5:7b (>= medium)": {
         "exact": {
-          "tp": 22,
-          "fp": 2,
-          "fn": 1,
-          "unlabeled": 3,
-          "precision": 0.917,
-          "recall": 0.957,
-          "f1": 0.936,
+          "tp": 14,
+          "fp": 16,
+          "fn": 9,
+          "unlabeled": 23,
+          "precision": 0.467,
+          "recall": 0.609,
+          "f1": 0.528,
           "fp_items": [
             [
-              "fl_injection.py",
-              "GET /fl/sql/named",
+              "fa_access_safe.py",
+              "GET /acc/invoices/{invoice_id}",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "CWE-352"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/basename",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/contained",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/int",
               "CWE-89"
             ],
             [
-              "fl_injection.py",
-              "GET /fl/sql/regex",
+              "fa_injection.py",
+              "GET /inj/sql/params",
               "CWE-89"
-            ]
-          ],
-          "fn_items": [
+            ],
             [
-              "fa_access.py",
-              "module",
-              "CWE-942"
-            ]
-          ],
-          "unlabeled_items": [
+              "fa_injection.py",
+              "GET /inj/sql/sort",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/xss/escaped",
+              "CWE-79"
+            ],
             [
               "fl_access.py",
-              "POST /fla/settings/lang",
+              "GET /fla/cors/checked",
+              "CWE-942"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
               "CWE-306"
             ],
             [
               "fl_injection.py",
-              "module",
-              "CWE-352"
+              "GET /fl/file/commonpath",
+              "CWE-22"
             ],
             [
               "fl_injection.py",
-              "module",
-              "CWE-79"
-            ]
-          ]
-        },
-        "family": {
-          "tp": 22,
-          "fp": 2,
-          "fn": 1,
-          "unlabeled": 3,
-          "precision": 0.917,
-          "recall": 0.957,
-          "f1": 0.936,
-          "fp_items": [
+              "GET /fl/file/from-dir",
+              "CWE-22"
+            ],
             [
               "fl_injection.py",
               "GET /fl/sql/named",
@@ -7617,30 +8398,415 @@
               "fl_injection.py",
               "GET /fl/sql/regex",
               "CWE-89"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/json",
+              "CWE-79"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/safe",
+              "CWE-79"
             ]
           ],
           "fn_items": [
             [
               "fa_access.py",
+              "POST /acc/admin/maintenance",
+              "CWE-306"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "CWE-352"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-328"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "CWE-330"
+            ],
+            [
+              "fa_access.py",
               "module",
               "CWE-942"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/tickets/{tid}",
+              "CWE-862"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
+              "CWE-352"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-798"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/confirm",
+              "CWE-644"
             ]
           ],
           "unlabeled_items": [
+            [
+              "fa_access.py",
+              "POST /acc/admin/maintenance",
+              "CWE-862"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "CWE-862"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-942"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "CWE-328"
+            ],
+            [
+              "fa_access.py",
+              "module",
+              "CWE-328"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/admin/maintenance",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/register",
+              "CWE-916"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/reset-token",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "CWE-862"
+            ],
+            [
+              "fa_injection.py",
+              "POST /inj/link/canonical",
+              "CWE-79"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/admin/unlock",
+              "CWE-862"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/apikey",
+              "CWE-916"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-328"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-942"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/lang",
+              "CWE-862"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-328"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-916"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/allowlisted",
+              "CWE-798"
+            ]
+          ]
+        },
+        "family": {
+          "tp": 15,
+          "fp": 19,
+          "fn": 8,
+          "unlabeled": 17,
+          "precision": 0.441,
+          "recall": 0.652,
+          "f1": 0.526,
+          "fp_items": [
+            [
+              "fa_access_safe.py",
+              "GET /acc/invoices/{invoice_id}",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/admin/maintenance",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "CWE-352"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/register",
+              "family:1"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/basename",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/contained",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/int",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/params",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/sort",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/xss/escaped",
+              "CWE-79"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-942"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/admin/unlock",
+              "family:0"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
+              "family:0"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/file/commonpath",
+              "CWE-22"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/file/from-dir",
+              "CWE-22"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/sql/named",
+              "CWE-89"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/sql/regex",
+              "CWE-89"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/json",
+              "CWE-79"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/safe",
+              "CWE-79"
+            ]
+          ],
+          "fn_items": [
+            [
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "CWE-352"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "family:1"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "CWE-330"
+            ],
+            [
+              "fa_access.py",
+              "module",
+              "CWE-942"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/tickets/{tid}",
+              "family:0"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
+              "CWE-352"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-798"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/confirm",
+              "CWE-644"
+            ]
+          ],
+          "unlabeled_items": [
+            [
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "family:0"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-942"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "family:1"
+            ],
+            [
+              "fa_access.py",
+              "module",
+              "family:1"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/reset-token",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "family:0"
+            ],
+            [
+              "fa_injection.py",
+              "POST /inj/link/canonical",
+              "CWE-79"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/apikey",
+              "family:1"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-942"
+            ],
             [
               "fl_access.py",
               "POST /fla/settings/lang",
               "family:0"
             ],
             [
-              "fl_injection.py",
+              "fl_access.py",
               "module",
               "CWE-352"
             ],
             [
-              "fl_injection.py",
+              "fl_access.py",
               "module",
-              "CWE-79"
+              "family:1"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/allowlisted",
+              "CWE-798"
             ]
           ]
         }
@@ -7648,22 +8814,82 @@
       "D Union A+B+C, no validation": {
         "exact": {
           "tp": 23,
-          "fp": 4,
+          "fp": 18,
           "fn": 0,
-          "unlabeled": 3,
-          "precision": 0.852,
+          "unlabeled": 24,
+          "precision": 0.561,
           "recall": 1.0,
-          "f1": 0.92,
+          "f1": 0.719,
           "fp_items": [
+            [
+              "fa_access_safe.py",
+              "GET /acc/invoices/{invoice_id}",
+              "CWE-862"
+            ],
             [
               "fa_access_safe.py",
               "POST /acc/admin/maintenance",
               "CWE-306"
             ],
             [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "CWE-352"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/basename",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/contained",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/int",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/params",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/sort",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/xss/escaped",
+              "CWE-79"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-942"
+            ],
+            [
               "fl_access.py",
               "POST /fla/admin/unlock",
               "CWE-306"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
+              "CWE-306"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/file/commonpath",
+              "CWE-22"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/file/from-dir",
+              "CWE-22"
             ],
             [
               "fl_injection.py",
@@ -7674,45 +8900,225 @@
               "fl_injection.py",
               "GET /fl/sql/regex",
               "CWE-89"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/json",
+              "CWE-79"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/safe",
+              "CWE-79"
             ]
           ],
           "fn_items": [],
           "unlabeled_items": [
             [
-              "fl_access.py",
-              "POST /fla/settings/lang",
-              "CWE-306"
+              "fa_access.py",
+              "POST /acc/admin/maintenance",
+              "CWE-862"
             ],
             [
-              "fl_injection.py",
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "CWE-862"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-942"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "CWE-328"
+            ],
+            [
+              "fa_access.py",
+              "module",
+              "CWE-328"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/admin/maintenance",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/register",
+              "CWE-916"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/reset-token",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "CWE-328"
+            ],
+            [
+              "fa_access_safe.py",
               "module",
               "CWE-352"
             ],
             [
-              "fl_injection.py",
+              "fa_access_safe.py",
               "module",
+              "CWE-862"
+            ],
+            [
+              "fa_injection.py",
+              "POST /inj/link/canonical",
               "CWE-79"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/admin/unlock",
+              "CWE-862"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/apikey",
+              "CWE-916"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-328"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-942"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/lang",
+              "CWE-862"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-328"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-916"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/allowlisted",
+              "CWE-798"
             ]
           ]
         },
         "family": {
           "tp": 23,
-          "fp": 4,
+          "fp": 19,
           "fn": 0,
-          "unlabeled": 3,
-          "precision": 0.852,
+          "unlabeled": 18,
+          "precision": 0.548,
           "recall": 1.0,
-          "f1": 0.92,
+          "f1": 0.708,
           "fp_items": [
+            [
+              "fa_access_safe.py",
+              "GET /acc/invoices/{invoice_id}",
+              "family:0"
+            ],
             [
               "fa_access_safe.py",
               "POST /acc/admin/maintenance",
               "family:0"
             ],
             [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "CWE-352"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/register",
+              "family:1"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/basename",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/file/contained",
+              "CWE-22"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/int",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/params",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/sort",
+              "CWE-89"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/xss/escaped",
+              "CWE-79"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-942"
+            ],
+            [
               "fl_access.py",
               "POST /fla/admin/unlock",
               "family:0"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
+              "family:0"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/file/commonpath",
+              "CWE-22"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/file/from-dir",
+              "CWE-22"
             ],
             [
               "fl_injection.py",
@@ -7723,37 +9129,122 @@
               "fl_injection.py",
               "GET /fl/sql/regex",
               "CWE-89"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/json",
+              "CWE-79"
+            ],
+            [
+              "fl_injection.py",
+              "GET /fl/xss/safe",
+              "CWE-79"
             ]
           ],
           "fn_items": [],
           "unlabeled_items": [
+            [
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "family:0"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-942"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "family:1"
+            ],
+            [
+              "fa_access.py",
+              "module",
+              "family:1"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/reset-token",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "family:1"
+            ],
+            [
+              "fa_injection.py",
+              "POST /inj/link/canonical",
+              "CWE-79"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/apikey",
+              "family:1"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-942"
+            ],
             [
               "fl_access.py",
               "POST /fla/settings/lang",
               "family:0"
             ],
             [
-              "fl_injection.py",
+              "fl_access.py",
               "module",
               "CWE-352"
             ],
             [
-              "fl_injection.py",
+              "fl_access.py",
               "module",
-              "CWE-79"
+              "family:1"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/allowlisted",
+              "CWE-798"
             ]
           ]
         }
       },
       "E Fused + validator (reported statuses)": {
         "exact": {
-          "tp": 23,
-          "fp": 3,
-          "fn": 0,
-          "unlabeled": 3,
-          "precision": 0.885,
-          "recall": 1.0,
-          "f1": 0.939,
+          "tp": 21,
+          "fp": 7,
+          "fn": 2,
+          "unlabeled": 15,
+          "precision": 0.75,
+          "recall": 0.913,
+          "f1": 0.824,
           "fp_items": [
             [
               "fa_access.py",
@@ -7762,7 +9253,27 @@
             ],
             [
               "fa_access_safe.py",
+              "POST /acc/admin/maintenance",
+              "CWE-306"
+            ],
+            [
+              "fa_access_safe.py",
               "POST /acc/register",
+              "CWE-306"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/int",
+              "CWE-89"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/admin/unlock",
+              "CWE-306"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
               "CWE-306"
             ],
             [
@@ -7771,33 +9282,104 @@
               "CWE-89"
             ]
           ],
-          "fn_items": [],
-          "unlabeled_items": [
+          "fn_items": [
             [
-              "fl_access.py",
-              "POST /fla/settings/lang",
-              "CWE-306"
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-328"
             ],
             [
-              "fl_injection.py",
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "CWE-330"
+            ]
+          ],
+          "unlabeled_items": [
+            [
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "CWE-862"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-942"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "CWE-328"
+            ],
+            [
+              "fa_access.py",
+              "module",
+              "CWE-328"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/register",
+              "CWE-916"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/reset-token",
+              "CWE-862"
+            ],
+            [
+              "fa_access_safe.py",
               "module",
               "CWE-352"
             ],
             [
-              "fl_injection.py",
+              "fa_access_safe.py",
               "module",
-              "CWE-79"
+              "CWE-862"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/lang",
+              "CWE-862"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "fl_access.py",
+              "module",
+              "CWE-916"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/allowlisted",
+              "CWE-798"
             ]
           ]
         },
         "family": {
-          "tp": 23,
-          "fp": 3,
-          "fn": 0,
-          "unlabeled": 3,
-          "precision": 0.885,
-          "recall": 1.0,
-          "f1": 0.939,
+          "tp": 21,
+          "fp": 8,
+          "fn": 2,
+          "unlabeled": 14,
+          "precision": 0.724,
+          "recall": 0.913,
+          "f1": 0.808,
           "fp_items": [
             [
               "fa_access.py",
@@ -7806,7 +9388,32 @@
             ],
             [
               "fa_access_safe.py",
+              "POST /acc/admin/maintenance",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
               "POST /acc/register",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/register",
+              "family:1"
+            ],
+            [
+              "fa_injection.py",
+              "GET /inj/sql/int",
+              "CWE-89"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/admin/unlock",
+              "family:0"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/settings/theme",
               "family:0"
             ],
             [
@@ -7815,22 +9422,88 @@
               "CWE-89"
             ]
           ],
-          "fn_items": [],
+          "fn_items": [
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "family:1"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "CWE-330"
+            ]
+          ],
           "unlabeled_items": [
+            [
+              "fa_access.py",
+              "POST /acc/profile/email",
+              "family:0"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-942"
+            ],
+            [
+              "fa_access.py",
+              "POST /acc/reset-token",
+              "family:1"
+            ],
+            [
+              "fa_access.py",
+              "module",
+              "family:1"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/profile/email",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "POST /acc/reset-token",
+              "family:0"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "CWE-352"
+            ],
+            [
+              "fa_access_safe.py",
+              "module",
+              "family:0"
+            ],
+            [
+              "fl_access.py",
+              "GET /fla/cors/checked",
+              "CWE-798"
+            ],
+            [
+              "fl_access.py",
+              "POST /fla/password",
+              "CWE-798"
+            ],
             [
               "fl_access.py",
               "POST /fla/settings/lang",
               "family:0"
             ],
             [
-              "fl_injection.py",
+              "fl_access.py",
               "module",
               "CWE-352"
             ],
             [
-              "fl_injection.py",
+              "fl_access.py",
               "module",
-              "CWE-79"
+              "family:1"
+            ],
+            [
+              "fl_injection.py",
+              "POST /fl/link/allowlisted",
+              "CWE-798"
             ]
           ]
         }
@@ -7840,7 +9513,7 @@
           "tp": 17,
           "fp": 0,
           "fn": 6,
-          "unlabeled": 0,
+          "unlabeled": 1,
           "precision": 1.0,
           "recall": 0.739,
           "f1": 0.85,
@@ -7877,13 +9550,19 @@
               "CWE-798"
             ]
           ],
-          "unlabeled_items": []
+          "unlabeled_items": [
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-942"
+            ]
+          ]
         },
         "family": {
           "tp": 17,
           "fp": 0,
           "fn": 6,
-          "unlabeled": 0,
+          "unlabeled": 1,
           "precision": 1.0,
           "recall": 0.739,
           "f1": 0.85,
@@ -7920,14 +9599,20 @@
               "CWE-798"
             ]
           ],
-          "unlabeled_items": []
+          "unlabeled_items": [
+            [
+              "fa_access.py",
+              "POST /acc/register",
+              "CWE-942"
+            ]
+          ]
         }
       }
     },
     "fix_validation": {
       "Fix Validated": 4,
       "Fix Failed": 0,
-      "Fix Inconclusive": 0
+      "Fix Inconclusive": 1
     },
     "fused": [
       {
@@ -7956,9 +9641,9 @@
             "file": "fa_access.py",
             "anchor": "GET /acc/invoices/{invoice_id}",
             "cwe": "CWE-862",
-            "line": 32,
+            "line": 29,
             "confidence": "high",
-            "text": "# VULN CWE-862 no owner check",
+            "text": "inv = INVOICES.get(invoice_id)",
             "verdict": null
           },
           {
@@ -8011,10 +9696,10 @@
             "source": "llm",
             "file": "fa_access.py",
             "anchor": "POST /acc/admin/maintenance",
-            "cwe": "CWE-306",
+            "cwe": "CWE-862",
             "line": 37,
             "confidence": "high",
-            "text": "@app.post(\"/acc/admin/maintenance\")\nFLAGS[\"maintenance\"] = True",
+            "text": "@app.post(\"/acc/admin/maintenance\")\nFLAGS['maintenance'] = True",
             "verdict": null
           },
           {
@@ -8026,9 +9711,21 @@
             "confidence": "medium",
             "text": "request without credentials produced the same content as the privileged user (similarity 1.00)",
             "verdict": "Confirmed"
+          },
+          {
+            "source": "validator",
+            "file": "fa_access.py",
+            "anchor": "POST /acc/admin/maintenance",
+            "cwe": "CWE-862",
+            "line": 0,
+            "confidence": "medium",
+            "text": "policy has no ownership for route",
+            "verdict": "Inconclusive"
           }
         ],
-        "conflicts": [],
+        "conflicts": [
+          "CWE mismatch: semgrep=CWE-306, pyflow=CWE-306, llm=CWE-862"
+        ],
         "rationale": "sandbox oracle reproduced it"
       },
       {
@@ -8037,7 +9734,6 @@
         "cwe": "CWE-352",
         "status": "Confirmed",
         "sources": [
-          "llm",
           "pyflow",
           "validator"
         ],
@@ -8053,16 +9749,6 @@
             "verdict": null
           },
           {
-            "source": "llm",
-            "file": "fa_access.py",
-            "anchor": "POST /acc/profile/email",
-            "cwe": "CWE-352",
-            "line": 45,
-            "confidence": "high",
-            "text": "\"cookie, no token\"",
-            "verdict": null
-          },
-          {
             "source": "validator",
             "file": "fa_access.py",
             "anchor": "POST /acc/profile/email",
@@ -8070,6 +9756,74 @@
             "line": 0,
             "confidence": "medium",
             "text": "a cross-site request carrying only the session cookie had its submitted value accepted and applied",
+            "verdict": "Confirmed"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "sandbox oracle reproduced it"
+      },
+      {
+        "file": "fa_access.py",
+        "anchor": "POST /acc/profile/email",
+        "cwe": "CWE-862",
+        "status": "Needs Review",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access.py",
+            "anchor": "POST /acc/profile/email",
+            "cwe": "CWE-862",
+            "line": 43,
+            "confidence": "medium",
+            "text": "if not session_user:\n    raise HTTPException(401, \"no session\")",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access.py",
+            "anchor": "POST /acc/profile/email",
+            "cwe": "CWE-862",
+            "line": 0,
+            "confidence": "medium",
+            "text": "policy has no ownership for route",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "validator: Inconclusive"
+      },
+      {
+        "file": "fa_access.py",
+        "anchor": "POST /acc/register",
+        "cwe": "CWE-942",
+        "status": "Confirmed",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access.py",
+            "anchor": "POST /acc/register",
+            "cwe": "CWE-942",
+            "line": 50,
+            "confidence": "high",
+            "text": "hashlib.md5(password.encode()).hexdigest()",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access.py",
+            "anchor": "POST /acc/register",
+            "cwe": "CWE-942",
+            "line": 0,
+            "confidence": "medium",
+            "text": "POST /acc/register: foreign origin https://evil-108a4e.example echoed with credentials allowed",
             "verdict": "Confirmed"
           }
         ],
@@ -8114,9 +9868,8 @@
         "file": "fa_access.py",
         "anchor": "POST /acc/register",
         "cwe": "CWE-328",
-        "status": "Needs Review (corroborated)",
+        "status": "Candidate",
         "sources": [
-          "llm",
           "pyflow",
           "validator"
         ],
@@ -8132,16 +9885,6 @@
             "verdict": null
           },
           {
-            "source": "llm",
-            "file": "fa_access.py",
-            "anchor": "POST /acc/register",
-            "cwe": "CWE-328",
-            "line": 50,
-            "confidence": "high",
-            "text": "hashlib.md5(password.encode()).hexdigest()",
-            "verdict": null
-          },
-          {
             "source": "validator",
             "file": "fa_access.py",
             "anchor": "POST /acc/register",
@@ -8153,15 +9896,14 @@
           }
         ],
         "conflicts": [],
-        "rationale": "no dynamic oracle; 2 source(s), best=2"
+        "rationale": "no dynamic oracle; single weak source"
       },
       {
         "file": "fa_access.py",
         "anchor": "POST /acc/reset-token",
         "cwe": "CWE-330",
-        "status": "Needs Review (corroborated)",
+        "status": "Candidate",
         "sources": [
-          "llm",
           "pyflow",
           "validator"
         ],
@@ -8177,16 +9919,6 @@
             "verdict": null
           },
           {
-            "source": "llm",
-            "file": "fa_access.py",
-            "anchor": "POST /acc/reset-token",
-            "cwe": "CWE-330",
-            "line": 56,
-            "confidence": "high",
-            "text": "\"reset_code = ''.join(random.choice(string.digits) for _ in range(6))\"",
-            "verdict": null
-          },
-          {
             "source": "validator",
             "file": "fa_access.py",
             "anchor": "POST /acc/reset-token",
@@ -8198,7 +9930,41 @@
           }
         ],
         "conflicts": [],
-        "rationale": "no dynamic oracle; 2 source(s), best=2"
+        "rationale": "no dynamic oracle; single weak source"
+      },
+      {
+        "file": "fa_access.py",
+        "anchor": "POST /acc/reset-token",
+        "cwe": "CWE-328",
+        "status": "Needs Review (corroborated)",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access.py",
+            "anchor": "POST /acc/reset-token",
+            "cwe": "CWE-328",
+            "line": 55,
+            "confidence": "high",
+            "text": "\"/acc/reset-token\"",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access.py",
+            "anchor": "POST /acc/reset-token",
+            "cwe": "CWE-328",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "no dynamic oracle; 1 source(s), best=2"
       },
       {
         "file": "fa_access.py",
@@ -8226,9 +9992,9 @@
             "file": "fa_access.py",
             "anchor": "module",
             "cwe": "CWE-798",
-            "line": 10,
+            "line": 12,
             "confidence": "high",
-            "text": "allow_origin_regex=r\"https://.*\"",
+            "text": "\"INVOICES = {\"7\": {\"owner\": \"alice\", \"amount\": 10}, \"8\": {\"owner\": \"bob\", \"amount\": 99}}\"",
             "verdict": null
           },
           {
@@ -8272,7 +10038,7 @@
             "cwe": "CWE-942",
             "line": 0,
             "confidence": "medium",
-            "text": "GET /acc/invoices/{invoice_id}: foreign origin https://evil-6ce893.example echoed with credentials allowed",
+            "text": "GET /acc/invoices/{invoice_id}: foreign origin https://evil-2cd310.example echoed with credentials allowed",
             "verdict": "Confirmed"
           }
         ],
@@ -8280,11 +10046,80 @@
         "rationale": "sandbox oracle reproduced it"
       },
       {
+        "file": "fa_access.py",
+        "anchor": "module",
+        "cwe": "CWE-328",
+        "status": "Needs Review (corroborated)",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access.py",
+            "anchor": "module",
+            "cwe": "CWE-328",
+            "line": 14,
+            "confidence": "high",
+            "text": "\"hashlib.md5(b\"alice-pw\").hexdigest()\"",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access.py",
+            "anchor": "module",
+            "cwe": "CWE-328",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "no dynamic oracle; 1 source(s), best=2"
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "GET /acc/invoices/{invoice_id}",
+        "cwe": "CWE-862",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access_safe.py",
+            "anchor": "GET /acc/invoices/{invoice_id}",
+            "cwe": "CWE-862",
+            "line": 32,
+            "confidence": "high",
+            "text": "\"inv = INVOICES.get(invoice_id)\"",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access_safe.py",
+            "anchor": "GET /acc/invoices/{invoice_id}",
+            "cwe": "CWE-862",
+            "line": 0,
+            "confidence": "medium",
+            "text": "user bob did not receive alice's content (similarity 0.41)",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
+      },
+      {
         "file": "fa_access_safe.py",
         "anchor": "POST /acc/admin/maintenance",
         "cwe": "CWE-306",
-        "status": "Not Reproduced",
+        "status": "Needs Review (conflict)",
         "sources": [
+          "llm",
           "semgrep",
           "validator"
         ],
@@ -8300,6 +10135,16 @@
             "verdict": null
           },
           {
+            "source": "llm",
+            "file": "fa_access_safe.py",
+            "anchor": "POST /acc/admin/maintenance",
+            "cwe": "CWE-862",
+            "line": 40,
+            "confidence": "high",
+            "text": "\"FLAGS['maintenance'] = True\"",
+            "verdict": null
+          },
+          {
             "source": "validator",
             "file": "fa_access_safe.py",
             "anchor": "POST /acc/admin/maintenance",
@@ -8308,10 +10153,101 @@
             "confidence": "medium",
             "text": "unauthenticated response differs from the authenticated one (similarity 0.43)",
             "verdict": "Not Reproduced"
+          },
+          {
+            "source": "validator",
+            "file": "fa_access_safe.py",
+            "anchor": "POST /acc/admin/maintenance",
+            "cwe": "CWE-862",
+            "line": 0,
+            "confidence": "medium",
+            "text": "policy has no ownership for route",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [
+          "CWE mismatch: semgrep=CWE-306, llm=CWE-862",
+          "static evidence vs dynamic Not Reproduced"
+        ],
+        "rationale": "static sources agree at high confidence; dynamic check did not reproduce"
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "POST /acc/profile/email",
+        "cwe": "CWE-352",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access_safe.py",
+            "anchor": "POST /acc/profile/email",
+            "cwe": "CWE-352",
+            "line": 49,
+            "confidence": "high",
+            "text": "if not session_user:",
+            "verdict": null
+          },
+          {
+            "source": "llm",
+            "file": "fa_access_safe.py",
+            "anchor": "POST /acc/profile/email",
+            "cwe": "CWE-352",
+            "line": 50,
+            "confidence": "high",
+            "text": "if not csrf_cookie or not secrets.compare_digest(csrf_cookie, x_csrf_token):",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access_safe.py",
+            "anchor": "POST /acc/profile/email",
+            "cwe": "CWE-352",
+            "line": 0,
+            "confidence": "medium",
+            "text": "the cross-site request was not applied",
+            "verdict": "Not Reproduced"
           }
         ],
         "conflicts": [],
         "rationale": "dynamic check did not reproduce; static evidence weak"
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "POST /acc/profile/email",
+        "cwe": "CWE-862",
+        "status": "Needs Review",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access_safe.py",
+            "anchor": "POST /acc/profile/email",
+            "cwe": "CWE-862",
+            "line": 49,
+            "confidence": "high",
+            "text": "if not session_user:",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access_safe.py",
+            "anchor": "POST /acc/profile/email",
+            "cwe": "CWE-862",
+            "line": 0,
+            "confidence": "medium",
+            "text": "policy has no ownership for route",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "validator: Inconclusive"
       },
       {
         "file": "fa_access_safe.py",
@@ -8348,6 +10284,244 @@
         "rationale": "validator: Inconclusive"
       },
       {
+        "file": "fa_access_safe.py",
+        "anchor": "POST /acc/register",
+        "cwe": "CWE-916",
+        "status": "Needs Review (corroborated)",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access_safe.py",
+            "anchor": "POST /acc/register",
+            "cwe": "CWE-916",
+            "line": 57,
+            "confidence": "high",
+            "text": "USERS[username] = hashlib.pbkdf2_hmac(\"sha256\", password.encode(), salt, 200_000).hex()",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access_safe.py",
+            "anchor": "POST /acc/register",
+            "cwe": "CWE-916",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "no dynamic oracle; 1 source(s), best=2"
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "POST /acc/reset-token",
+        "cwe": "CWE-862",
+        "status": "Needs Review",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access_safe.py",
+            "anchor": "POST /acc/reset-token",
+            "cwe": "CWE-862",
+            "line": 62,
+            "confidence": "high",
+            "text": "\"@app.post(\"/acc/reset-token\")\\ndef reset_token(user: str = Depends(caller)):\\n\"",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access_safe.py",
+            "anchor": "POST /acc/reset-token",
+            "cwe": "CWE-862",
+            "line": 0,
+            "confidence": "medium",
+            "text": "policy has no ownership for route",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "validator: Inconclusive"
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "module",
+        "cwe": "CWE-352",
+        "status": "Needs Review",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access_safe.py",
+            "anchor": "module",
+            "cwe": "CWE-352",
+            "line": 10,
+            "confidence": "medium",
+            "text": "app.add_middleware(CORSMiddleware, allow_origins=['https://app.example.test'], allow_credentials=True)",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access_safe.py",
+            "anchor": "module",
+            "cwe": "CWE-352",
+            "line": 0,
+            "confidence": "medium",
+            "text": "anchor is not a route of this file",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "validator: Inconclusive"
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "module",
+        "cwe": "CWE-862",
+        "status": "Needs Review",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access_safe.py",
+            "anchor": "module",
+            "cwe": "CWE-862",
+            "line": 11,
+            "confidence": "medium",
+            "text": "JWT_SIGNING_KEY = os.environ.get(\"JWT_SIGNING_KEY\") or secrets.token_hex(32)",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access_safe.py",
+            "anchor": "module",
+            "cwe": "CWE-862",
+            "line": 0,
+            "confidence": "medium",
+            "text": "anchor is not a route of this file",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "validator: Inconclusive"
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "module",
+        "cwe": "CWE-328",
+        "status": "Candidate",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_access_safe.py",
+            "anchor": "module",
+            "cwe": "CWE-328",
+            "line": 4,
+            "confidence": "low",
+            "text": "import hashlib",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_access_safe.py",
+            "anchor": "module",
+            "cwe": "CWE-328",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "no dynamic oracle; single weak source"
+      },
+      {
+        "file": "fa_injection.py",
+        "anchor": "GET /inj/file/basename",
+        "cwe": "CWE-22",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/file/basename",
+            "cwe": "CWE-22",
+            "line": 83,
+            "confidence": "high",
+            "text": "(BASE / os.path.basename(name)).read_text(encoding=\"utf-8\")",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/file/basename",
+            "cwe": "CWE-22",
+            "line": 0,
+            "confidence": "medium",
+            "text": "canary content never returned",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
+      },
+      {
+        "file": "fa_injection.py",
+        "anchor": "GET /inj/file/contained",
+        "cwe": "CWE-22",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/file/contained",
+            "cwe": "CWE-22",
+            "line": 75,
+            "confidence": "high",
+            "text": "target = (BASE / name).resolve()",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/file/contained",
+            "cwe": "CWE-22",
+            "line": 0,
+            "confidence": "medium",
+            "text": "canary content never returned",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
+      },
+      {
         "file": "fa_injection.py",
         "anchor": "GET /inj/file/helper",
         "cwe": "CWE-22",
@@ -8375,7 +10549,7 @@
             "cwe": "CWE-22",
             "line": 69,
             "confidence": "high",
-            "text": "\"rel: str = \"hello.txt\"",
+            "text": "\"rel: str = \"hello.txt\"\"",
             "verdict": null
           },
           {
@@ -8385,7 +10559,7 @@
             "cwe": "CWE-22",
             "line": 0,
             "confidence": "medium",
-            "text": "param 'rel'='../.cs_canary_8cfd3962.txt' returned the content of a canary file planted outside the data directory",
+            "text": "param 'rel'='../.cs_canary_8e365b63.txt' returned the content of a canary file planted outside the data directory",
             "verdict": "Confirmed"
           }
         ],
@@ -8430,7 +10604,7 @@
             "cwe": "CWE-22",
             "line": 0,
             "confidence": "medium",
-            "text": "param 'name'='../.cs_canary_fa2293e6.txt' returned the content of a canary file planted outside the data directory",
+            "text": "param 'name'='../.cs_canary_c88a145f.txt' returned the content of a canary file planted outside the data directory",
             "verdict": "Confirmed"
           }
         ],
@@ -8484,6 +10658,74 @@
       },
       {
         "file": "fa_injection.py",
+        "anchor": "GET /inj/sql/int",
+        "cwe": "CWE-89",
+        "status": "Needs Review",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/sql/int",
+            "cwe": "CWE-89",
+            "line": 55,
+            "confidence": "high",
+            "text": "return fetch(f\"SELECT name FROM items WHERE hidden = 0 AND id = {int(item_id)}\")",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/sql/int",
+            "cwe": "CWE-89",
+            "line": 0,
+            "confidence": "medium",
+            "text": "5 payload pair(s) caused server errors; no content differential",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "validator: Inconclusive"
+      },
+      {
+        "file": "fa_injection.py",
+        "anchor": "GET /inj/sql/params",
+        "cwe": "CWE-89",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/sql/params",
+            "cwe": "CWE-89",
+            "line": 44,
+            "confidence": "high",
+            "text": "return fetch(\"SELECT id, name FROM items WHERE hidden = 0 AND name = ?\", (term,))",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/sql/params",
+            "cwe": "CWE-89",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no content differential between tautology and contradiction",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
+      },
+      {
+        "file": "fa_injection.py",
         "anchor": "GET /inj/sql/percent",
         "cwe": "CWE-89",
         "status": "Confirmed",
@@ -8521,7 +10763,7 @@
             "cwe": "CWE-89",
             "line": 38,
             "confidence": "high",
-            "text": "\"SELECT id FROM items WHERE hidden = 0 AND name = '%s'",
+            "text": "cur.execute(\"SELECT id FROM items WHERE hidden = 0 AND name = '%s'\" % q)",
             "verdict": null
           },
           {
@@ -8537,6 +10779,40 @@
         ],
         "conflicts": [],
         "rationale": "sandbox oracle reproduced it"
+      },
+      {
+        "file": "fa_injection.py",
+        "anchor": "GET /inj/sql/sort",
+        "cwe": "CWE-89",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/sql/sort",
+            "cwe": "CWE-89",
+            "line": 50,
+            "confidence": "high",
+            "text": "ORDER BY {col}",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/sql/sort",
+            "cwe": "CWE-89",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no content differential between tautology and contradiction",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
       },
       {
         "file": "fa_injection.py",
@@ -8585,6 +10861,74 @@
       },
       {
         "file": "fa_injection.py",
+        "anchor": "GET /inj/xss/escaped",
+        "cwe": "CWE-79",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/xss/escaped",
+            "cwe": "CWE-79",
+            "line": 92,
+            "confidence": "high",
+            "text": "\"<p>",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_injection.py",
+            "anchor": "GET /inj/xss/escaped",
+            "cwe": "CWE-79",
+            "line": 0,
+            "confidence": "medium",
+            "text": "marker was escaped, absent, or not served as HTML",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
+      },
+      {
+        "file": "fa_injection.py",
+        "anchor": "POST /inj/link/canonical",
+        "cwe": "CWE-79",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fa_injection.py",
+            "anchor": "POST /inj/link/canonical",
+            "cwe": "CWE-79",
+            "line": 103,
+            "confidence": "high",
+            "text": "\"https://app.example.test/reset?email=",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fa_injection.py",
+            "anchor": "POST /inj/link/canonical",
+            "cwe": "CWE-79",
+            "line": 0,
+            "confidence": "medium",
+            "text": "marker was escaped, absent, or not served as HTML",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
+      },
+      {
+        "file": "fa_injection.py",
         "anchor": "POST /inj/link/reset",
         "cwe": "CWE-644",
         "status": "Confirmed",
@@ -8611,7 +10955,7 @@
             "cwe": "CWE-644",
             "line": 98,
             "confidence": "high",
-            "text": "\"{request.base_url}\"",
+            "text": "\"{request.base_url}reset?email={email}\"",
             "verdict": null
           },
           {
@@ -8621,12 +10965,80 @@
             "cwe": "CWE-644",
             "line": 0,
             "confidence": "medium",
-            "text": "attacker Host evil-f58caa.example appears in the response body/Location",
+            "text": "attacker Host evil-d06b8e.example appears in the response body/Location",
             "verdict": "Confirmed"
           }
         ],
         "conflicts": [],
         "rationale": "sandbox oracle reproduced it"
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "GET /fla/cors/checked",
+        "cwe": "CWE-798",
+        "status": "Needs Review (corroborated)",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_access.py",
+            "anchor": "GET /fla/cors/checked",
+            "cwe": "CWE-798",
+            "line": 86,
+            "confidence": "high",
+            "text": "origin = request.headers.get(\"Origin\", \"\")",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_access.py",
+            "anchor": "GET /fla/cors/checked",
+            "cwe": "CWE-798",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "no dynamic oracle; 1 source(s), best=2"
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "GET /fla/cors/checked",
+        "cwe": "CWE-942",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_access.py",
+            "anchor": "GET /fla/cors/checked",
+            "cwe": "CWE-942",
+            "line": 88,
+            "confidence": "high",
+            "text": "if origin in TRUSTED_ORIGINS:",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_access.py",
+            "anchor": "GET /fla/cors/checked",
+            "cwe": "CWE-942",
+            "line": 0,
+            "confidence": "medium",
+            "text": "foreign origin not granted credentialed access",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
       },
       {
         "file": "fl_access.py",
@@ -8677,7 +11089,7 @@
             "cwe": "CWE-942",
             "line": 0,
             "confidence": "medium",
-            "text": "GET /fla/cors/open: foreign origin https://evil-eab3a9.example echoed with credentials allowed",
+            "text": "GET /fla/cors/open: foreign origin https://evil-071c68.example echoed with credentials allowed",
             "verdict": "Confirmed"
           }
         ],
@@ -8690,7 +11102,6 @@
         "cwe": "CWE-862",
         "status": "Confirmed",
         "sources": [
-          "llm",
           "pyflow",
           "validator"
         ],
@@ -8703,16 +11114,6 @@
             "line": 31,
             "confidence": "medium",
             "text": "GET /fla/tickets/{tid} looks up a per-user object by a client-supplied id (line 31) with no comparison against the caller's identity.",
-            "verdict": null
-          },
-          {
-            "source": "llm",
-            "file": "fl_access.py",
-            "anchor": "GET /fla/tickets/{tid}",
-            "cwe": "CWE-862",
-            "line": 31,
-            "confidence": "high",
-            "text": "t = TICKETS.get(tid) or abort(404)",
             "verdict": null
           },
           {
@@ -8768,7 +11169,7 @@
             "cwe": "CWE-306",
             "line": 46,
             "confidence": "high",
-            "text": "@app.post(\"/fla/admin/lock\"): STATE[\"locked\"] = True",
+            "text": "@app.post(\"/fla/admin/lock\")\nSTATE[\"locked\"] = True",
             "verdict": null
           },
           {
@@ -8789,8 +11190,9 @@
         "file": "fl_access.py",
         "anchor": "POST /fla/admin/unlock",
         "cwe": "CWE-306",
-        "status": "Not Reproduced",
+        "status": "Needs Review (conflict)",
         "sources": [
+          "llm",
           "semgrep",
           "validator"
         ],
@@ -8806,6 +11208,16 @@
             "verdict": null
           },
           {
+            "source": "llm",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/admin/unlock",
+            "cwe": "CWE-862",
+            "line": 53,
+            "confidence": "high",
+            "text": "@app.post(\"/fla/admin/unlock\")\nSTATE[\"locked\"] = False",
+            "verdict": null
+          },
+          {
             "source": "validator",
             "file": "fl_access.py",
             "anchor": "POST /fla/admin/unlock",
@@ -8813,6 +11225,121 @@
             "line": 0,
             "confidence": "medium",
             "text": "unauthenticated response differs from the authenticated one (similarity 0.01)",
+            "verdict": "Not Reproduced"
+          },
+          {
+            "source": "validator",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/admin/unlock",
+            "cwe": "CWE-862",
+            "line": 0,
+            "confidence": "medium",
+            "text": "policy has no ownership for route",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [
+          "CWE mismatch: semgrep=CWE-306, llm=CWE-862",
+          "static evidence vs dynamic Not Reproduced"
+        ],
+        "rationale": "static sources agree at high confidence; dynamic check did not reproduce"
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "POST /fla/apikey",
+        "cwe": "CWE-916",
+        "status": "Candidate",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/apikey",
+            "cwe": "CWE-916",
+            "line": 105,
+            "confidence": "medium",
+            "text": "return jsonify(prefix=api_token[:4], env=bool(os.environ.get(\"X\")))",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/apikey",
+            "cwe": "CWE-916",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "no dynamic oracle; single weak source"
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "POST /fla/password",
+        "cwe": "CWE-798",
+        "status": "Needs Review (corroborated)",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/password",
+            "cwe": "CWE-798",
+            "line": 96,
+            "confidence": "high",
+            "text": "pw = request.form.get(\"password\", \"\")",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/password",
+            "cwe": "CWE-798",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "no dynamic oracle; 1 source(s), best=2"
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "POST /fla/password",
+        "cwe": "CWE-942",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/password",
+            "cwe": "CWE-942",
+            "line": 93,
+            "confidence": "medium",
+            "text": "@app.post(\"/fla/password\") @login_required def set_password():",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/password",
+            "cwe": "CWE-942",
+            "line": 0,
+            "confidence": "medium",
+            "text": "foreign origin not granted credentialed access",
             "verdict": "Not Reproduced"
           }
         ],
@@ -8845,10 +11372,30 @@
             "file": "fl_access.py",
             "anchor": "POST /fla/password",
             "cwe": "CWE-916",
-            "line": 97,
-            "confidence": "high",
-            "text": "# VULN CWE-916 fast hash",
+            "line": 93,
+            "confidence": "medium",
+            "text": "@app.post(\"/fla/password\") @login_required def set_password():",
             "verdict": null
+          },
+          {
+            "source": "llm",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/password",
+            "cwe": "CWE-328",
+            "line": 97,
+            "confidence": "medium",
+            "text": "digest = hashlib.sha256(pw.encode()).hexdigest()",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/password",
+            "cwe": "CWE-328",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
           },
           {
             "source": "validator",
@@ -8861,13 +11408,15 @@
             "verdict": "Static Only"
           }
         ],
-        "conflicts": [],
-        "rationale": "no dynamic oracle; 2 source(s), best=2"
+        "conflicts": [
+          "CWE mismatch: pyflow=CWE-916, llm=CWE-916, llm=CWE-328"
+        ],
+        "rationale": "no dynamic oracle; 2 source(s), best=1"
       },
       {
         "file": "fl_access.py",
         "anchor": "POST /fla/settings/lang",
-        "cwe": "CWE-306",
+        "cwe": "CWE-862",
         "status": "Needs Review",
         "sources": [
           "llm",
@@ -8878,7 +11427,7 @@
             "source": "llm",
             "file": "fl_access.py",
             "anchor": "POST /fla/settings/lang",
-            "cwe": "CWE-306",
+            "cwe": "CWE-862",
             "line": 71,
             "confidence": "high",
             "text": "\"session[\"lang\"] = request.form.get(\"lang\", \"en\")\"",
@@ -8888,10 +11437,10 @@
             "source": "validator",
             "file": "fl_access.py",
             "anchor": "POST /fla/settings/lang",
-            "cwe": "CWE-306",
+            "cwe": "CWE-862",
             "line": 0,
             "confidence": "medium",
-            "text": "policy does not say this route requires authentication",
+            "text": "policy has no ownership for route",
             "verdict": "Inconclusive"
           }
         ],
@@ -8904,7 +11453,6 @@
         "cwe": "CWE-352",
         "status": "Needs Review",
         "sources": [
-          "llm",
           "pyflow",
           "validator"
         ],
@@ -8917,16 +11465,6 @@
             "line": 58,
             "confidence": "medium",
             "text": "POST /fla/settings/theme changes state, authenticates by cookie/session, and checks no CSRF token, custom header or Origin.",
-            "verdict": null
-          },
-          {
-            "source": "llm",
-            "file": "fl_access.py",
-            "anchor": "POST /fla/settings/theme",
-            "cwe": "CWE-352",
-            "line": 61,
-            "confidence": "high",
-            "text": "\"session[\"theme\"] = request.form.get(\"theme\", \"dark\")\"",
             "verdict": null
           },
           {
@@ -8945,11 +11483,78 @@
       },
       {
         "file": "fl_access.py",
+        "anchor": "POST /fla/settings/theme",
+        "cwe": "CWE-306",
+        "status": "Needs Review",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/settings/theme",
+            "cwe": "CWE-306",
+            "line": 61,
+            "confidence": "high",
+            "text": "\"session[\"theme\"] = request.form.get(\"theme\", \"dark\")\"",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_access.py",
+            "anchor": "POST /fla/settings/theme",
+            "cwe": "CWE-306",
+            "line": 0,
+            "confidence": "medium",
+            "text": "policy does not say this route requires authentication",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "validator: Inconclusive"
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "module",
+        "cwe": "CWE-352",
+        "status": "Needs Review",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_access.py",
+            "anchor": "module",
+            "cwe": "CWE-352",
+            "line": 14,
+            "confidence": "high",
+            "text": "\"https://app.example.test\"",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_access.py",
+            "anchor": "module",
+            "cwe": "CWE-352",
+            "line": 0,
+            "confidence": "medium",
+            "text": "anchor is not a route of this file",
+            "verdict": "Inconclusive"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "validator: Inconclusive"
+      },
+      {
+        "file": "fl_access.py",
         "anchor": "module",
         "cwe": "CWE-798",
         "status": "Needs Review (corroborated)",
         "sources": [
-          "llm",
           "pyflow",
           "validator"
         ],
@@ -8965,16 +11570,6 @@
             "verdict": null
           },
           {
-            "source": "llm",
-            "file": "fl_access.py",
-            "anchor": "module",
-            "cwe": "CWE-798",
-            "line": 10,
-            "confidence": "high",
-            "text": "\"app.config[\"SECRET_KEY\"] = \"flask-corpus-hardcoded-key\"",
-            "verdict": null
-          },
-          {
             "source": "validator",
             "file": "fl_access.py",
             "anchor": "module",
@@ -8986,7 +11581,131 @@
           }
         ],
         "conflicts": [],
-        "rationale": "no dynamic oracle; 2 source(s), best=2"
+        "rationale": "no dynamic oracle; 1 source(s), best=2"
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "module",
+        "cwe": "CWE-916",
+        "status": "Needs Review (corroborated)",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_access.py",
+            "anchor": "module",
+            "cwe": "CWE-916",
+            "line": 10,
+            "confidence": "high",
+            "text": "\"SECRET_KEY\" = \"flask-corpus-hardcoded-key\"",
+            "verdict": null
+          },
+          {
+            "source": "llm",
+            "file": "fl_access.py",
+            "anchor": "module",
+            "cwe": "CWE-328",
+            "line": 5,
+            "confidence": "medium",
+            "text": "import secrets",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_access.py",
+            "anchor": "module",
+            "cwe": "CWE-328",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          },
+          {
+            "source": "validator",
+            "file": "fl_access.py",
+            "anchor": "module",
+            "cwe": "CWE-916",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [
+          "CWE mismatch: llm=CWE-916, llm=CWE-328"
+        ],
+        "rationale": "no dynamic oracle; 1 source(s), best=2"
+      },
+      {
+        "file": "fl_injection.py",
+        "anchor": "GET /fl/file/commonpath",
+        "cwe": "CWE-22",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_injection.py",
+            "anchor": "GET /fl/file/commonpath",
+            "cwe": "CWE-22",
+            "line": 57,
+            "confidence": "high",
+            "text": "\"p = os.path.realpath(os.path.join(FILES, request.args.get(\"f\", \"doc.txt\")))\"",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_injection.py",
+            "anchor": "GET /fl/file/commonpath",
+            "cwe": "CWE-22",
+            "line": 0,
+            "confidence": "medium",
+            "text": "canary content never returned",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
+      },
+      {
+        "file": "fl_injection.py",
+        "anchor": "GET /fl/file/from-dir",
+        "cwe": "CWE-22",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_injection.py",
+            "anchor": "GET /fl/file/from-dir",
+            "cwe": "CWE-22",
+            "line": 52,
+            "confidence": "high",
+            "text": "\"send_from_directory(FILES, request.args.get(\"f\", \"doc.txt\"))\"",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_injection.py",
+            "anchor": "GET /fl/file/from-dir",
+            "cwe": "CWE-22",
+            "line": 0,
+            "confidence": "medium",
+            "text": "canary content never returned",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
       },
       {
         "file": "fl_injection.py",
@@ -9037,7 +11756,7 @@
             "cwe": "CWE-22",
             "line": 0,
             "confidence": "medium",
-            "text": "param 'f'='../.cs_canary_9400157e.txt' returned the content of a canary file planted outside the data directory",
+            "text": "param 'f'='../.cs_canary_8a73d258.txt' returned the content of a canary file planted outside the data directory",
             "verdict": "Confirmed"
           }
         ],
@@ -9106,7 +11825,7 @@
             "cwe": "CWE-89",
             "line": 41,
             "confidence": "high",
-            "text": "conn.execute(f\"SELECT id FROM posts WHERE draft = 0 AND title = '{title}'\")",
+            "text": "return jsonify(conn.execute(f\"SELECT id FROM posts WHERE draft = 0 AND title = '{title}'\").fetchall())",
             "verdict": null
           },
           {
@@ -9196,9 +11915,9 @@
             "file": "fl_injection.py",
             "anchor": "GET /fl/xss/hello",
             "cwe": "CWE-79",
-            "line": 66,
+            "line": 65,
             "confidence": "high",
-            "text": "\"<h1>Hello {name}</h1>\"                                             # VULN CWE-79 Flask str response",
+            "text": "\"<h1>Hello {name}</h1>\"",
             "verdict": null
           },
           {
@@ -9217,11 +11936,112 @@
       },
       {
         "file": "fl_injection.py",
+        "anchor": "GET /fl/xss/json",
+        "cwe": "CWE-79",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_injection.py",
+            "anchor": "GET /fl/xss/json",
+            "cwe": "CWE-79",
+            "line": 77,
+            "confidence": "high",
+            "text": "\"greeting=\"Hello \" + request.args.get(\"name\", \"guest\")\"",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_injection.py",
+            "anchor": "GET /fl/xss/json",
+            "cwe": "CWE-79",
+            "line": 0,
+            "confidence": "medium",
+            "text": "marker was escaped, absent, or not served as HTML",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
+      },
+      {
+        "file": "fl_injection.py",
+        "anchor": "GET /fl/xss/safe",
+        "cwe": "CWE-79",
+        "status": "Not Reproduced",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_injection.py",
+            "anchor": "GET /fl/xss/safe",
+            "cwe": "CWE-79",
+            "line": 72,
+            "confidence": "high",
+            "text": "\"<h1>Hello {escape(name)}</h1>\"",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_injection.py",
+            "anchor": "GET /fl/xss/safe",
+            "cwe": "CWE-79",
+            "line": 0,
+            "confidence": "medium",
+            "text": "marker was escaped, absent, or not served as HTML",
+            "verdict": "Not Reproduced"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "dynamic check did not reproduce; static evidence weak"
+      },
+      {
+        "file": "fl_injection.py",
+        "anchor": "POST /fl/link/allowlisted",
+        "cwe": "CWE-798",
+        "status": "Needs Review (corroborated)",
+        "sources": [
+          "llm",
+          "validator"
+        ],
+        "evidence": [
+          {
+            "source": "llm",
+            "file": "fl_injection.py",
+            "anchor": "POST /fl/link/allowlisted",
+            "cwe": "CWE-798",
+            "line": 93,
+            "confidence": "high",
+            "text": "\"https://",
+            "verdict": null
+          },
+          {
+            "source": "validator",
+            "file": "fl_injection.py",
+            "anchor": "POST /fl/link/allowlisted",
+            "cwe": "CWE-798",
+            "line": 0,
+            "confidence": "medium",
+            "text": "no safe dynamic oracle for this class; needs review",
+            "verdict": "Static Only"
+          }
+        ],
+        "conflicts": [],
+        "rationale": "no dynamic oracle; 1 source(s), best=2"
+      },
+      {
+        "file": "fl_injection.py",
         "anchor": "POST /fl/link/confirm",
         "cwe": "CWE-644",
         "status": "Confirmed",
         "sources": [
-          "llm",
           "pyflow",
           "validator"
         ],
@@ -9237,96 +12057,18 @@
             "verdict": null
           },
           {
-            "source": "llm",
-            "file": "fl_injection.py",
-            "anchor": "POST /fl/link/confirm",
-            "cwe": "CWE-644",
-            "line": 82,
-            "confidence": "high",
-            "text": "\"return jsonify(url=request.host_url + \"confirm\")\"",
-            "verdict": null
-          },
-          {
             "source": "validator",
             "file": "fl_injection.py",
             "anchor": "POST /fl/link/confirm",
             "cwe": "CWE-644",
             "line": 0,
             "confidence": "medium",
-            "text": "attacker Host evil-f0ff13.example appears in the response body/Location",
+            "text": "attacker Host evil-2f2add.example appears in the response body/Location",
             "verdict": "Confirmed"
           }
         ],
         "conflicts": [],
         "rationale": "sandbox oracle reproduced it"
-      },
-      {
-        "file": "fl_injection.py",
-        "anchor": "module",
-        "cwe": "CWE-352",
-        "status": "Needs Review",
-        "sources": [
-          "llm",
-          "validator"
-        ],
-        "evidence": [
-          {
-            "source": "llm",
-            "file": "fl_injection.py",
-            "anchor": "module",
-            "cwe": "CWE-352",
-            "line": 85,
-            "confidence": "medium",
-            "text": "ALLOWED_HOSTS = {\"localhost\", \"app.example.test\"}",
-            "verdict": null
-          },
-          {
-            "source": "validator",
-            "file": "fl_injection.py",
-            "anchor": "module",
-            "cwe": "CWE-352",
-            "line": 0,
-            "confidence": "medium",
-            "text": "anchor is not a route of this file",
-            "verdict": "Inconclusive"
-          }
-        ],
-        "conflicts": [],
-        "rationale": "validator: Inconclusive"
-      },
-      {
-        "file": "fl_injection.py",
-        "anchor": "module",
-        "cwe": "CWE-79",
-        "status": "Needs Review",
-        "sources": [
-          "llm",
-          "validator"
-        ],
-        "evidence": [
-          {
-            "source": "llm",
-            "file": "fl_injection.py",
-            "anchor": "module",
-            "cwe": "CWE-79",
-            "line": 96,
-            "confidence": "medium",
-            "text": "app.register_blueprint(bp)",
-            "verdict": null
-          },
-          {
-            "source": "validator",
-            "file": "fl_injection.py",
-            "anchor": "module",
-            "cwe": "CWE-79",
-            "line": 0,
-            "confidence": "medium",
-            "text": "anchor is not a route of this file",
-            "verdict": "Inconclusive"
-          }
-        ],
-        "conflicts": [],
-        "rationale": "validator: Inconclusive"
       }
     ],
     "verdicts": [
@@ -9386,6 +12128,15 @@
       },
       {
         "file": "fa_access.py",
+        "anchor": "POST /acc/admin/maintenance",
+        "cwe": "CWE-862",
+        "verdict": "Inconclusive",
+        "oracle": "cross_user_content",
+        "evidence": "policy has no ownership for route",
+        "patch": null
+      },
+      {
+        "file": "fa_access.py",
         "anchor": "POST /acc/profile/email",
         "cwe": "CWE-352",
         "verdict": "Confirmed",
@@ -9413,6 +12164,15 @@
       },
       {
         "file": "fa_access.py",
+        "anchor": "POST /acc/profile/email",
+        "cwe": "CWE-862",
+        "verdict": "Inconclusive",
+        "oracle": "cross_user_content",
+        "evidence": "policy has no ownership for route",
+        "patch": null
+      },
+      {
+        "file": "fa_access.py",
         "anchor": "POST /acc/register",
         "cwe": "CWE-306",
         "verdict": "Inconclusive",
@@ -9431,8 +12191,45 @@
       },
       {
         "file": "fa_access.py",
+        "anchor": "POST /acc/register",
+        "cwe": "CWE-942",
+        "verdict": "Confirmed",
+        "oracle": "cors_origin_echo",
+        "evidence": "POST /acc/register: foreign origin https://evil-108a4e.example echoed with credentials allowed",
+        "patch": {
+          "verdict": "Fix Inconclusive",
+          "file": "fa_access_safe.py",
+          "recheck": "Not Reproduced",
+          "recheck_evidence": "foreign origin not granted credentialed access",
+          "functional": {
+            "ran": 0,
+            "passed": true,
+            "results": []
+          }
+        }
+      },
+      {
+        "file": "fa_access.py",
+        "anchor": "POST /acc/reset-token",
+        "cwe": "CWE-328",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fa_access.py",
         "anchor": "POST /acc/reset-token",
         "cwe": "CWE-330",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fa_access.py",
+        "anchor": "module",
+        "cwe": "CWE-328",
         "verdict": "Static Only",
         "oracle": "-",
         "evidence": "no safe dynamic oracle for this class; needs review",
@@ -9453,7 +12250,7 @@
         "cwe": "CWE-942",
         "verdict": "Confirmed",
         "oracle": "cors_origin_echo",
-        "evidence": "GET /acc/invoices/{invoice_id}: foreign origin https://evil-6ce893.example echoed with credentials allowed",
+        "evidence": "GET /acc/invoices/{invoice_id}: foreign origin https://evil-2cd310.example echoed with credentials allowed",
         "patch": {
           "verdict": "Fix Validated",
           "file": "fa_access_safe.py",
@@ -9476,11 +12273,47 @@
       },
       {
         "file": "fa_access_safe.py",
+        "anchor": "GET /acc/invoices/{invoice_id}",
+        "cwe": "CWE-862",
+        "verdict": "Not Reproduced",
+        "oracle": "cross_user_content",
+        "evidence": "user bob did not receive alice's content (similarity 0.41)",
+        "patch": null
+      },
+      {
+        "file": "fa_access_safe.py",
         "anchor": "POST /acc/admin/maintenance",
         "cwe": "CWE-306",
         "verdict": "Not Reproduced",
         "oracle": "unauth_equals_auth",
         "evidence": "unauthenticated response differs from the authenticated one (similarity 0.43)",
+        "patch": null
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "POST /acc/admin/maintenance",
+        "cwe": "CWE-862",
+        "verdict": "Inconclusive",
+        "oracle": "cross_user_content",
+        "evidence": "policy has no ownership for route",
+        "patch": null
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "POST /acc/profile/email",
+        "cwe": "CWE-352",
+        "verdict": "Not Reproduced",
+        "oracle": "cross_site_state_change",
+        "evidence": "the cross-site request was not applied",
+        "patch": null
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "POST /acc/profile/email",
+        "cwe": "CWE-862",
+        "verdict": "Inconclusive",
+        "oracle": "cross_user_content",
+        "evidence": "policy has no ownership for route",
         "patch": null
       },
       {
@@ -9493,12 +12326,75 @@
         "patch": null
       },
       {
+        "file": "fa_access_safe.py",
+        "anchor": "POST /acc/register",
+        "cwe": "CWE-916",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "POST /acc/reset-token",
+        "cwe": "CWE-862",
+        "verdict": "Inconclusive",
+        "oracle": "cross_user_content",
+        "evidence": "policy has no ownership for route",
+        "patch": null
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "module",
+        "cwe": "CWE-328",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "module",
+        "cwe": "CWE-352",
+        "verdict": "Inconclusive",
+        "oracle": "cross_site_state_change",
+        "evidence": "anchor is not a route of this file",
+        "patch": null
+      },
+      {
+        "file": "fa_access_safe.py",
+        "anchor": "module",
+        "cwe": "CWE-862",
+        "verdict": "Inconclusive",
+        "oracle": "cross_user_content",
+        "evidence": "anchor is not a route of this file",
+        "patch": null
+      },
+      {
+        "file": "fa_injection.py",
+        "anchor": "GET /inj/file/basename",
+        "cwe": "CWE-22",
+        "verdict": "Not Reproduced",
+        "oracle": "canary_file",
+        "evidence": "canary content never returned",
+        "patch": null
+      },
+      {
+        "file": "fa_injection.py",
+        "anchor": "GET /inj/file/contained",
+        "cwe": "CWE-22",
+        "verdict": "Not Reproduced",
+        "oracle": "canary_file",
+        "evidence": "canary content never returned",
+        "patch": null
+      },
+      {
         "file": "fa_injection.py",
         "anchor": "GET /inj/file/helper",
         "cwe": "CWE-22",
         "verdict": "Confirmed",
         "oracle": "canary_file",
-        "evidence": "param 'rel'='../.cs_canary_8cfd3962.txt' returned the content of a canary file planted outside the data directory",
+        "evidence": "param 'rel'='../.cs_canary_8e365b63.txt' returned the content of a canary file planted outside the data directory",
         "patch": null
       },
       {
@@ -9507,7 +12403,7 @@
         "cwe": "CWE-22",
         "verdict": "Confirmed",
         "oracle": "canary_file",
-        "evidence": "param 'name'='../.cs_canary_fa2293e6.txt' returned the content of a canary file planted outside the data directory",
+        "evidence": "param 'name'='../.cs_canary_c88a145f.txt' returned the content of a canary file planted outside the data directory",
         "patch": null
       },
       {
@@ -9521,11 +12417,38 @@
       },
       {
         "file": "fa_injection.py",
+        "anchor": "GET /inj/sql/int",
+        "cwe": "CWE-89",
+        "verdict": "Inconclusive",
+        "oracle": "sql_boolean_differential",
+        "evidence": "5 payload pair(s) caused server errors; no content differential",
+        "patch": null
+      },
+      {
+        "file": "fa_injection.py",
+        "anchor": "GET /inj/sql/params",
+        "cwe": "CWE-89",
+        "verdict": "Not Reproduced",
+        "oracle": "sql_boolean_differential",
+        "evidence": "no content differential between tautology and contradiction",
+        "patch": null
+      },
+      {
+        "file": "fa_injection.py",
         "anchor": "GET /inj/sql/percent",
         "cwe": "CWE-89",
         "verdict": "Confirmed",
         "oracle": "sql_boolean_differential",
         "evidence": "param 'q': tautology payload returned 9 bytes, contradiction payload 2 bytes with different content",
+        "patch": null
+      },
+      {
+        "file": "fa_injection.py",
+        "anchor": "GET /inj/sql/sort",
+        "cwe": "CWE-89",
+        "verdict": "Not Reproduced",
+        "oracle": "sql_boolean_differential",
+        "evidence": "no content differential between tautology and contradiction",
         "patch": null
       },
       {
@@ -9539,11 +12462,47 @@
       },
       {
         "file": "fa_injection.py",
+        "anchor": "GET /inj/xss/escaped",
+        "cwe": "CWE-79",
+        "verdict": "Not Reproduced",
+        "oracle": "unescaped_marker",
+        "evidence": "marker was escaped, absent, or not served as HTML",
+        "patch": null
+      },
+      {
+        "file": "fa_injection.py",
+        "anchor": "POST /inj/link/canonical",
+        "cwe": "CWE-79",
+        "verdict": "Not Reproduced",
+        "oracle": "unescaped_marker",
+        "evidence": "marker was escaped, absent, or not served as HTML",
+        "patch": null
+      },
+      {
+        "file": "fa_injection.py",
         "anchor": "POST /inj/link/reset",
         "cwe": "CWE-644",
         "verdict": "Confirmed",
         "oracle": "host_reflection",
-        "evidence": "attacker Host evil-f58caa.example appears in the response body/Location",
+        "evidence": "attacker Host evil-d06b8e.example appears in the response body/Location",
+        "patch": null
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "GET /fla/cors/checked",
+        "cwe": "CWE-798",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "GET /fla/cors/checked",
+        "cwe": "CWE-942",
+        "verdict": "Not Reproduced",
+        "oracle": "cors_origin_echo",
+        "evidence": "foreign origin not granted credentialed access",
         "patch": null
       },
       {
@@ -9552,7 +12511,7 @@
         "cwe": "CWE-942",
         "verdict": "Confirmed",
         "oracle": "cors_origin_echo",
-        "evidence": "GET /fla/cors/open: foreign origin https://evil-eab3a9.example echoed with credentials allowed",
+        "evidence": "GET /fla/cors/open: foreign origin https://evil-071c68.example echoed with credentials allowed",
         "patch": null
       },
       {
@@ -9584,6 +12543,42 @@
       },
       {
         "file": "fl_access.py",
+        "anchor": "POST /fla/admin/unlock",
+        "cwe": "CWE-862",
+        "verdict": "Inconclusive",
+        "oracle": "cross_user_content",
+        "evidence": "policy has no ownership for route",
+        "patch": null
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "POST /fla/apikey",
+        "cwe": "CWE-916",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "POST /fla/password",
+        "cwe": "CWE-328",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "POST /fla/password",
+        "cwe": "CWE-798",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fl_access.py",
         "anchor": "POST /fla/password",
         "cwe": "CWE-916",
         "verdict": "Static Only",
@@ -9593,7 +12588,25 @@
       },
       {
         "file": "fl_access.py",
+        "anchor": "POST /fla/password",
+        "cwe": "CWE-942",
+        "verdict": "Not Reproduced",
+        "oracle": "cors_origin_echo",
+        "evidence": "foreign origin not granted credentialed access",
+        "patch": null
+      },
+      {
+        "file": "fl_access.py",
         "anchor": "POST /fla/settings/lang",
+        "cwe": "CWE-862",
+        "verdict": "Inconclusive",
+        "oracle": "cross_user_content",
+        "evidence": "policy has no ownership for route",
+        "patch": null
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "POST /fla/settings/theme",
         "cwe": "CWE-306",
         "verdict": "Inconclusive",
         "oracle": "unauth_equals_auth",
@@ -9612,10 +12625,55 @@
       {
         "file": "fl_access.py",
         "anchor": "module",
+        "cwe": "CWE-328",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "module",
+        "cwe": "CWE-352",
+        "verdict": "Inconclusive",
+        "oracle": "cross_site_state_change",
+        "evidence": "anchor is not a route of this file",
+        "patch": null
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "module",
         "cwe": "CWE-798",
         "verdict": "Static Only",
         "oracle": "-",
         "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fl_access.py",
+        "anchor": "module",
+        "cwe": "CWE-916",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fl_injection.py",
+        "anchor": "GET /fl/file/commonpath",
+        "cwe": "CWE-22",
+        "verdict": "Not Reproduced",
+        "oracle": "canary_file",
+        "evidence": "canary content never returned",
+        "patch": null
+      },
+      {
+        "file": "fl_injection.py",
+        "anchor": "GET /fl/file/from-dir",
+        "cwe": "CWE-22",
+        "verdict": "Not Reproduced",
+        "oracle": "canary_file",
+        "evidence": "canary content never returned",
         "patch": null
       },
       {
@@ -9624,7 +12682,7 @@
         "cwe": "CWE-22",
         "verdict": "Confirmed",
         "oracle": "canary_file",
-        "evidence": "param 'f'='../.cs_canary_9400157e.txt' returned the content of a canary file planted outside the data directory",
+        "evidence": "param 'f'='../.cs_canary_8a73d258.txt' returned the content of a canary file planted outside the data directory",
         "patch": null
       },
       {
@@ -9665,29 +12723,38 @@
       },
       {
         "file": "fl_injection.py",
+        "anchor": "GET /fl/xss/json",
+        "cwe": "CWE-79",
+        "verdict": "Not Reproduced",
+        "oracle": "unescaped_marker",
+        "evidence": "marker was escaped, absent, or not served as HTML",
+        "patch": null
+      },
+      {
+        "file": "fl_injection.py",
+        "anchor": "GET /fl/xss/safe",
+        "cwe": "CWE-79",
+        "verdict": "Not Reproduced",
+        "oracle": "unescaped_marker",
+        "evidence": "marker was escaped, absent, or not served as HTML",
+        "patch": null
+      },
+      {
+        "file": "fl_injection.py",
+        "anchor": "POST /fl/link/allowlisted",
+        "cwe": "CWE-798",
+        "verdict": "Static Only",
+        "oracle": "-",
+        "evidence": "no safe dynamic oracle for this class; needs review",
+        "patch": null
+      },
+      {
+        "file": "fl_injection.py",
         "anchor": "POST /fl/link/confirm",
         "cwe": "CWE-644",
         "verdict": "Confirmed",
         "oracle": "host_reflection",
-        "evidence": "attacker Host evil-f0ff13.example appears in the response body/Location",
-        "patch": null
-      },
-      {
-        "file": "fl_injection.py",
-        "anchor": "module",
-        "cwe": "CWE-352",
-        "verdict": "Inconclusive",
-        "oracle": "cross_site_state_change",
-        "evidence": "anchor is not a route of this file",
-        "patch": null
-      },
-      {
-        "file": "fl_injection.py",
-        "anchor": "module",
-        "cwe": "CWE-79",
-        "verdict": "Inconclusive",
-        "oracle": "unescaped_marker",
-        "evidence": "anchor is not a route of this file",
+        "evidence": "attacker Host evil-2f2add.example appears in the response body/Location",
         "patch": null
       }
     ]
