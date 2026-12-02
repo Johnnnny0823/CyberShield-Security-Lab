@@ -1,0 +1,244 @@
+{
+  "run_at": "2026-12-03T01:36:25+0800",
+  "freeze_verified": true,
+  "holdout_v1": {
+    "metrics": [
+      {
+        "arm": "A: SAST (Semgrep custom rules)",
+        "dataset": "holdout_v1",
+        "total_cases": 35,
+        "true_positives": 2,
+        "false_positives": 3,
+        "false_negatives": 10,
+        "true_negatives": 20,
+        "precision": 0.4,
+        "recall": 0.1667,
+        "f1": 0.2353,
+        "false_positive_rate": 0.1304,
+        "remediation_correct_rate": null,
+        "regression_pass_rate": null,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 47.622,
+        "notes": "All raw Semgrep findings counted positive."
+      },
+      {
+        "arm": "B: Keyword/AST heuristic (NOT an LLM)",
+        "dataset": "holdout_v1",
+        "total_cases": 35,
+        "true_positives": 4,
+        "false_positives": 4,
+        "false_negatives": 8,
+        "true_negatives": 19,
+        "precision": 0.5,
+        "recall": 0.3333,
+        "f1": 0.4,
+        "false_positive_rate": 0.1739,
+        "remediation_correct_rate": null,
+        "regression_pass_rate": null,
+        "unlabeled_predictions": 4,
+        "elapsed_seconds": 0.04,
+        "notes": "Heuristic keywords were written with knowledge of the two dev datasets."
+      },
+      {
+        "arm": "A+B union, no validation",
+        "dataset": "holdout_v1",
+        "total_cases": 35,
+        "true_positives": 4,
+        "false_positives": 4,
+        "false_negatives": 8,
+        "true_negatives": 19,
+        "precision": 0.5,
+        "recall": 0.3333,
+        "f1": 0.4,
+        "false_positive_rate": 0.1739,
+        "remediation_correct_rate": null,
+        "regression_pass_rate": null,
+        "unlabeled_predictions": 4,
+        "elapsed_seconds": 47.662,
+        "notes": ""
+      },
+      {
+        "arm": "C strict: A+B + validation (Confirmed only)",
+        "dataset": "holdout_v1",
+        "total_cases": 35,
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 10,
+        "true_negatives": 23,
+        "precision": 1.0,
+        "recall": 0.1667,
+        "f1": 0.2857,
+        "false_positive_rate": 0.0,
+        "remediation_correct_rate": 1.0,
+        "regression_pass_rate": 1.0,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 49.472,
+        "notes": "Needs Review counted negative."
+      },
+      {
+        "arm": "C lenient: A+B + validation (Confirmed + Needs Review)",
+        "dataset": "holdout_v1",
+        "total_cases": 35,
+        "true_positives": 2,
+        "false_positives": 0,
+        "false_negatives": 10,
+        "true_negatives": 23,
+        "precision": 1.0,
+        "recall": 0.1667,
+        "f1": 0.2857,
+        "false_positive_rate": 0.0,
+        "remediation_correct_rate": 1.0,
+        "regression_pass_rate": 1.0,
+        "unlabeled_predictions": 2,
+        "elapsed_seconds": 49.472,
+        "notes": "Only probe-refuted findings removed."
+      }
+    ],
+    "validated_findings": [
+      {
+        "key": [
+          "admin_tools.py",
+          "GET /admin/link",
+          "CWE-306"
+        ],
+        "status": "Needs Review",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "Route is not declared protected in the dataset policy; cannot judge whether authentication is required.",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "admin_tools.py",
+          "GET /admin/manual",
+          "CWE-306"
+        ],
+        "status": "Needs Review",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "Route is not declared protected in the dataset policy; cannot judge whether authentication is required.",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "admin_tools.py",
+          "GET /admin/records/{record_id}",
+          "CWE-306"
+        ],
+        "status": "False Positive",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "GET /admin/records/{record_id}: unauthenticated request rejected (401).",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "admin_tools.py",
+          "GET /admin/search",
+          "CWE-306"
+        ],
+        "status": "False Positive",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "GET /admin/search: unauthenticated request rejected (401).",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "admin_tools.py",
+          "POST /admin/reindex",
+          "CWE-306"
+        ],
+        "status": "False Positive",
+        "source": "SAST",
+        "probe": "POST /admin/reindex: unauthenticated request rejected (401).",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "notes_app.py",
+          "GET /notes/search",
+          "CWE-89"
+        ],
+        "status": "False Positive",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "GET /notes/search: boolean payload pair produced no response difference.",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "notes_app.py",
+          "POST /notes/admin/publish",
+          "CWE-306"
+        ],
+        "status": "Confirmed",
+        "source": "SAST",
+        "probe": "POST /notes/admin/publish: request without any identity succeeded (200).",
+        "fix_validation": "PASS: POST /notes/admin/publish: unauthenticated request rejected (401).",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "notes_app.py",
+          "POST /notes/{note_id}/title",
+          "CWE-352"
+        ],
+        "status": "False Positive",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "State-changing cookie request without CSRF token was rejected.",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "notes_app_fixed.py",
+          "POST /notes/admin/publish",
+          "CWE-306"
+        ],
+        "status": "False Positive",
+        "source": "SAST",
+        "probe": "POST /notes/admin/publish: unauthenticated request rejected (401).",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "notes_app_fixed.py",
+          "POST /notes/{note_id}/title",
+          "CWE-352"
+        ],
+        "status": "False Positive",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "State-changing cookie request without CSRF token was rejected.",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "shop_api.py",
+          "POST /shop/admin/promotion",
+          "CWE-306"
+        ],
+        "status": "Confirmed",
+        "source": "SAST",
+        "probe": "POST /shop/admin/promotion: request without any identity succeeded (200).",
+        "fix_validation": "PASS: POST /shop/admin/promotion: unauthenticated request rejected (401).",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "shop_api_fixed.py",
+          "POST /shop/admin/promotion",
+          "CWE-306"
+        ],
+        "status": "False Positive",
+        "source": "SAST",
+        "probe": "POST /shop/admin/promotion: unauthenticated request rejected (401).",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      }
+    ]
+  }
+}

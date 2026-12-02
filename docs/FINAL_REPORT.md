@@ -9,10 +9,12 @@
 
 - **Engineering prototype: CONDITIONAL GO.** The pipeline runs end to end, 14 automated tests pass,
   execution-layer controls are tested, ELF and ASan labs work on self-authored targets.
-- **Research claim "SAST + AI + independent validation reduces false positives": NOT YET SUPPORTED.**
-  Both web datasets are development data; there is no held-out evaluation, and Arm B is not an LLM.
-- **Do not cite any Code Lab precision/recall/F1 in 書審 as a generalisation result.** Present them as
-  development-set observations of a prototype, with the limitations in §5.
+- **Held-out result (holdout_v1, Codex-authored blind to the rules, single run 2026-12-03): negative.**
+  Recall 0.167 (Semgrep) / 0.333 (heuristic) / 0.167 (with validation). Validation cut FPR from 0.174 to 0,
+  but also discarded 2 of 4 true candidates, so F1 fell 0.400 → 0.286. The pipeline does not generalise to
+  unseen coding idioms; dev-set numbers overstated it. Details: `docs/HOLDOUT_RESULTS.md`.
+- **What can be cited in 書審:** the method (freeze → blind held-out → pre-registered gaps → one run) and the
+  honest negative result. Do not cite dev-set F1 as a capability. Arm B is not an LLM.
 
 ## 2. What the v2 pipeline does
 
@@ -95,8 +97,8 @@ Time for A includes Docker start-up.
 
 ## 5. Limitations
 
-1. No held-out evaluation. A held-out set must be written after analyzers are frozen, ideally by someone
-   who has not seen the rules, then run once.
+1. One small held-out set (holdout_v1: 5 files, 35 locations, one AI author, labels not human-reviewed).
+   It is now spent; measuring any improvement needs holdout_v2 from a different author.
 2. Arm B is a heuristic. The localhost-Ollama LLM path exists but has never been run.
 3. The validator imports targets **in-process with no sandbox**; it is restricted to manifest-listed,
    self-authored files under `targets/`. It must not be pointed at untrusted code.

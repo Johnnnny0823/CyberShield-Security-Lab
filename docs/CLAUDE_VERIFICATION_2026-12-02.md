@@ -87,7 +87,7 @@ Experiment arms "SAST+LLM without validation" (requested 4 arms, built 3).
 | F6 nothing saved | Committed |
 | F7 missing deliverables | **Open** |
 | New: Ollama URL check bypass (`http://localhost.evil.example`) | Fixed + tests |
-| Real held-out set | **Open** — needs to be written after freezing analyzers |
+| Real held-out set | Done 2026-12-03 (holdout_v1, Codex-authored after freeze, run once): negative result, see HOLDOUT_RESULTS.md |
 
 ## Minimum fixes before anything goes in 書審
 1. Commit the current tree as-is on `lab/research-prototype` (snapshot of Antigravity's output).
