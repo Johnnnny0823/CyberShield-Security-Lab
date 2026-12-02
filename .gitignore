@@ -2,3 +2,6 @@
 __pycache__/
 .pytest_cache/
 *.pyc
+labs/pyflow_noimport/
+labs/sandbox_probe/
+*_data/
