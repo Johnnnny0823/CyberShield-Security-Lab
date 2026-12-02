@@ -1,0 +1,31 @@
+{
+  "dataset": "dev_fastapi",
+  "version": "2.0",
+  "scoring_key": "(file, anchor, cwe); anchor = 'METHOD /path' for a route, 'func:<name>' for a non-route function, 'module' for module-level code",
+  "changelog": [
+    "1.0 (Antigravity): 12 cases, scored at (file, cwe).",
+    "2.0 (2026-12-02): added 'anchor' to every case; labels of DEV-01..12 unchanged. Added DEV-13..20 negatives: the patched file fixes every CWE (by construction of the pair) and benign_edge_cases.py documents its safe patterns in comments. Negatives were derived from the target source, not from detector output, but were added AFTER the v1 results were seen, so this set is development data only."
+  ],
+  "cases": [
+    {"case_id": "DEV-01", "file": "vuln_fastapi_app.py", "anchor": "POST /api/admin/promote", "cwe": "CWE-306", "is_vulnerable": true, "category": "Missing Authentication"},
+    {"case_id": "DEV-02", "file": "vuln_fastapi_app.py", "anchor": "GET /api/docs/{doc_id}", "cwe": "CWE-862", "is_vulnerable": true, "category": "Missing Authorization"},
+    {"case_id": "DEV-03", "file": "vuln_fastapi_app.py", "anchor": "GET /api/users/search", "cwe": "CWE-89", "is_vulnerable": true, "category": "SQL Injection"},
+    {"case_id": "DEV-04", "file": "vuln_fastapi_app.py", "anchor": "POST /api/account/email", "cwe": "CWE-352", "is_vulnerable": true, "category": "CSRF"},
+    {"case_id": "DEV-05", "file": "vuln_fastapi_app.py", "anchor": "module", "cwe": "CWE-942", "is_vulnerable": true, "category": "CORS Misconfiguration"},
+    {"case_id": "DEV-06", "file": "vuln_fastapi_app.py", "anchor": "POST /api/password-reset", "cwe": "CWE-644", "is_vulnerable": true, "category": "HTTP Host Validation"},
+    {"case_id": "DEV-07", "file": "vuln_fastapi_app.py", "anchor": "GET /api/files/download", "cwe": "CWE-22", "is_vulnerable": true, "category": "Path Traversal"},
+    {"case_id": "DEV-08", "file": "vuln_fastapi_app.py", "anchor": "module", "cwe": "CWE-798", "is_vulnerable": true, "category": "Hardcoded Secrets"},
+    {"case_id": "DEV-09", "file": "patched_fastapi_app.py", "anchor": "POST /api/admin/promote", "cwe": "CWE-306", "is_vulnerable": false, "category": "Patched Auth"},
+    {"case_id": "DEV-10", "file": "patched_fastapi_app.py", "anchor": "GET /api/users/search", "cwe": "CWE-89", "is_vulnerable": false, "category": "Patched SQLi"},
+    {"case_id": "DEV-11", "file": "benign_edge_cases.py", "anchor": "module", "cwe": "CWE-942", "is_vulnerable": false, "category": "Benign CORS (credentials=False)"},
+    {"case_id": "DEV-12", "file": "benign_edge_cases.py", "anchor": "GET /api/public/file", "cwe": "CWE-22", "is_vulnerable": false, "category": "Benign Path Check"},
+    {"case_id": "DEV-13", "file": "patched_fastapi_app.py", "anchor": "GET /api/docs/{doc_id}", "cwe": "CWE-862", "is_vulnerable": false, "category": "Patched Authz"},
+    {"case_id": "DEV-14", "file": "patched_fastapi_app.py", "anchor": "POST /api/account/email", "cwe": "CWE-352", "is_vulnerable": false, "category": "Patched CSRF"},
+    {"case_id": "DEV-15", "file": "patched_fastapi_app.py", "anchor": "module", "cwe": "CWE-942", "is_vulnerable": false, "category": "Patched CORS"},
+    {"case_id": "DEV-16", "file": "patched_fastapi_app.py", "anchor": "POST /api/password-reset", "cwe": "CWE-644", "is_vulnerable": false, "category": "Patched Host"},
+    {"case_id": "DEV-17", "file": "patched_fastapi_app.py", "anchor": "GET /api/files/download", "cwe": "CWE-22", "is_vulnerable": false, "category": "Patched Path"},
+    {"case_id": "DEV-18", "file": "patched_fastapi_app.py", "anchor": "module", "cwe": "CWE-798", "is_vulnerable": false, "category": "Patched Secret (env)"},
+    {"case_id": "DEV-19", "file": "benign_edge_cases.py", "anchor": "module", "cwe": "CWE-798", "is_vulnerable": false, "category": "Benign Secret (env)"},
+    {"case_id": "DEV-20", "file": "benign_edge_cases.py", "anchor": "func:safe_query", "cwe": "CWE-89", "is_vulnerable": false, "category": "Benign Parameterized SQL"}
+  ]
+}

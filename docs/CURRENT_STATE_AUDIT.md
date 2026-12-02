@@ -41,7 +41,7 @@
 |---|---|---|---|
 | 原專案授權原始碼與依賴掃描（Semgrep/Gitleaks/OSV/Trivy） | **IMPLEMENTED** | `D:\CyberSC\backend\app\analyzers\code_scan\` | OSV/Trivy 需離線漏洞庫 |
 | C1：Web Security Analyzer（FastAPI / Flask + Semgrep 自訂規則） | **VERIFIED** | `D:\CyberSC-Security-Lab\rules\python_web_security.yaml`、`src\analyzer\semgrep_runner.py` | 離線容器 `--network=none` 執行 Semgrep `1.187.0`；8 類漏洞規則 |
-| C2：Vulnerability Validation & Regression Pipeline | **VERIFIED** | `D:\CyberSC-Security-Lab\src\validator\web_validator.py`、`tests\test_lab.py` | `dev_set` 與 `holdout_set` 分離；Arm C 修補與回歸通過率 `1.0` |
+| C2：Vulnerability Validation & Regression Pipeline | **EXPERIMENTAL**（2026-12-03 由 VERIFIED 下修） | `D:\CyberSC-Security-Lab\src\validator\web_validator.py`、`tests\test_lab.py` | v1 驗證器依檔名判定且對 CWE-798 無條件 Confirmed（標籤洩漏），已重寫為路由導向探針。兩個資料集皆為開發集，尚無保留測試集 |
 | C3：Linux ELF 唯讀靜態分析（`pyelftools`） | **VERIFIED** | `D:\CyberSC-Security-Lab\src\elf_analyzer\analyzer.py`、`tests\test_lab.py` | 支援 Header/Arch/Sections/Segments/Symbols/NX/PIE/RELRO/Canary；不執行未知二進位檔 |
 | C4：Memory Safety Lab（GCC AddressSanitizer） | **VERIFIED** | `D:\CyberSC-Security-Lab\src\memory_lab\asan_runner.py`、`labs\memory_safety\` | 驗證 `oob_write.c`（heap-buffer-overflow）與 `uaf.c`（heap-use-after-free）及修補版 |
 | Capstone / Ghidra 深度逆向分析 | **PLANNED** | `D:\CyberSC-Security-Lab\src\elf_analyzer\analyzer.py` | 列為後續擴充 |

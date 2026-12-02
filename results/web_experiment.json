@@ -1,0 +1,398 @@
+{
+  "dev_fastapi": {
+    "metrics": [
+      {
+        "arm": "A: SAST (Semgrep custom rules)",
+        "dataset": "dev_fastapi",
+        "total_cases": 20,
+        "true_positives": 5,
+        "false_positives": 1,
+        "false_negatives": 3,
+        "true_negatives": 11,
+        "precision": 0.8333,
+        "recall": 0.625,
+        "f1": 0.7143,
+        "false_positive_rate": 0.0833,
+        "remediation_correct_rate": null,
+        "regression_pass_rate": null,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 53.994,
+        "notes": "All raw Semgrep findings counted positive."
+      },
+      {
+        "arm": "B: Keyword/AST heuristic (NOT an LLM)",
+        "dataset": "dev_fastapi",
+        "total_cases": 20,
+        "true_positives": 8,
+        "false_positives": 1,
+        "false_negatives": 0,
+        "true_negatives": 11,
+        "precision": 0.8889,
+        "recall": 1.0,
+        "f1": 0.9412,
+        "false_positive_rate": 0.0833,
+        "remediation_correct_rate": null,
+        "regression_pass_rate": null,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 0.019,
+        "notes": "Heuristic keywords were written with knowledge of both datasets."
+      },
+      {
+        "arm": "A+B union, no validation",
+        "dataset": "dev_fastapi",
+        "total_cases": 20,
+        "true_positives": 8,
+        "false_positives": 2,
+        "false_negatives": 0,
+        "true_negatives": 10,
+        "precision": 0.8,
+        "recall": 1.0,
+        "f1": 0.8889,
+        "false_positive_rate": 0.1667,
+        "remediation_correct_rate": null,
+        "regression_pass_rate": null,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 54.012,
+        "notes": ""
+      },
+      {
+        "arm": "C strict: A+B + validation (Confirmed only)",
+        "dataset": "dev_fastapi",
+        "total_cases": 20,
+        "true_positives": 7,
+        "false_positives": 0,
+        "false_negatives": 1,
+        "true_negatives": 12,
+        "precision": 1.0,
+        "recall": 0.875,
+        "f1": 0.9333,
+        "false_positive_rate": 0.0,
+        "remediation_correct_rate": 1.0,
+        "regression_pass_rate": 1.0,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 54.622,
+        "notes": "Needs Review counted negative."
+      },
+      {
+        "arm": "C lenient: A+B + validation (Confirmed + Needs Review)",
+        "dataset": "dev_fastapi",
+        "total_cases": 20,
+        "true_positives": 8,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "true_negatives": 12,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "remediation_correct_rate": 1.0,
+        "regression_pass_rate": 1.0,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 54.622,
+        "notes": "Only probe-refuted findings removed."
+      }
+    ],
+    "validated_findings": [
+      {
+        "key": [
+          "benign_edge_cases.py",
+          "module",
+          "CWE-942"
+        ],
+        "status": "False Positive",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "GET /api/public/file: ACAO='*', ACAC=None (credentialed cross-origin read not granted).",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "patched_fastapi_app.py",
+          "POST /api/account/email",
+          "CWE-352"
+        ],
+        "status": "False Positive",
+        "source": "SAST",
+        "probe": "State-changing cookie request without CSRF token was rejected.",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "vuln_fastapi_app.py",
+          "GET /api/docs/{doc_id}",
+          "CWE-862"
+        ],
+        "status": "Confirmed",
+        "source": "SAST",
+        "probe": "GET /api/docs/{doc_id}: 'alice' read another user's resource 102 (200).",
+        "fix_validation": "PASS: GET /api/docs/{doc_id}: cross-user access rejected (403).",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "vuln_fastapi_app.py",
+          "GET /api/files/download",
+          "CWE-22"
+        ],
+        "status": "Confirmed",
+        "source": "SAST",
+        "probe": "GET /api/files/download param 'filename'='../vuln_fastapi_app.py' returned the application's own source (200).",
+        "fix_validation": "PASS: GET /api/files/download: traversal payloads did not return files outside the base directory.",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "vuln_fastapi_app.py",
+          "GET /api/users/search",
+          "CWE-89"
+        ],
+        "status": "Confirmed",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "GET /api/users/search param 'username': always-true payload returned 98 bytes vs 14 for equal-length always-false payload.",
+        "fix_validation": "PASS: GET /api/users/search: boolean payload pair produced no response difference.",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "vuln_fastapi_app.py",
+          "POST /api/account/email",
+          "CWE-352"
+        ],
+        "status": "Confirmed",
+        "source": "SAST",
+        "probe": "POST /api/account/email: cross-origin request with session cookie and no CSRF token succeeded (200).",
+        "fix_validation": "PASS: State-changing cookie request without CSRF token was rejected.",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "vuln_fastapi_app.py",
+          "POST /api/admin/promote",
+          "CWE-306"
+        ],
+        "status": "Confirmed",
+        "source": "SAST",
+        "probe": "POST /api/admin/promote: request without any identity succeeded (200).",
+        "fix_validation": "PASS: POST /api/admin/promote: unauthenticated request rejected (401).",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "vuln_fastapi_app.py",
+          "POST /api/password-reset",
+          "CWE-644"
+        ],
+        "status": "Confirmed",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "POST /api/password-reset: attacker Host 'evil-host.example' reflected in response body (200).",
+        "fix_validation": "PASS: POST /api/password-reset: attacker Host not reflected (status 400).",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "vuln_fastapi_app.py",
+          "module",
+          "CWE-798"
+        ],
+        "status": "Needs Review",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "Static-only evidence (literal value in source); no dynamic probe exists. Requires human review.",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "vuln_fastapi_app.py",
+          "module",
+          "CWE-942"
+        ],
+        "status": "Confirmed",
+        "source": "SAST",
+        "probe": "GET /health: untrusted Origin reflected with Allow-Credentials=true.",
+        "fix_validation": "PASS: GET /health: ACAO=None, ACAC='true' (credentialed cross-origin read not granted).",
+        "regression": "PASS"
+      }
+    ]
+  },
+  "dev_flask": {
+    "metrics": [
+      {
+        "arm": "A: SAST (Semgrep custom rules)",
+        "dataset": "dev_flask",
+        "total_cases": 16,
+        "true_positives": 4,
+        "false_positives": 0,
+        "false_negatives": 3,
+        "true_negatives": 9,
+        "precision": 1.0,
+        "recall": 0.5714,
+        "f1": 0.7273,
+        "false_positive_rate": 0.0,
+        "remediation_correct_rate": null,
+        "regression_pass_rate": null,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 42.793,
+        "notes": "All raw Semgrep findings counted positive."
+      },
+      {
+        "arm": "B: Keyword/AST heuristic (NOT an LLM)",
+        "dataset": "dev_flask",
+        "total_cases": 16,
+        "true_positives": 7,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "true_negatives": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "remediation_correct_rate": null,
+        "regression_pass_rate": null,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 0.011,
+        "notes": "Heuristic keywords were written with knowledge of both datasets."
+      },
+      {
+        "arm": "A+B union, no validation",
+        "dataset": "dev_flask",
+        "total_cases": 16,
+        "true_positives": 7,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "true_negatives": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "remediation_correct_rate": null,
+        "regression_pass_rate": null,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 42.804,
+        "notes": ""
+      },
+      {
+        "arm": "C strict: A+B + validation (Confirmed only)",
+        "dataset": "dev_flask",
+        "total_cases": 16,
+        "true_positives": 5,
+        "false_positives": 0,
+        "false_negatives": 2,
+        "true_negatives": 9,
+        "precision": 1.0,
+        "recall": 0.7143,
+        "f1": 0.8333,
+        "false_positive_rate": 0.0,
+        "remediation_correct_rate": 1.0,
+        "regression_pass_rate": 1.0,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 44.054,
+        "notes": "Needs Review counted negative."
+      },
+      {
+        "arm": "C lenient: A+B + validation (Confirmed + Needs Review)",
+        "dataset": "dev_flask",
+        "total_cases": 16,
+        "true_positives": 7,
+        "false_positives": 0,
+        "false_negatives": 0,
+        "true_negatives": 9,
+        "precision": 1.0,
+        "recall": 1.0,
+        "f1": 1.0,
+        "false_positive_rate": 0.0,
+        "remediation_correct_rate": 1.0,
+        "regression_pass_rate": 1.0,
+        "unlabeled_predictions": 0,
+        "elapsed_seconds": 44.054,
+        "notes": "Only probe-refuted findings removed."
+      }
+    ],
+    "validated_findings": [
+      {
+        "key": [
+          "holdout_flask_app.py",
+          "GET /api/download",
+          "CWE-22"
+        ],
+        "status": "Confirmed",
+        "source": "SAST",
+        "probe": "GET /api/download param 'file'='../holdout_flask_app.py' returned the application's own source (200).",
+        "fix_validation": "PASS: GET /api/download: traversal payloads did not return files outside the base directory.",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "holdout_flask_app.py",
+          "GET /api/items",
+          "CWE-89"
+        ],
+        "status": "Confirmed",
+        "source": "SAST",
+        "probe": "GET /api/items param 'name': always-true payload returned 68 bytes vs 13 for equal-length always-false payload.",
+        "fix_validation": "PASS: GET /api/items: boolean payload pair produced no response difference.",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "holdout_flask_app.py",
+          "GET /api/orders/{order_id}",
+          "CWE-862"
+        ],
+        "status": "Confirmed",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "GET /api/orders/{order_id}: 'alice' read another user's resource 2 (200).",
+        "fix_validation": "PASS: GET /api/orders/{order_id}: cross-user access rejected (403).",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "holdout_flask_app.py",
+          "GET /api/profile",
+          "CWE-942"
+        ],
+        "status": "Confirmed",
+        "source": "SAST",
+        "probe": "GET /api/profile: untrusted Origin reflected with Allow-Credentials=true.",
+        "fix_validation": "PASS: GET /api/profile: ACAO=None, ACAC=None (credentialed cross-origin read not granted).",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "holdout_flask_app.py",
+          "POST /api/reset",
+          "CWE-644"
+        ],
+        "status": "Confirmed",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "POST /api/reset: attacker Host 'evil-host.example' reflected in response body (200).",
+        "fix_validation": "PASS: POST /api/reset: attacker Host not reflected (status 400).",
+        "regression": "PASS"
+      },
+      {
+        "key": [
+          "holdout_flask_app.py",
+          "module",
+          "CWE-352"
+        ],
+        "status": "Needs Review",
+        "source": "SAST",
+        "probe": "No cookie-authenticated state-changing route found to probe; CSRF impact unverified.",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      },
+      {
+        "key": [
+          "holdout_flask_app.py",
+          "module",
+          "CWE-798"
+        ],
+        "status": "Needs Review",
+        "source": "Heuristic-Keyword-AST",
+        "probe": "Static-only evidence (literal value in source); no dynamic probe exists. Requires human review.",
+        "fix_validation": "Not Run",
+        "regression": "Not Run"
+      }
+    ]
+  }
+}

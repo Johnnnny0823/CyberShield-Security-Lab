@@ -4,11 +4,14 @@ import ast
 import json
 from pathlib import Path
 from typing import List, Optional
+from urllib.parse import urlsplit
 
 import httpx
 
 from src.analyzer.semgrep_runner import validate_scan_target
 from src.models import SecurityFinding, ValidationStatus
+
+_LOOPBACK_HOSTS = {"localhost", "127.0.0.1", "::1"}
 
 UNTRUSTED_SYSTEM_PROMPT = (
     "You are a defensive code security reviewer. "
@@ -18,10 +21,15 @@ UNTRUSTED_SYSTEM_PROMPT = (
 
 
 def _offline_semantic_review(file_path: Path) -> List[SecurityFinding]:
-    """Deterministic local offline semantic/AST reviewer (no external LLM upload).
+    """Deterministic keyword/AST heuristic baseline. THIS IS NOT AN LLM.
 
-    Used when no local LLM server (e.g. Ollama) is configured, preserving Phase 6
-    data-isolation guarantees while providing a reproducible Arm B baseline.
+    Research-integrity note (2026-12-02 review): the keyword lists below were
+    written in the same session as both synthetic datasets and match their
+    identifiers verbatim (e.g. ``order_id``, ``WTF_CSRF_ENABLED``,
+    ``request.host``). Its recall on those datasets therefore says nothing about
+    generalisation. Results must be reported as "heuristic baseline", never as
+    "LLM analysis". The real-LLM path is the optional localhost Ollama branch in
+    ``run_llm_analysis`` and has not been evaluated yet.
     """
     source = file_path.read_text(encoding="utf-8", errors="replace")
     tree = ast.parse(source, filename=str(file_path))
@@ -34,20 +42,20 @@ def _offline_semantic_review(file_path: Path) -> List[SecurityFinding]:
         idx += 1
         findings.append(
             SecurityFinding(
-                finding_id=f"LLM-{idx:03d}",
-                rule_id="local-semantic-review",
+                finding_id=f"HEUR-{idx:03d}",
+                rule_id="local-keyword-ast-heuristic",
                 title=title,
                 cwe=cwe,
                 severity="WARNING",
                 file=str(file_path),
                 line=line,
                 evidence=evidence.strip(),
-                security_preconditions="Inferred from AST/semantic context without runtime execution.",
+                security_preconditions="Keyword/AST match only; no data-flow or runtime evidence.",
                 validation_status=ValidationStatus.NEEDS_REVIEW,
                 remediation=remediation,
                 regression_result="Not Run",
-                limitations="Offline semantic/AST baseline; does not execute code or trace inter-procedural middleware.",
-                source_arm="LLM-Offline-Baseline",
+                limitations="Keyword/AST heuristic (not an LLM); keywords were written with knowledge of the lab datasets.",
+                source_arm="Heuristic-Keyword-AST",
             )
         )
 
@@ -74,7 +82,8 @@ def _offline_semantic_review(file_path: Path) -> List[SecurityFinding]:
         if isinstance(node, ast.Call) and isinstance(node.func, ast.Attribute) and node.func.attr == "add_middleware":
             src_seg = ast.get_source_segment(source, node) or ""
             if "CORSMiddleware" in src_seg and 'allow_origins=["*"]' in src_seg.replace(" ", ""):
-                # Intentional realistic LLM/heuristic over-flagging when allow_credentials=False
+                # Flags wildcard origins regardless of allow_credentials. This over-flagging was
+                # written in deliberately by the original author (known FP source, see docstring).
                 add(
                     "CWE-942: Permissive Cross-domain Policy with Untrusted Domains",
                     "Wildcard CORS allow_origins=['*'] detected",
@@ -184,7 +193,10 @@ def run_llm_analysis(
     files = [safe_target] if safe_target.is_file() else sorted(safe_target.glob("*.py"))
 
     if local_ollama_url:
-        if not (local_ollama_url.startswith("http://localhost") or local_ollama_url.startswith("http://127.0.0.1")):
+        # Parse the URL instead of prefix matching: "http://localhost.evil.com" and
+        # "http://127.0.0.1@evil.com" both passed the old startswith() check.
+        parsed = urlsplit(local_ollama_url)
+        if parsed.scheme != "http" or parsed.username or parsed.password or parsed.hostname not in _LOOPBACK_HOSTS:
             raise ValueError("Phase 6 policy violation: external LLM URLs are forbidden; only localhost is allowed.")
         # Optional local Ollama integration if user explicitly starts Ollama
         all_findings: List[SecurityFinding] = []

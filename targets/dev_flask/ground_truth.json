@@ -1,0 +1,28 @@
+{
+  "dataset": "dev_flask",
+  "version": "2.0",
+  "scoring_key": "(file, anchor, cwe); anchor = 'METHOD /path' (Flask <p> normalised to {p}), 'func:<name>' or 'module'",
+  "changelog": [
+    "1.0 (Antigravity): 9 cases named 'holdout_set', scored at (file, cwe).",
+    "2.0 (2026-12-02): renamed to dev_flask (not held out: written alongside the rules and the heuristic). Added 'anchor'; labels of HOLD-01..09 unchanged. Added HOLD-10..16 negatives for the patched file, derived from its source, added after v1 results were seen.",
+    "Open question (not changed, needs human review): HOLD-02 labels WTF_CSRF_ENABLED=False as vulnerable, but no route in the app is cookie-authenticated and state-changing, and Flask-WTF CSRFProtect is never initialised in either version. The label may be wrong."
+  ],
+  "cases": [
+    {"case_id": "HOLD-01", "file": "holdout_flask_app.py", "anchor": "module", "cwe": "CWE-798", "is_vulnerable": true, "category": "Hardcoded Secrets"},
+    {"case_id": "HOLD-02", "file": "holdout_flask_app.py", "anchor": "module", "cwe": "CWE-352", "is_vulnerable": true, "category": "CSRF (config disabled)"},
+    {"case_id": "HOLD-03", "file": "holdout_flask_app.py", "anchor": "GET /api/items", "cwe": "CWE-89", "is_vulnerable": true, "category": "SQL Injection"},
+    {"case_id": "HOLD-04", "file": "holdout_flask_app.py", "anchor": "GET /api/orders/{order_id}", "cwe": "CWE-862", "is_vulnerable": true, "category": "Missing Authorization"},
+    {"case_id": "HOLD-05", "file": "holdout_flask_app.py", "anchor": "GET /api/profile", "cwe": "CWE-942", "is_vulnerable": true, "category": "CORS Misconfiguration"},
+    {"case_id": "HOLD-06", "file": "holdout_flask_app.py", "anchor": "POST /api/reset", "cwe": "CWE-644", "is_vulnerable": true, "category": "HTTP Host Validation"},
+    {"case_id": "HOLD-07", "file": "holdout_flask_app.py", "anchor": "GET /api/download", "cwe": "CWE-22", "is_vulnerable": true, "category": "Path Traversal"},
+    {"case_id": "HOLD-08", "file": "holdout_flask_app.py", "anchor": "GET /api/safe/item", "cwe": "CWE-89", "is_vulnerable": false, "category": "Safe Parameterized SQL"},
+    {"case_id": "HOLD-09", "file": "holdout_flask_app.py", "anchor": "GET /api/safe/download", "cwe": "CWE-22", "is_vulnerable": false, "category": "Safe Path Download"},
+    {"case_id": "HOLD-10", "file": "holdout_flask_patched.py", "anchor": "module", "cwe": "CWE-798", "is_vulnerable": false, "category": "Patched Secret (env)"},
+    {"case_id": "HOLD-11", "file": "holdout_flask_patched.py", "anchor": "GET /api/items", "cwe": "CWE-89", "is_vulnerable": false, "category": "Patched SQLi"},
+    {"case_id": "HOLD-12", "file": "holdout_flask_patched.py", "anchor": "GET /api/orders/{order_id}", "cwe": "CWE-862", "is_vulnerable": false, "category": "Patched Authz"},
+    {"case_id": "HOLD-13", "file": "holdout_flask_patched.py", "anchor": "GET /api/profile", "cwe": "CWE-942", "is_vulnerable": false, "category": "Patched CORS"},
+    {"case_id": "HOLD-14", "file": "holdout_flask_patched.py", "anchor": "POST /api/reset", "cwe": "CWE-644", "is_vulnerable": false, "category": "Patched Host"},
+    {"case_id": "HOLD-15", "file": "holdout_flask_patched.py", "anchor": "GET /api/download", "cwe": "CWE-22", "is_vulnerable": false, "category": "Patched Path"},
+    {"case_id": "HOLD-16", "file": "holdout_flask_patched.py", "anchor": "module", "cwe": "CWE-352", "is_vulnerable": false, "category": "Patched CSRF config"}
+  ]
+}

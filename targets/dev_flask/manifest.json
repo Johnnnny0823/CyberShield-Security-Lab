@@ -1,0 +1,34 @@
+{
+  "dataset": "dev_flask",
+  "framework": "flask",
+  "trusted_synthetic": true,
+  "_note": "Formerly 'holdout_set'. Demoted to development data on 2026-12-02 because it was written in the same session as the rules and the heuristic baseline, whose keywords match it verbatim. A real held-out set must be authored after the analyzers are frozen.",
+  "apps": [
+    {"file": "holdout_flask_app.py", "patched": "holdout_flask_patched.py"},
+    {"file": "holdout_flask_patched.py"}
+  ],
+  "policy": {
+    "identity_header": "X-User",
+    "session_cookie": "session",
+    "users": ["alice", "bob"],
+    "protected_routes": [],
+    "owned_resources": {
+      "GET /api/orders/{order_id}": {"param": "order_id", "owners": {"alice": "1", "bob": "2"}}
+    },
+    "param_samples": {
+      "name": "widget",
+      "order_id": "1",
+      "file": "readme.txt"
+    }
+  },
+  "functional_checks": [
+    {"anchor": "module", "method": "GET", "path": "/health", "expect_status": 200},
+    {"anchor": "GET /api/items", "method": "GET", "path": "/api/items", "params": {"name": "widget"}, "expect_status": 200, "expect_contains": "widget"},
+    {"anchor": "GET /api/orders/{order_id}", "method": "GET", "path": "/api/orders/1", "headers": {"X-User": "alice"}, "expect_status": 200, "expect_contains": "120"},
+    {"anchor": "GET /api/profile", "method": "GET", "path": "/api/profile", "headers": {"Origin": "https://app.example.local"}, "expect_status": 200, "expect_contains": "guest"},
+    {"anchor": "POST /api/reset", "method": "POST", "path": "/api/reset", "headers": {"Host": "localhost"}, "expect_status": 200, "expect_contains": "confirm"},
+    {"anchor": "GET /api/download", "method": "GET", "path": "/api/download", "params": {"file": "readme.txt"}, "expect_status": 200, "expect_contains": "holdout public readme"},
+    {"anchor": "GET /api/safe/item", "method": "GET", "path": "/api/safe/item", "params": {"name": "widget"}, "expect_status": 200, "expect_contains": "widget"},
+    {"anchor": "GET /api/safe/download", "method": "GET", "path": "/api/safe/download", "params": {"file": "readme.txt"}, "expect_status": 200, "expect_contains": "holdout public readme"}
+  ]
+}

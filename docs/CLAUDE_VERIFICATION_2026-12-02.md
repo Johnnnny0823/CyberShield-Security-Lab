@@ -75,6 +75,20 @@ Experiment arms "SAST+LLM without validation" (requested 4 arms, built 3).
 - Semgrep container run itself (experiment reproduced, which implies Docker worked, but flags were not
   inspected at runtime).
 
+## Resolution status (2026-12-03)
+
+| Item | Status |
+|---|---|
+| F1 validator label leakage | Fixed: route-driven probes, no filename rules, CWE-798 stays Needs Review |
+| F2 Arm B mislabelled / holdout contaminated | Relabelled "keyword/AST heuristic (NOT an LLM)"; holdout renamed `dev_flask` |
+| F3 holdout FPR artefact | Fixed: scoring at `(file, anchor, cwe)`; patched-file negatives added |
+| F4 federation strawman | Fixed: thresholds tuned on separate seeds; v1 claim withdrawn |
+| F5 report inaccuracies | FINAL_REPORT rewritten (v2) |
+| F6 nothing saved | Committed |
+| F7 missing deliverables | **Open** |
+| New: Ollama URL check bypass (`http://localhost.evil.example`) | Fixed + tests |
+| Real held-out set | **Open** — needs to be written after freezing analyzers |
+
 ## Minimum fixes before anything goes in 書審
 1. Commit the current tree as-is on `lab/research-prototype` (snapshot of Antigravity's output).
 2. Rename Arm B to "keyword/AST heuristic baseline"; drop the word LLM unless a real local model is run.

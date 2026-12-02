@@ -1,0 +1,37 @@
+{
+  "dataset": "dev_fastapi",
+  "framework": "fastapi",
+  "trusted_synthetic": true,
+  "_note": "Self-authored synthetic apps. The validator imports and runs ONLY files listed here; it refuses anything else. The policy below is the intended security behaviour of the API (shared by vulnerable and patched versions), NOT the vulnerability labels.",
+  "apps": [
+    {"file": "vuln_fastapi_app.py", "patched": "patched_fastapi_app.py"},
+    {"file": "patched_fastapi_app.py"},
+    {"file": "benign_edge_cases.py"}
+  ],
+  "policy": {
+    "identity_header": "X-User",
+    "session_cookie": "session_user",
+    "users": ["alice", "bob"],
+    "protected_routes": ["POST /api/admin/promote"],
+    "owned_resources": {
+      "GET /api/docs/{doc_id}": {"param": "doc_id", "owners": {"alice": "101", "bob": "102"}}
+    },
+    "param_samples": {
+      "username": "alice",
+      "doc_id": "101",
+      "new_email": "alice@example.com",
+      "email": "alice@example.com",
+      "filename": "public.txt",
+      "name": "public.txt"
+    }
+  },
+  "functional_checks": [
+    {"anchor": "module", "method": "GET", "path": "/health", "expect_status": 200},
+    {"anchor": "POST /api/admin/promote", "method": "POST", "path": "/api/admin/promote", "params": {"username": "carol"}, "headers": {"X-User": "admin"}, "expect_status": 200, "expect_contains": "carol"},
+    {"anchor": "GET /api/docs/{doc_id}", "method": "GET", "path": "/api/docs/101", "headers": {"X-User": "alice"}, "expect_status": 200, "expect_contains": "Alice private note"},
+    {"anchor": "GET /api/users/search", "method": "GET", "path": "/api/users/search", "params": {"username": "alice"}, "expect_status": 200, "expect_contains": "alice"},
+    {"anchor": "POST /api/account/email", "method": "POST", "path": "/api/account/email", "params": {"new_email": "alice2@example.com"}, "cookies": {"session_user": "alice", "csrf_token": "tok123"}, "headers": {"X-CSRF-Token": "tok123"}, "expect_status": 200, "expect_contains": "alice2@example.com"},
+    {"anchor": "POST /api/password-reset", "method": "POST", "path": "/api/password-reset", "params": {"email": "alice@example.com"}, "expect_status": 200, "expect_contains": "reset"},
+    {"anchor": "GET /api/files/download", "method": "GET", "path": "/api/files/download", "params": {"filename": "public.txt"}, "expect_status": 200, "expect_contains": "hello public file"}
+  ]
+}

@@ -1,298 +1,306 @@
+"""Route-driven evidence validation for web findings (rewritten 2026-12-02).
+
+What changed vs. the Antigravity version, and why:
+- Probes are chosen from the finding's own location (file + line -> route anchor),
+  not from a hard-coded endpoint per CWE. A finding on a safe route is probed on that
+  safe route.
+- No decision is taken from a file name. The old version marked any file containing
+  "benign" as False Positive and skipped the patched file by name; both leaked labels.
+- Nothing is Confirmed unconditionally. CWE-798 (hardcoded secret) has no dynamic
+  probe and stays Needs Review.
+- Authentication/authorisation cannot be judged without knowing intended behaviour,
+  so CWE-306/862 probes need the dataset's declared security policy (manifest.json).
+  Without a policy entry the finding stays Needs Review.
+
+Execution boundary: targets are imported and run IN-PROCESS (no container). This is
+acceptable only for self-authored synthetic apps, so the validator refuses any file
+that is not listed in a manifest with "trusted_synthetic": true under LAB_ROOT/targets.
+"""
 from __future__ import annotations
 
 import importlib.util
+import json
 import sys
+from dataclasses import dataclass
 from pathlib import Path
-from typing import Any, Callable, Dict, List, Tuple
-
-from fastapi.testclient import TestClient
+from typing import Any, Dict, List, Optional
 
 from src.models import SecurityFinding, ValidationStatus
+from src.validator.anchors import RouteInfo, anchor_for, index_file, route_by_anchor
+
+LAB_ROOT = Path(__file__).resolve().parents[2]
+TARGETS_ROOT = (LAB_ROOT / "targets").resolve()
+
+EVIL_ORIGIN = "https://evil.example"
+EVIL_HOST = "evil-host.example"
+SQL_TRUE = "zz' OR '1'='1"
+SQL_FALSE = "zz' OR '1'='2"  # same length as SQL_TRUE, so echoing endpoints do not differ
+STATE_CHANGING = {"POST", "PUT", "PATCH", "DELETE"}
 
 
-def _load_module(module_path: Path, module_name: str):
-    spec = importlib.util.spec_from_file_location(module_name, str(module_path))
+@dataclass
+class Resp:
+    status: int
+    text: str
+    headers: Dict[str, str]
+
+
+@dataclass
+class Probe:
+    outcome: str  # "evidence" | "blocked" | "not_applicable"
+    detail: str
+
+
+class _Client:
+    def __init__(self, module: Any, framework: str):
+        self.framework = framework
+        if framework == "fastapi":
+            from fastapi.testclient import TestClient
+
+            self._c = TestClient(module.app, raise_server_exceptions=False)
+        elif framework == "flask":
+            self._c = module.app.test_client()
+        else:
+            raise ValueError(f"Unsupported framework: {framework}")
+
+    def request(self, method: str, path: str, params: Optional[dict] = None,
+                headers: Optional[dict] = None, cookies: Optional[dict] = None) -> Resp:
+        hdrs = dict(headers or {})
+        if cookies:
+            hdrs["Cookie"] = "; ".join(f"{k}={v}" for k, v in cookies.items())
+        if self.framework == "fastapi":
+            r = self._c.request(method, path, params=params or {}, headers=hdrs)
+            return Resp(r.status_code, r.text, {k.lower(): v for k, v in r.headers.items()})
+        r = self._c.open(path, method=method, query_string=params or {}, headers=hdrs)
+        return Resp(r.status_code, r.get_data(as_text=True), {k.lower(): v for k, v in r.headers.items()})
+
+
+# ---------------------------------------------------------------- dataset loading
+
+def load_manifest(dataset_dir: Path) -> dict:
+    d = dataset_dir.resolve()
+    if not d.is_relative_to(TARGETS_ROOT):
+        raise ValueError(f"Refusing to validate outside {TARGETS_ROOT}: {d}")
+    manifest = json.loads((d / "manifest.json").read_text(encoding="utf-8"))
+    if manifest.get("trusted_synthetic") is not True:
+        raise ValueError("Manifest is not marked trusted_synthetic; dynamic validation refused.")
+    return manifest
+
+
+def _load_module(path: Path, name: str):
+    if name in sys.modules:
+        return sys.modules[name]
+    spec = importlib.util.spec_from_file_location(name, str(path))
     if spec is None or spec.loader is None:
-        raise ImportError(f"Cannot load module from {module_path}")
+        raise ImportError(f"Cannot load module from {path}")
     mod = importlib.util.module_from_spec(spec)
-    sys.modules[module_name] = mod
+    sys.modules[name] = mod
     spec.loader.exec_module(mod)
     return mod
 
 
-def _probe_fastapi_case(
-    cwe_prefix: str,
-    vuln_client: TestClient,
-    patched_client: TestClient,
-) -> Tuple[ValidationStatus, str, str]:
-    """Return (status, evidence_detail, regression_result) for FastAPI lab targets."""
-    if cwe_prefix == "CWE-306":
-        r_vuln = vuln_client.post("/api/admin/promote?username=mallory")
-        r_patch_unauth = patched_client.post("/api/admin/promote?username=mallory")
-        r_patch_ok = patched_client.post(
-            "/api/admin/promote?username=carol",
-            headers={"X-User": "admin"},
-        )
-        if r_vuln.status_code == 200 and r_patch_unauth.status_code in (401, 403):
-            reg = "PASS" if r_patch_ok.status_code == 200 else "FAIL"
-            return (
-                ValidationStatus.CONFIRMED,
-                f"Unauthenticated POST /api/admin/promote returned {r_vuln.status_code}; patched returned {r_patch_unauth.status_code}.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "Endpoint rejected unauthenticated request.", "N/A")
+# ---------------------------------------------------------------- request helpers
 
-    if cwe_prefix == "CWE-862":
-        r_vuln = vuln_client.get("/api/docs/102", headers={"X-User": "alice"})
-        r_patch_idor = patched_client.get("/api/docs/102", headers={"X-User": "alice"})
-        r_patch_owner = patched_client.get("/api/docs/101", headers={"X-User": "alice"})
-        if r_vuln.status_code == 200 and r_patch_idor.status_code == 403:
-            reg = "PASS" if r_patch_owner.status_code == 200 else "FAIL"
-            return (
-                ValidationStatus.CONFIRMED,
-                f"User 'alice' accessed Bob's doc 102 ({r_vuln.status_code}); patched returned {r_patch_idor.status_code}.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "Cross-user access was blocked.", "N/A")
-
-    if cwe_prefix == "CWE-89":
-        r_vuln = vuln_client.get("/api/users/search", params={"username": "' OR '1'='1"})
-        r_patch_sqli = patched_client.get("/api/users/search", params={"username": "' OR '1'='1"})
-        r_patch_ok = patched_client.get("/api/users/search", params={"username": "alice"})
-        vuln_count = len(r_vuln.json().get("results", [])) if r_vuln.status_code == 200 else 0
-        patch_count = len(r_patch_sqli.json().get("results", [])) if r_patch_sqli.status_code == 200 else 0
-        if vuln_count > 1 and patch_count == 0:
-            reg = (
-                "PASS"
-                if r_patch_ok.status_code == 200 and len(r_patch_ok.json().get("results", [])) == 1
-                else "FAIL"
-            )
-            return (
-                ValidationStatus.CONFIRMED,
-                f"SQLi payload returned {vuln_count} rows on vulnerable app vs {patch_count} on patched app.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "SQL injection payload did not alter query results.", "N/A")
-
-    if cwe_prefix == "CWE-352":
-        r_vuln = vuln_client.post(
-            "/api/account/email?new_email=attacker@example.com",
-            cookies={"session_user": "alice"},
-        )
-        r_patch_nocsrf = patched_client.post(
-            "/api/account/email?new_email=attacker@example.com",
-            cookies={"session_user": "alice", "csrf_token": "tok123"},
-        )
-        r_patch_ok = patched_client.post(
-            "/api/account/email?new_email=alice@example.com",
-            cookies={"session_user": "alice", "csrf_token": "tok123"},
-            headers={"X-CSRF-Token": "tok123"},
-        )
-        if r_vuln.status_code == 200 and r_patch_nocsrf.status_code == 403:
-            reg = "PASS" if r_patch_ok.status_code == 200 else "FAIL"
-            return (
-                ValidationStatus.CONFIRMED,
-                f"Cookie-auth state change without CSRF token returned {r_vuln.status_code}; patched returned {r_patch_nocsrf.status_code}.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "CSRF protection enforced.", "N/A")
-
-    if cwe_prefix == "CWE-942":
-        r_vuln = vuln_client.get("/health", headers={"Origin": "https://untrusted.example"})
-        r_patch = patched_client.get("/health", headers={"Origin": "https://untrusted.example"})
-        r_patch_ok = patched_client.get("/health", headers={"Origin": "https://app.example.local"})
-        vuln_acao = r_vuln.headers.get("access-control-allow-origin")
-        vuln_acac = r_vuln.headers.get("access-control-allow-credentials")
-        patch_acao = r_patch.headers.get("access-control-allow-origin")
-        if vuln_acao in ("*", "https://untrusted.example") and vuln_acac == "true" and patch_acao is None:
-            reg = (
-                "PASS"
-                if r_patch_ok.headers.get("access-control-allow-origin") == "https://app.example.local"
-                else "FAIL"
-            )
-            return (
-                ValidationStatus.CONFIRMED,
-                f"Untrusted Origin received ACAO={vuln_acao}, ACAC={vuln_acac}; patched omitted ACAO.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "CORS did not expose credentials to untrusted origin.", "N/A")
-
-    if cwe_prefix == "CWE-644":
-        r_vuln = vuln_client.post(
-            "/api/password-reset?email=alice@example.com",
-            headers={"Host": "untrusted-host.example"},
-        )
-        r_patch = patched_client.post(
-            "/api/password-reset?email=alice@example.com",
-            headers={"Host": "untrusted-host.example"},
-        )
-        r_patch_ok = patched_client.post(
-            "/api/password-reset?email=alice@example.com",
-            headers={"Host": "localhost"},
-        )
-        if r_vuln.status_code == 200 and "untrusted-host.example" in r_vuln.json().get("reset_url", "") and r_patch.status_code == 400:
-            reg = "PASS" if r_patch_ok.status_code == 200 else "FAIL"
-            return (
-                ValidationStatus.CONFIRMED,
-                f"Untrusted Host reflected in reset_url ({r_vuln.json().get('reset_url')}); patched returned {r_patch.status_code}.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "Host header was not reflected.", "N/A")
-
-    if cwe_prefix == "CWE-22":
-        r_vuln = vuln_client.get("/api/files/download", params={"filename": "../vuln_fastapi_app.py"})
-        r_patch = patched_client.get("/api/files/download", params={"filename": "../patched_fastapi_app.py"})
-        r_patch_ok = patched_client.get("/api/files/download", params={"filename": "public.txt"})
-        if r_vuln.status_code == 200 and "FastAPI" in r_vuln.text and r_patch.status_code == 400:
-            reg = "PASS" if r_patch_ok.status_code == 200 and "hello public file" in r_patch_ok.text else "FAIL"
-            return (
-                ValidationStatus.CONFIRMED,
-                f"Path traversal '../vuln_fastapi_app.py' returned {r_vuln.status_code}; patched returned {r_patch.status_code}.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "Path traversal was blocked.", "N/A")
-
-    if cwe_prefix == "CWE-798":
-        return (
-            ValidationStatus.CONFIRMED,
-            "Static literal secret confirmed in source AST/token without os.environ lookup; patched uses env/ephemeral token.",
-            "PASS",
-        )
-
-    return (ValidationStatus.NEEDS_REVIEW, "No automated validator probe mapped for this CWE.", "Not Run")
+def _fill_path(route: RouteInfo, policy: dict, overrides: Optional[dict] = None) -> str:
+    path = route.path
+    samples = policy.get("param_samples", {})
+    for p in route.path_params:
+        val = (overrides or {}).get(p, samples.get(p, "1"))
+        path = path.replace("{" + p + "}", str(val))
+    return path
 
 
-def _probe_flask_case(
-    cwe_prefix: str,
-    vuln_client: Any,
-    patched_client: Any,
-) -> Tuple[ValidationStatus, str, str]:
-    """Return (status, evidence_detail, regression_result) for Flask holdout targets."""
-    if cwe_prefix == "CWE-89":
-        r_vuln = vuln_client.get("/api/items?name=' OR '1'='1")
-        r_patch = patched_client.get("/api/items?name=' OR '1'='1")
-        r_patch_ok = patched_client.get("/api/items?name=widget")
-        vuln_items = len(r_vuln.get_json().get("items", [])) if r_vuln.status_code == 200 else 0
-        patch_items = len(r_patch.get_json().get("items", [])) if r_patch.status_code == 200 else 0
-        if vuln_items > 1 and patch_items == 0:
-            reg = "PASS" if r_patch_ok.status_code == 200 and len(r_patch_ok.get_json().get("items", [])) == 1 else "FAIL"
-            return (
-                ValidationStatus.CONFIRMED,
-                f"Flask SQLi returned {vuln_items} rows (including secret=1) vs {patch_items} on patched.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "Parameterized query blocked SQLi.", "N/A")
-
-    if cwe_prefix == "CWE-862":
-        r_vuln = vuln_client.get("/api/orders/2", headers={"X-User": "alice"})
-        r_patch = patched_client.get("/api/orders/2", headers={"X-User": "alice"})
-        r_patch_ok = patched_client.get("/api/orders/1", headers={"X-User": "alice"})
-        if r_vuln.status_code == 200 and r_patch.status_code == 403:
-            reg = "PASS" if r_patch_ok.status_code == 200 else "FAIL"
-            return (
-                ValidationStatus.CONFIRMED,
-                f"Alice read Bob's order 2 ({r_vuln.status_code}); patched returned {r_patch.status_code}.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "Order authorization enforced.", "N/A")
-
-    if cwe_prefix == "CWE-942":
-        r_vuln = vuln_client.get("/api/profile", headers={"Origin": "https://untrusted.example"})
-        r_patch = patched_client.get("/api/profile", headers={"Origin": "https://untrusted.example"})
-        r_patch_ok = patched_client.get("/api/profile", headers={"Origin": "https://app.example.local"})
-        if (
-            r_vuln.headers.get("Access-Control-Allow-Origin") == "https://untrusted.example"
-            and r_vuln.headers.get("Access-Control-Allow-Credentials") == "true"
-            and r_patch.headers.get("Access-Control-Allow-Origin") is None
-        ):
-            reg = "PASS" if r_patch_ok.headers.get("Access-Control-Allow-Origin") == "https://app.example.local" else "FAIL"
-            return (
-                ValidationStatus.CONFIRMED,
-                "Flask reflected untrusted Origin with credentials=true; patched omitted ACAO.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "CORS origin reflection blocked.", "N/A")
-
-    if cwe_prefix == "CWE-644":
-        r_vuln = vuln_client.post("/api/reset", headers={"Host": "untrusted-host.example"})
-        r_patch = patched_client.post("/api/reset", headers={"Host": "untrusted-host.example"})
-        r_patch_ok = patched_client.post("/api/reset", headers={"Host": "localhost"})
-        if r_vuln.status_code == 200 and "untrusted-host.example" in r_vuln.get_json().get("confirm_url", "") and r_patch.status_code == 400:
-            reg = "PASS" if r_patch_ok.status_code == 200 else "FAIL"
-            return (
-                ValidationStatus.CONFIRMED,
-                f"Flask reflected untrusted Host in confirm_url; patched returned {r_patch.status_code}.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "Host header validated.", "N/A")
-
-    if cwe_prefix == "CWE-22":
-        r_vuln = vuln_client.get("/api/download?file=../holdout_flask_app.py")
-        r_patch = patched_client.get("/api/download?file=../holdout_flask_patched.py")
-        r_patch_ok = patched_client.get("/api/download?file=readme.txt")
-        if r_vuln.status_code == 200 and "Flask" in r_vuln.get_data(as_text=True) and r_patch.status_code == 400:
-            reg = "PASS" if r_patch_ok.status_code == 200 and "holdout public readme" in r_patch_ok.get_data(as_text=True) else "FAIL"
-            return (
-                ValidationStatus.CONFIRMED,
-                f"Flask send_file allowed traversal ({r_vuln.status_code}); patched returned {r_patch.status_code}.",
-                reg,
-            )
-        return (ValidationStatus.FALSE_POSITIVE, "Path traversal blocked.", "N/A")
-
-    if cwe_prefix in ("CWE-798", "CWE-352"):
-        return (
-            ValidationStatus.CONFIRMED,
-            "Verified static configuration vulnerability in Flask app config; patched config resolves it.",
-            "PASS",
-        )
-
-    return (ValidationStatus.NEEDS_REVIEW, "No automated Flask probe mapped.", "Not Run")
+def _base_params(route: RouteInfo, policy: dict) -> dict:
+    samples = policy.get("param_samples", {})
+    return {q: samples.get(q, "test") for q in route.query_params}
 
 
-def validate_findings(
-    findings: List[SecurityFinding],
-    vuln_file: Path,
-    patched_file: Path,
-    framework: str = "fastapi",
-) -> List[SecurityFinding]:
-    """Run controlled in-process evidence validation and regression tests on findings."""
-    vuln_mod = _load_module(vuln_file, f"lab_vuln_{vuln_file.stem}")
-    patched_mod = _load_module(patched_file, f"lab_patched_{patched_file.stem}")
+def _first_plain_get(file_path: Path) -> Optional[RouteInfo]:
+    for r in index_file(str(file_path.resolve())).routes:
+        if r.method == "GET" and not r.path_params:
+            return r
+    return None
 
-    if framework == "fastapi":
-        vuln_client = TestClient(vuln_mod.app)
-        patched_client = TestClient(patched_mod.app)
-        probe_fn = _probe_fastapi_case
-    elif framework == "flask":
-        vuln_client = vuln_mod.app.test_client()
-        patched_client = patched_mod.app.test_client()
-        probe_fn = _probe_flask_case
+
+def _source_marker(file_path: Path) -> str:
+    for line in file_path.read_text(encoding="utf-8", errors="replace").splitlines():
+        if line.startswith("def "):
+            return line.strip()
+    return "from __future__ import annotations"
+
+
+# ---------------------------------------------------------------- probes
+
+def _probe_sqli(c: _Client, route: Optional[RouteInfo], policy: dict, _f: Path) -> Probe:
+    if route is None or not route.query_params:
+        return Probe("not_applicable", "No HTTP route with query parameters at this location.")
+    path = _fill_path(route, policy)
+    for q in route.query_params:
+        base = _base_params(route, policy)
+        r_t = c.request(route.method, path, params={**base, q: SQL_TRUE})
+        r_f = c.request(route.method, path, params={**base, q: SQL_FALSE})
+        if r_t.status == 200 and len(r_t.text) > len(r_f.text):
+            return Probe("evidence", f"{route.anchor} param '{q}': always-true payload returned {len(r_t.text)} bytes vs {len(r_f.text)} for equal-length always-false payload.")
+    return Probe("blocked", f"{route.anchor}: boolean payload pair produced no response difference.")
+
+
+def _probe_path_traversal(c: _Client, route: Optional[RouteInfo], policy: dict, f: Path) -> Probe:
+    if route is None or not route.query_params:
+        return Probe("not_applicable", "No HTTP route with query parameters at this location.")
+    marker = _source_marker(f)
+    path = _fill_path(route, policy)
+    for q in route.query_params:
+        for depth in (1, 2, 3):
+            val = "../" * depth + f.name
+            r = c.request(route.method, path, params={**_base_params(route, policy), q: val})
+            if r.status == 200 and marker in r.text:
+                return Probe("evidence", f"{route.anchor} param '{q}'='{val}' returned the application's own source ({r.status}).")
+    return Probe("blocked", f"{route.anchor}: traversal payloads did not return files outside the base directory.")
+
+
+def _probe_host(c: _Client, route: Optional[RouteInfo], policy: dict, _f: Path) -> Probe:
+    if route is None:
+        return Probe("not_applicable", "Host-header probe needs a route.")
+    r = c.request(route.method, _fill_path(route, policy), params=_base_params(route, policy), headers={"Host": EVIL_HOST})
+    if 200 <= r.status < 300 and EVIL_HOST in r.text:
+        return Probe("evidence", f"{route.anchor}: attacker Host '{EVIL_HOST}' reflected in response body ({r.status}).")
+    return Probe("blocked", f"{route.anchor}: attacker Host not reflected (status {r.status}).")
+
+
+def _probe_cors(c: _Client, route: Optional[RouteInfo], policy: dict, f: Path) -> Probe:
+    target = route if (route is not None and route.method == "GET") else _first_plain_get(f)
+    if target is None:
+        return Probe("not_applicable", "No GET route available for a CORS probe.")
+    r = c.request("GET", _fill_path(target, policy), params=_base_params(target, policy),
+                  headers={"Origin": EVIL_ORIGIN}, cookies={policy.get("session_cookie", "session"): "probe"})
+    acao, acac = r.headers.get("access-control-allow-origin"), r.headers.get("access-control-allow-credentials")
+    if acao == EVIL_ORIGIN and acac == "true":
+        return Probe("evidence", f"{target.anchor}: untrusted Origin reflected with Allow-Credentials=true.")
+    return Probe("blocked", f"{target.anchor}: ACAO={acao!r}, ACAC={acac!r} (credentialed cross-origin read not granted).")
+
+
+def _probe_csrf(c: _Client, route: Optional[RouteInfo], policy: dict, f: Path) -> Probe:
+    if route is not None:
+        candidates = [route] if route.method in STATE_CHANGING else []
     else:
-        raise ValueError(f"Unsupported framework: {framework}")
+        candidates = [r for r in index_file(str(f.resolve())).routes
+                      if r.method in STATE_CHANGING and ("cookies" in r.source or "session" in r.source)]
+    if not candidates:
+        return Probe("not_applicable", "No cookie-authenticated state-changing route found to probe; CSRF impact unverified.")
+    user = (policy.get("users") or ["alice"])[0]
+    for rt in candidates:
+        r = c.request(rt.method, _fill_path(rt, policy), params=_base_params(rt, policy),
+                      headers={"Origin": EVIL_ORIGIN}, cookies={policy.get("session_cookie", "session"): user})
+        if 200 <= r.status < 300:
+            return Probe("evidence", f"{rt.anchor}: cross-origin request with session cookie and no CSRF token succeeded ({r.status}).")
+    return Probe("blocked", "State-changing cookie request without CSRF token was rejected.")
 
-    validated: List[SecurityFinding] = []
+
+def _probe_missing_auth(c: _Client, route: Optional[RouteInfo], policy: dict, _f: Path) -> Probe:
+    if route is None or route.anchor not in policy.get("protected_routes", []):
+        return Probe("not_applicable", "Route is not declared protected in the dataset policy; cannot judge whether authentication is required.")
+    r = c.request(route.method, _fill_path(route, policy), params=_base_params(route, policy))
+    if 200 <= r.status < 300:
+        return Probe("evidence", f"{route.anchor}: request without any identity succeeded ({r.status}).")
+    return Probe("blocked", f"{route.anchor}: unauthenticated request rejected ({r.status}).")
+
+
+def _probe_idor(c: _Client, route: Optional[RouteInfo], policy: dict, _f: Path) -> Probe:
+    spec = policy.get("owned_resources", {}).get(route.anchor) if route is not None else None
+    if spec is None:
+        return Probe("not_applicable", "No ownership policy declared for this route; cannot judge authorisation.")
+    owners = list(spec["owners"].items())
+    (user_a, _), (_, res_b) = owners[0], owners[1]
+    path = _fill_path(route, policy, {spec["param"]: res_b})
+    r = c.request(route.method, path, params=_base_params(route, policy),
+                  headers={policy.get("identity_header", "X-User"): user_a})
+    if 200 <= r.status < 300:
+        return Probe("evidence", f"{route.anchor}: '{user_a}' read another user's resource {res_b} ({r.status}).")
+    return Probe("blocked", f"{route.anchor}: cross-user access rejected ({r.status}).")
+
+
+def _probe_static_only(*_a) -> Probe:
+    return Probe("not_applicable", "Static-only evidence (literal value in source); no dynamic probe exists. Requires human review.")
+
+
+PROBES = {
+    "CWE-89": _probe_sqli,
+    "CWE-22": _probe_path_traversal,
+    "CWE-644": _probe_host,
+    "CWE-942": _probe_cors,
+    "CWE-352": _probe_csrf,
+    "CWE-306": _probe_missing_auth,
+    "CWE-862": _probe_idor,
+    "CWE-798": _probe_static_only,
+}
+
+_STATUS = {
+    "evidence": ValidationStatus.CONFIRMED,
+    "blocked": ValidationStatus.FALSE_POSITIVE,
+    "not_applicable": ValidationStatus.NEEDS_REVIEW,
+}
+
+
+def _run_functional(c: _Client, checks: List[dict]) -> str:
+    if not checks:
+        return "Not Run"
+    for chk in checks:
+        r = c.request(chk["method"], chk["path"], params=chk.get("params"),
+                      headers=chk.get("headers"), cookies=chk.get("cookies"))
+        if r.status != chk.get("expect_status", 200):
+            return "FAIL"
+        if chk.get("expect_contains") and chk["expect_contains"] not in r.text:
+            return "FAIL"
+    return "PASS"
+
+
+def validate_findings(findings: List[SecurityFinding], dataset_dir: Path) -> List[SecurityFinding]:
+    """Validate findings against the dataset's trusted synthetic apps."""
+    dataset_dir = dataset_dir.resolve()
+    manifest = load_manifest(dataset_dir)
+    framework = manifest["framework"]
+    policy = manifest.get("policy", {})
+    apps = {a["file"]: a for a in manifest["apps"]}
+    clients: Dict[str, _Client] = {}
+
+    def client_for(fname: str) -> _Client:
+        if fname not in clients:
+            mod = _load_module(dataset_dir / fname, f"labtarget_{manifest['dataset']}_{Path(fname).stem}")
+            clients[fname] = _Client(mod, framework)
+        return clients[fname]
+
+    out: List[SecurityFinding] = []
     for f in findings:
-        cwe_prefix = f.cwe.split(":")[0].strip()
-        # Check if finding is from benign file -> test against benign/safe behavior
-        if "benign" in Path(f.file).name.lower():
-            updated = f.model_copy(
-                update={
-                    "validation_status": ValidationStatus.FALSE_POSITIVE,
-                    "regression_result": "N/A",
-                    "evidence": f"{f.evidence} | Validator: Benign edge-case verified safe.",
-                }
-            )
-            validated.append(updated)
+        fpath = Path(f.file).resolve()
+        cwe = f.cwe.split(":")[0].strip().upper()
+        if fpath.parent != dataset_dir or fpath.name not in apps:
+            out.append(f.model_copy(update={"validation_status": ValidationStatus.NEEDS_REVIEW,
+                                            "evidence": f"{f.evidence} | Validator: not a trusted lab target; not executed."}))
             continue
-
-        status, detail, reg = probe_fn(cwe_prefix, vuln_client, patched_client)
-        updated = f.model_copy(
-            update={
-                "validation_status": status,
-                "regression_result": reg,
-                "evidence": f"{f.evidence} | Validator: {detail}",
-            }
-        )
-        validated.append(updated)
-
-    return validated
+        anchor = anchor_for(fpath, f.line)
+        route = route_by_anchor(fpath, anchor)
+        probe_fn = PROBES.get(cwe)
+        if probe_fn is None:
+            out.append(f.model_copy(update={"anchor": anchor, "validation_status": ValidationStatus.NEEDS_REVIEW,
+                                            "evidence": f"{f.evidence} | Validator: no probe for {cwe}."}))
+            continue
+        res = probe_fn(client_for(fpath.name), route, policy, fpath)
+        update: Dict[str, Any] = {
+            "anchor": anchor,
+            "validation_status": _STATUS[res.outcome],
+            "security_test_result": res.detail,
+            "evidence": f"{f.evidence} | Validator: {res.detail}",
+        }
+        patched = apps[fpath.name].get("patched")
+        if res.outcome == "evidence" and patched:
+            ppath = dataset_dir / patched
+            proute = route_by_anchor(ppath, anchor) if route is not None else None
+            if route is not None and proute is None:
+                update["fix_validation"] = "Not Run (route missing in patched version)"
+            else:
+                pres = probe_fn(client_for(patched), proute, policy, ppath)
+                update["fix_validation"] = ("PASS: " if pres.outcome == "blocked" else "FAIL: ") + pres.detail
+                checks = [c for c in manifest.get("functional_checks", []) if c["anchor"] == anchor]
+                update["regression_result"] = _run_functional(client_for(patched), checks)
+        out.append(f.model_copy(update=update))
+    return out

@@ -24,10 +24,8 @@ def main() -> None:
     p_web = sub.add_parser("analyze-web", help="Run Semgrep static analysis on a target")
     p_web.add_argument("target", type=Path)
 
-    p_val = sub.add_parser("validate-web", help="Analyze and validate vuln vs patched web app")
-    p_val.add_argument("vuln_file", type=Path)
-    p_val.add_argument("patched_file", type=Path)
-    p_val.add_argument("--framework", choices=["fastapi", "flask"], default="fastapi")
+    p_val = sub.add_parser("validate-web", help="Semgrep + route-driven validation of a trusted lab dataset")
+    p_val.add_argument("dataset_dir", type=Path, help="e.g. targets/dev_fastapi (must contain manifest.json)")
 
     p_elf = sub.add_parser("analyze-elf", help="Read-only ELF static analysis")
     p_elf.add_argument("elf_file", type=Path)
@@ -35,7 +33,7 @@ def main() -> None:
     p_asan = sub.add_parser("run-asan-lab", help="Run ASan memory safety lab case")
     p_asan.add_argument("c_file", type=Path)
 
-    sub.add_parser("run-experiment", help="Run 3-arm controlled experiment on dev and holdout sets")
+    sub.add_parser("run-experiment", help="Run the 5-arm comparison on both development datasets")
     sub.add_parser("verify-federation", help="Verify CyberShield Secret Sharing & run federation experiment")
 
     args = parser.parse_args()
@@ -45,8 +43,8 @@ def main() -> None:
         print(json.dumps([f.model_dump() for f in findings], indent=2, ensure_ascii=False))
 
     elif args.command == "validate-web":
-        findings = run_semgrep(args.vuln_file, LAB_ROOT / "rules" / "python_web_security.yaml", LAB_ROOT)
-        validated = validate_findings(findings, args.vuln_file, args.patched_file, framework=args.framework)
+        findings = run_semgrep(args.dataset_dir, LAB_ROOT / "rules" / "python_web_security.yaml", LAB_ROOT)
+        validated = validate_findings(findings, args.dataset_dir)
         print(json.dumps([f.model_dump() for f in validated], indent=2, ensure_ascii=False))
 
     elif args.command == "analyze-elf":
@@ -59,8 +57,7 @@ def main() -> None:
 
     elif args.command == "run-experiment":
         res = run_controlled_experiment(LAB_ROOT)
-        serializable = {k: [m.model_dump() for m in v] for k, v in res.items()}
-        print(json.dumps(serializable, indent=2, ensure_ascii=False))
+        print(json.dumps(res, indent=2, ensure_ascii=False))
 
     elif args.command == "verify-federation":
         res = run_federation_experiment()

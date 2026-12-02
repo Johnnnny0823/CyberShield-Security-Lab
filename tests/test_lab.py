@@ -19,25 +19,79 @@ def test_execution_layer_blocks_path_traversal():
         validate_scan_target(outside, LAB_ROOT)
 
 
-def test_execution_layer_blocks_external_llm_url():
+@pytest.mark.parametrize("url", [
+    "https://api.openai.com/v1",
+    "http://localhost.evil.example:11434",   # passed the old startswith() check
+    "http://127.0.0.1.evil.example",         # passed the old startswith() check
+    "http://127.0.0.1@evil.example",         # userinfo trick
+    "https://localhost:11434",
+])
+def test_execution_layer_blocks_external_llm_url(url):
     with pytest.raises(ValueError, match="external LLM URLs are forbidden"):
         run_llm_analysis(
-            LAB_ROOT / "targets" / "dev_set" / "vuln_fastapi_app.py",
+            LAB_ROOT / "targets" / "dev_fastapi" / "vuln_fastapi_app.py",
             LAB_ROOT,
-            local_ollama_url="https://api.openai.com/v1",
+            local_ollama_url=url,
         )
 
 
+DEV_FASTAPI = LAB_ROOT / "targets" / "dev_fastapi"
+
+
+def _finding(file: Path, line: int, cwe: str) -> SecurityFinding:
+    return SecurityFinding(
+        finding_id="T-1", rule_id="test", title="t", cwe=cwe, severity="WARNING",
+        file=str(file), line=line, evidence="", security_preconditions="",
+        remediation="", limitations="",
+    )
+
+
+def _line_of(file: Path, needle: str) -> int:
+    for i, line in enumerate(file.read_text(encoding="utf-8").splitlines(), start=1):
+        if needle in line:
+            return i
+    raise AssertionError(needle)
+
+
 def test_web_validator_confirms_vulns_and_regression():
-    vuln_file = LAB_ROOT / "targets" / "dev_set" / "vuln_fastapi_app.py"
-    patched_file = LAB_ROOT / "targets" / "dev_set" / "patched_fastapi_app.py"
+    vuln_file = DEV_FASTAPI / "vuln_fastapi_app.py"
     raw = run_llm_analysis(vuln_file, LAB_ROOT)
     assert all(f.validation_status != ValidationStatus.CONFIRMED for f in raw)
 
-    validated = validate_findings(raw, vuln_file, patched_file, framework="fastapi")
-    confirmed_cwes = {f.cwe.split(":")[0] for f in validated if f.validation_status == ValidationStatus.CONFIRMED}
-    assert {"CWE-306", "CWE-862", "CWE-89", "CWE-352", "CWE-942", "CWE-644", "CWE-22", "CWE-798"}.issubset(confirmed_cwes)
-    assert all(f.regression_result == "PASS" for f in validated if f.validation_status == ValidationStatus.CONFIRMED)
+    validated = validate_findings(raw, DEV_FASTAPI)
+    by_cwe = {f.cwe.split(":")[0]: f for f in validated}
+    for cwe in ("CWE-306", "CWE-862", "CWE-89", "CWE-352", "CWE-942", "CWE-644", "CWE-22"):
+        assert by_cwe[cwe].validation_status == ValidationStatus.CONFIRMED, cwe
+        assert by_cwe[cwe].fix_validation.startswith("PASS"), cwe
+        assert by_cwe[cwe].regression_result == "PASS", cwe
+    # A hardcoded secret has no dynamic probe: it must never be auto-confirmed.
+    assert by_cwe["CWE-798"].validation_status == ValidationStatus.NEEDS_REVIEW
+
+
+def test_validator_probes_the_finding_location_not_a_fixed_endpoint():
+    patched = DEV_FASTAPI / "patched_fastapi_app.py"
+    line = _line_of(patched, "rows = DB_CONN.execute(")
+    [res] = validate_findings([_finding(patched, line, "CWE-89")], DEV_FASTAPI)
+    assert res.anchor == "GET /api/users/search"
+    assert res.validation_status == ValidationStatus.FALSE_POSITIVE
+
+
+def test_validator_does_not_decide_by_filename():
+    # benign_edge_cases.py is probed like any other app; a CWE-306 claim on a route
+    # with no declared policy stays Needs Review instead of being dismissed by name.
+    benign = DEV_FASTAPI / "benign_edge_cases.py"
+    line = _line_of(benign, "def admin_ping")
+    [res] = validate_findings([_finding(benign, line, "CWE-306")], DEV_FASTAPI)
+    assert res.validation_status == ValidationStatus.NEEDS_REVIEW
+
+
+def test_validator_refuses_untrusted_locations():
+    with pytest.raises(ValueError):
+        validate_findings([], LAB_ROOT / "labs")
+    outside = LAB_ROOT / "cli.py"
+    [res] = validate_findings([_finding(outside, 1, "CWE-89")], DEV_FASTAPI)
+    assert res.validation_status == ValidationStatus.NEEDS_REVIEW
+    assert "not executed" in res.evidence
 
 
 def test_elf_analyzer_unhardened_vs_hardened():

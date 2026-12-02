@@ -32,6 +32,8 @@ class SecurityFinding(BaseModel):
     security_test_result: str = "Not Run"
     remediation: str
     regression_result: str = "Not Run"
+    fix_validation: str = "Not Run"
+    anchor: str = ""
     limitations: str
     source_arm: str = "SAST"
 
@@ -50,5 +52,6 @@ class ExperimentMetrics(BaseModel):
     false_positive_rate: float
     remediation_correct_rate: Optional[float] = None
     regression_pass_rate: Optional[float] = None
+    unlabeled_predictions: int = 0
     elapsed_seconds: float
     notes: str = ""

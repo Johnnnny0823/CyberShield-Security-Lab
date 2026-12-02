@@ -14,10 +14,9 @@
   - 明文總和 `[6, 3, 1, 9]` == 重建總和 `[6, 3, 1, 9]`（`exact_match: true`）。
   - 通訊成本：Secret Sharing 傳送 `493 bytes` vs 明文 `36 bytes`（`13.69×`）。
   - 邊界防護：`replay_blocked=true`、`out_of_range_blocked=true`、`dropout_fails_closed=true`。
-- **三組協同偵測對照實驗（12 個時間窗，合成資料）**：
-  - **Arm A（單一企業獨立偵測）**：`Precision=1.0`, `Recall=0.2`, `F1=0.3333`, `FPR=0.0`。
-  - **Arm B（明文集中聚合基準）**：`Precision=1.0`, `Recall=1.0`, `F1=1.0`, `FPR=0.0`。
-  - **Arm C（Additive Secret Sharing）**：`Precision=1.0`, `Recall=1.0`, `F1=1.0`, `FPR=0.0`，12/12 時間窗與 Arm B 完全一致（`arm_b_equals_arm_c=true`）。
+- **12 個時間窗的玩具資料（僅作正確性檢查）**：秘密分享重建總和 12/12 與明文一致。
+  - ~~v1 宣稱「單一企業 Recall=0.2、協同 Recall=1.0」~~ 已撤回（2026-12-03）：v1 把企業 1 的門檻寫死為 `>=3`；改成 `>=2` 時，企業 1 單獨就能 Recall=1.0、FPR=0。門檻掃描結果保留在 `results/federation_experiment.json` 的 `toy_12_windows`。
+- **門檻調校後的合成偵測研究**（`run_detection_study`）：Poisson 背景（λ=1）＋活動期間每家企業額外 Poisson(r)；門檻在種子 0–9 上調，只在種子 100–109 上評估一次。r=0.5/1/2/4 時，單一企業平均 F1 為 0.426/0.490/0.635/0.826，明文合併為 0.465/0.567/0.822/0.973；秘密分享總和與明文完全相同。這只說明「各企業訊號中等時合併有幫助」這個統計性質，不代表真實跨企業環境的效果。原專案 `backend/experiments/h6_federated_detection.py` 已有類似的 Poisson 模擬。
 
 ## 3. 誠實信任假設與限制
 

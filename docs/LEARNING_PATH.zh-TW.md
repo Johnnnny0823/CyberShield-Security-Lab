@@ -8,7 +8,7 @@
 
 ### 1. HTTP、Host Header 與 DNS
 - **解決什麼問題 / 漏洞成因**：HTTP 是無狀態應用層協定，伺服器常依 `Host` Header 判斷虛擬主機或組合重設密碼連結；若未驗證 `Host`，攻擊者可注入惡意網域（Host Header Injection, CWE-644）。DNS 則將網域名稱解析為 IP，釣魚攻擊常利用拼寫仿冒（Typosquatting）或 IDN 同形字欺騙使用者。
-- **正常 vs 不安全**：不安全程式直接寫 `f"http://{request.headers['host']}/reset"`；安全程式會比對 `ALLOWED_HOSTS` 白名單並使用固定 `CANONICAL_BASE_URL`（見 `targets/dev_set/patched_fastapi_app.py`）。
+- **正常 vs 不安全**：不安全程式直接寫 `f"http://{request.headers['host']}/reset"`；安全程式會比對 `ALLOWED_HOSTS` 白名單並使用固定 `CANONICAL_BASE_URL`（見 `targets/dev_fastapi/patched_fastapi_app.py`）。
 - **費曼解釋**：就像寄掛號信時，收信人直接把信封上的「回郵地址」當成公司官方地址；如果別人偷改回郵地址，回信就會寄到錯的地方。
 - **主動回想**：為什麼 `TrustedHostMiddleware` 或反向代理（Nginx）沒設好時，後端 `request.host` 仍可能被偽造？教授若問「Host Injection 如何影響 Password Reset？」，你怎麼回答？
 
@@ -42,7 +42,7 @@
 - **主動回想**：為什麼我們在 `oob_write.c` 用 `-O1` 編譯時 ASan 沒抓到錯誤，改成 `-O0` 才抓到？（提示：Dead Store Elimination！）
 
 ### 6. SAST、動態分析、AddressSanitizer 與逆向工程基礎
-- **SAST（Semgrep）**：不執行程式，透過 AST/語法樣式比對找潛在問題；優點是快、可掃未編譯片段，缺點是無法驗證執行期前置條件，易產生誤報或因語法變異漏報（如我們實驗中 Semgrep 對 `holdout_set` 召回率 `0.5714`）。
+- **SAST（Semgrep）**：不執行程式，透過 AST/語法樣式比對找潛在問題；優點是快、可掃未編譯片段，缺點是無法驗證執行期前置條件，易產生誤報或因語法變異漏報（如我們實驗中 Semgrep 在 `dev_flask` 開發集的召回率 `0.5714`）。
 - **Sanitizer（ASan / UBSan）**：編譯期插樁（Instrumentation），在記憶體配置周圍加上 Redzone 與 Shadow Memory，一旦發生越界或 UAF 立即中止並輸出精確堆疊位置。
 - **主動回想**：為什麼 `SAST + 獨立證據驗證（Arm C）` 比單獨使用 SAST 或 LLM 更能降低誤報？
 
@@ -73,4 +73,4 @@
   - $\text{Recall} = \frac{TP}{TP+FN}$（真的問題抓到了多少）
   - $\text{FPR} = \frac{FP}{FP+TN}$（正常程式被誤報的比例）
 - **Threat Modeling（威脅建模）**：先定義資產、信任邊界（Trust Boundary）、攻擊者能力（如 Honest-but-curious vs Malicious），再決定控制措施。
-- **主動回想**：為什麼在 `holdout_set` 上，我們把同一個檔案內的「安全路由」與「漏洞路由」使用 `(file, cwe)` 計分會導致 `FPR = 1.0`？這教會我們設計 Benchmark 時要注意什麼？
+- **主動回想**：為什麼 v1 在舊 `holdout_set`（現改名 `dev_flask`）上用 `(file, cwe)` 計分會導致 `FPR = 1.0`？為什麼它其實也不算保留集（提示：誰寫了它、何時寫的）？這教會我們設計 Benchmark 時要注意什麼？
