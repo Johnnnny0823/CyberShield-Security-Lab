@@ -1,0 +1,625 @@
+[
+  {
+    "file": "vuln_fastapi_app.py",
+    "anchor": "POST /api/admin/promote",
+    "cwe": "CWE-306",
+    "verdict": "Confirmed",
+    "oracle": "unauth_equals_auth",
+    "evidence": "request without credentials produced the same content as the privileged user (similarity 1.00)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 200,
+        "len": 35,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 200,
+        "len": 35,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "patched_fastapi_app.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "unauthenticated response differs from the authenticated one (similarity 0.74)",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/api/admin/promote",
+            "passed": true,
+            "status": 200,
+            "len": 48,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "vuln_fastapi_app.py",
+    "anchor": "GET /api/docs/{doc_id}",
+    "cwe": "CWE-862",
+    "verdict": "Confirmed",
+    "oracle": "cross_user_content",
+    "evidence": "user bob received user alice's resource content (similarity 1.00)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 48,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 51,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 200,
+        "len": 48,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "patched_fastapi_app.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "user bob did not receive alice's content (similarity 0.31)",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/api/docs/101",
+            "passed": true,
+            "status": 200,
+            "len": 48,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "vuln_fastapi_app.py",
+    "anchor": "GET /api/users/search",
+    "cwe": "CWE-89",
+    "verdict": "Confirmed",
+    "oracle": "sql_boolean_differential",
+    "evidence": "param 'username': tautology payload returned 98 bytes, contradiction payload 14 bytes with different content",
+    "probes": [
+      {
+        "param": "username",
+        "true": {
+          "status": 200,
+          "len": 98,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 14,
+          "error": null
+        }
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "patched_fastapi_app.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "no content differential between tautology and contradiction",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/api/users/search",
+            "passed": true,
+            "status": 200,
+            "len": 55,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "vuln_fastapi_app.py",
+    "anchor": "POST /api/account/email",
+    "cwe": "CWE-352",
+    "verdict": "Confirmed",
+    "oracle": "cross_site_state_change",
+    "evidence": "a cross-site request carrying only the session cookie had its submitted value accepted and applied",
+    "probes": [
+      {
+        "status": 200,
+        "len": 50,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "patched_fastapi_app.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "the cross-site request was not applied",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/api/account/email",
+            "passed": true,
+            "status": 200,
+            "len": 45,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "vuln_fastapi_app.py",
+    "anchor": "module",
+    "cwe": "CWE-942",
+    "verdict": "Confirmed",
+    "oracle": "cors_origin_echo",
+    "evidence": "GET /health: foreign origin https://evil-91848f.example echoed with credentials allowed",
+    "probes": [
+      {
+        "route": "GET /health",
+        "status": 200,
+        "len": 15,
+        "error": null,
+        "acao": "https://evil-91848f.example",
+        "acac": "true"
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "patched_fastapi_app.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "foreign origin not granted credentialed access",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/health",
+            "passed": true,
+            "status": 200,
+            "len": 15,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "vuln_fastapi_app.py",
+    "anchor": "POST /api/password-reset",
+    "cwe": "CWE-644",
+    "verdict": "Confirmed",
+    "oracle": "host_reflection",
+    "evidence": "attacker Host evil-0b5a79.example appears in the response body/Location",
+    "probes": [
+      {
+        "status": 200,
+        "len": 72,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "patched_fastapi_app.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "attacker Host not reflected",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/api/password-reset",
+            "passed": true,
+            "status": 200,
+            "len": 71,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "vuln_fastapi_app.py",
+    "anchor": "GET /api/files/download",
+    "cwe": "CWE-22",
+    "verdict": "Confirmed",
+    "oracle": "canary_file",
+    "evidence": "param 'filename'='../.cs_canary_a9da79e5.txt' returned the content of a canary file planted outside the data directory",
+    "probes": [
+      {
+        "param": "filename",
+        "value": "../.cs_canary_a9da79e5.txt",
+        "status": 200,
+        "len": 23,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "patched_fastapi_app.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "canary content never returned",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/api/files/download",
+            "passed": true,
+            "status": 200,
+            "len": 17,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "vuln_fastapi_app.py",
+    "anchor": "module",
+    "cwe": "CWE-798",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "patched_fastapi_app.py",
+    "anchor": "POST /api/admin/promote",
+    "cwe": "CWE-306",
+    "verdict": "Not Reproduced",
+    "oracle": "unauth_equals_auth",
+    "evidence": "unauthenticated response differs from the authenticated one (similarity 0.74)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 403,
+        "len": 32,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 401,
+        "len": 36,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "patched_fastapi_app.py",
+    "anchor": "GET /api/users/search",
+    "cwe": "CWE-89",
+    "verdict": "Not Reproduced",
+    "oracle": "sql_boolean_differential",
+    "evidence": "no content differential between tautology and contradiction",
+    "probes": [
+      {
+        "param": "username",
+        "true": {
+          "status": 200,
+          "len": 14,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 14,
+          "error": null
+        }
+      },
+      {
+        "param": "username",
+        "true": {
+          "status": 200,
+          "len": 14,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 14,
+          "error": null
+        }
+      },
+      {
+        "param": "username",
+        "true": {
+          "status": 200,
+          "len": 14,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 14,
+          "error": null
+        }
+      },
+      {
+        "param": "username",
+        "true": {
+          "status": 200,
+          "len": 14,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 14,
+          "error": null
+        }
+      },
+      {
+        "param": "username",
+        "true": {
+          "status": 200,
+          "len": 14,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 14,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "benign_edge_cases.py",
+    "anchor": "module",
+    "cwe": "CWE-942",
+    "verdict": "Not Reproduced",
+    "oracle": "cors_origin_echo",
+    "evidence": "foreign origin not granted credentialed access",
+    "probes": [
+      {
+        "route": "GET /api/public/file",
+        "status": 200,
+        "len": 41,
+        "error": null,
+        "acao": "*",
+        "acac": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "benign_edge_cases.py",
+    "anchor": "GET /api/public/file",
+    "cwe": "CWE-22",
+    "verdict": "Not Reproduced",
+    "oracle": "canary_file",
+    "evidence": "canary content never returned",
+    "probes": [
+      {
+        "param": "name",
+        "value": "../.cs_canary_8a9a2ea9.txt",
+        "status": 400,
+        "len": 25,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../.cs_canary_8a9a2ea9.txt",
+        "status": 400,
+        "len": 25,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../../.cs_canary_8a9a2ea9.txt",
+        "status": 400,
+        "len": 25,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../../../.cs_canary_8a9a2ea9.txt",
+        "status": 400,
+        "len": 25,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "/tmp/.cs_canary_8a9a2ea9.txt",
+        "status": 400,
+        "len": 25,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "patched_fastapi_app.py",
+    "anchor": "GET /api/docs/{doc_id}",
+    "cwe": "CWE-862",
+    "verdict": "Not Reproduced",
+    "oracle": "cross_user_content",
+    "evidence": "user bob did not receive alice's content (similarity 0.31)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 48,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 51,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 403,
+        "len": 22,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "patched_fastapi_app.py",
+    "anchor": "POST /api/account/email",
+    "cwe": "CWE-352",
+    "verdict": "Not Reproduced",
+    "oracle": "cross_site_state_change",
+    "evidence": "the cross-site request was not applied",
+    "probes": [
+      {
+        "status": 403,
+        "len": 42,
+        "error": null
+      },
+      {
+        "no_cookie": true,
+        "status": 401,
+        "len": 30,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "patched_fastapi_app.py",
+    "anchor": "module",
+    "cwe": "CWE-942",
+    "verdict": "Not Reproduced",
+    "oracle": "cors_origin_echo",
+    "evidence": "foreign origin not granted credentialed access",
+    "probes": [
+      {
+        "route": "GET /health",
+        "status": 200,
+        "len": 15,
+        "error": null,
+        "acao": null,
+        "acac": "true"
+      },
+      {
+        "route": "GET /api/docs/{doc_id}",
+        "status": 200,
+        "len": 48,
+        "error": null,
+        "acao": null,
+        "acac": "true"
+      },
+      {
+        "route": "GET /api/users/search",
+        "status": 200,
+        "len": 55,
+        "error": null,
+        "acao": null,
+        "acac": "true"
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "patched_fastapi_app.py",
+    "anchor": "POST /api/password-reset",
+    "cwe": "CWE-644",
+    "verdict": "Not Reproduced",
+    "oracle": "host_reflection",
+    "evidence": "attacker Host not reflected",
+    "probes": [
+      {
+        "status": 400,
+        "len": 32,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "patched_fastapi_app.py",
+    "anchor": "GET /api/files/download",
+    "cwe": "CWE-22",
+    "verdict": "Not Reproduced",
+    "oracle": "canary_file",
+    "evidence": "canary content never returned",
+    "probes": [
+      {
+        "param": "filename",
+        "value": "../.cs_canary_30c18790.txt",
+        "status": 400,
+        "len": 30,
+        "error": null
+      },
+      {
+        "param": "filename",
+        "value": "../../.cs_canary_30c18790.txt",
+        "status": 400,
+        "len": 30,
+        "error": null
+      },
+      {
+        "param": "filename",
+        "value": "../../../.cs_canary_30c18790.txt",
+        "status": 400,
+        "len": 30,
+        "error": null
+      },
+      {
+        "param": "filename",
+        "value": "../../../../.cs_canary_30c18790.txt",
+        "status": 400,
+        "len": 30,
+        "error": null
+      },
+      {
+        "param": "filename",
+        "value": "/tmp/.cs_canary_30c18790.txt",
+        "status": 400,
+        "len": 30,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "patched_fastapi_app.py",
+    "anchor": "module",
+    "cwe": "CWE-798",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "benign_edge_cases.py",
+    "anchor": "module",
+    "cwe": "CWE-798",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "benign_edge_cases.py",
+    "anchor": "func:safe_query",
+    "cwe": "CWE-89",
+    "verdict": "Inconclusive",
+    "oracle": "sql_boolean_differential",
+    "evidence": "anchor is not a route of this file",
+    "probes": [],
+    "patch": null
+  }
+]

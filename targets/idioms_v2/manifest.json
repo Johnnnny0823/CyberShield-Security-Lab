@@ -1,0 +1,37 @@
+{
+  "dataset": "idioms_v2",
+  "trusted_synthetic": true,
+  "_note": "Self-authored development corpus. Apps run only inside the sandbox container. The policy is the intended security behaviour (who may do what), not the vulnerability labels. fa_access.py and fa_access_safe.py are a vulnerable/patched pair; the other files mix vulnerable and safe routes.",
+  "apps": [
+    {"file": "fa_injection.py", "framework": "fastapi"},
+    {"file": "fl_injection.py", "framework": "flask"},
+    {"file": "fa_access.py", "framework": "fastapi", "patched": "fa_access_safe.py"},
+    {"file": "fa_access_safe.py", "framework": "fastapi"},
+    {"file": "fl_access.py", "framework": "flask"}
+  ],
+  "policy": {
+    "identity_header": "X-User",
+    "session_cookie": "session_user",
+    "users": ["alice", "bob"],
+    "privileged_user": "alice",
+    "trusted_origin": "https://app.example.test",
+    "protected_routes": ["POST /acc/admin/maintenance", "POST /fla/admin/lock", "POST /fla/admin/unlock"],
+    "owned_resources": {
+      "GET /acc/invoices/{invoice_id}": {"param": "invoice_id", "owners": {"alice": "7", "bob": "8"}},
+      "GET /fla/tickets/{tid}": {"param": "tid", "owners": {"alice": "31", "bob": "32"}},
+      "GET /fla/mytickets/{tid}": {"param": "tid", "owners": {"alice": "31", "bob": "32"}}
+    },
+    "param_samples": {
+      "term": "pen", "q": "pen", "order": "name", "item_id": "1", "name": "hello.txt", "rel": "hello.txt",
+      "msg": "hi", "email": "alice@example.test", "title": "hello", "f": "doc.txt", "new_email": "alice@example.test",
+      "username": "carol", "password": "pw-sample", "theme": "dark", "lang": "en"
+    }
+  },
+  "functional_checks": [
+    {"file": "fa_injection.py", "anchor": "GET /inj/sql/params", "method": "GET", "path": "/inj/sql/params", "params": {"term": "pen"}, "expect_contains": "pen"},
+    {"file": "fa_access_safe.py", "anchor": "GET /acc/invoices/{invoice_id}", "method": "GET", "path": "/acc/invoices/7", "headers": {"X-User": "alice"}, "expect_contains": "alice"},
+    {"file": "fa_access_safe.py", "anchor": "POST /acc/admin/maintenance", "method": "POST", "path": "/acc/admin/maintenance", "headers": {"X-User": "alice"}, "expect_contains": "true"},
+    {"file": "fa_access_safe.py", "anchor": "POST /acc/profile/email", "method": "POST", "path": "/acc/profile/email", "params": {"new_email": "a2@example.test"}, "headers": {"X-CSRF-Token": "t1"}, "cookies": {"session_user": "alice", "csrf": "t1"}, "expect_contains": "a2@example.test"},
+    {"file": "fa_access_safe.py", "anchor": "module", "method": "GET", "path": "/acc/invoices/7", "headers": {"X-User": "alice", "Origin": "https://app.example.test"}, "expect_contains": "alice"}
+  ]
+}

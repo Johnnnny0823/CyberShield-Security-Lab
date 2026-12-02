@@ -88,3 +88,21 @@ def test_sandbox_runs_target_out_of_process_and_isolated():
     assert '"rootfs":"readonly"' in r["text"].replace(" ", "")
     assert '"uid":65534' in r["text"].replace(" ", "")
     assert "probe_app" not in sys.modules
+
+
+@needs_docker
+def test_validator_v2_dev_fastapi_content_oracles():
+    """Dev regression: every dynamically testable vuln confirmed, no safe case confirmed."""
+    import json
+    from src.validator.v2.validator import CONFIRMED, STATIC_ONLY, ValidatorV2
+
+    ds = LAB_ROOT / "targets" / "dev_fastapi"
+    cases = json.loads((ds / "ground_truth.json").read_text(encoding="utf-8"))["cases"]
+    cases = [c for c in cases if not c["anchor"].startswith("func:")]
+    verdicts = ValidatorV2(ds).validate(cases)
+    for c, v in zip(cases, verdicts):
+        if c["is_vulnerable"] and c["cwe"] not in STATIC_ONLY:
+            assert v.verdict == CONFIRMED, (c, v.evidence)
+            assert v.patch and v.patch["verdict"] == "Fix Validated", (c, v.patch)
+        if not c["is_vulnerable"]:
+            assert v.verdict != CONFIRMED, (c, v.evidence)

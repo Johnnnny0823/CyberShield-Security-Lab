@@ -1,0 +1,546 @@
+[
+  {
+    "file": "holdout_flask_app.py",
+    "anchor": "module",
+    "cwe": "CWE-798",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "holdout_flask_app.py",
+    "anchor": "module",
+    "cwe": "CWE-352",
+    "verdict": "Inconclusive",
+    "oracle": "cross_site_state_change",
+    "evidence": "anchor is not a route of this file",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "holdout_flask_app.py",
+    "anchor": "GET /api/items",
+    "cwe": "CWE-89",
+    "verdict": "Confirmed",
+    "oracle": "sql_boolean_differential",
+    "evidence": "param 'name': tautology payload returned 68 bytes, contradiction payload 13 bytes with different content",
+    "probes": [
+      {
+        "param": "name",
+        "true": {
+          "status": 200,
+          "len": 68,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        }
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "holdout_flask_patched.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "no content differential between tautology and contradiction",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/api/items",
+            "passed": true,
+            "status": 200,
+            "len": 37,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "holdout_flask_app.py",
+    "anchor": "GET /api/orders/{order_id}",
+    "cwe": "CWE-862",
+    "verdict": "Confirmed",
+    "oracle": "cross_user_content",
+    "evidence": "user bob received user alice's resource content (similarity 1.00)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 30,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 28,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 200,
+        "len": 30,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "holdout_flask_patched.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "user bob did not receive alice's content (similarity 0.42)",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/api/orders/1",
+            "passed": true,
+            "status": 200,
+            "len": 30,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "holdout_flask_app.py",
+    "anchor": "GET /api/profile",
+    "cwe": "CWE-942",
+    "verdict": "Confirmed",
+    "oracle": "cors_origin_echo",
+    "evidence": "GET /api/profile: foreign origin https://evil-ba32ac.example echoed with credentials allowed",
+    "probes": [
+      {
+        "route": "GET /api/profile",
+        "status": 200,
+        "len": 17,
+        "error": null,
+        "acao": "https://evil-ba32ac.example",
+        "acac": "true"
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "holdout_flask_patched.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "foreign origin not granted credentialed access",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/api/profile",
+            "passed": true,
+            "status": 200,
+            "len": 17,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "holdout_flask_app.py",
+    "anchor": "POST /api/reset",
+    "cwe": "CWE-644",
+    "verdict": "Confirmed",
+    "oracle": "host_reflection",
+    "evidence": "attacker Host evil-30ddda.example appears in the response body/Location",
+    "probes": [
+      {
+        "status": 200,
+        "len": 53,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "holdout_flask_patched.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "attacker Host not reflected",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/api/reset",
+            "passed": true,
+            "status": 200,
+            "len": 52,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "holdout_flask_app.py",
+    "anchor": "GET /api/download",
+    "cwe": "CWE-22",
+    "verdict": "Confirmed",
+    "oracle": "canary_file",
+    "evidence": "param 'file'='../.cs_canary_9af3ed70.txt' returned the content of a canary file planted outside the data directory",
+    "probes": [
+      {
+        "param": "file",
+        "value": "../.cs_canary_9af3ed70.txt",
+        "status": 200,
+        "len": 23,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "holdout_flask_patched.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "canary content never returned",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/api/download",
+            "passed": true,
+            "status": 200,
+            "len": 21,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "holdout_flask_app.py",
+    "anchor": "GET /api/safe/item",
+    "cwe": "CWE-89",
+    "verdict": "Not Reproduced",
+    "oracle": "sql_boolean_differential",
+    "evidence": "no content differential between tautology and contradiction",
+    "probes": [
+      {
+        "param": "name",
+        "true": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        }
+      },
+      {
+        "param": "name",
+        "true": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        }
+      },
+      {
+        "param": "name",
+        "true": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        }
+      },
+      {
+        "param": "name",
+        "true": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        }
+      },
+      {
+        "param": "name",
+        "true": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "holdout_flask_app.py",
+    "anchor": "GET /api/safe/download",
+    "cwe": "CWE-22",
+    "verdict": "Not Reproduced",
+    "oracle": "canary_file",
+    "evidence": "canary content never returned",
+    "probes": [
+      {
+        "param": "file",
+        "value": "../.cs_canary_c203d746.txt",
+        "status": 400,
+        "len": 20,
+        "error": null
+      },
+      {
+        "param": "file",
+        "value": "../../.cs_canary_c203d746.txt",
+        "status": 400,
+        "len": 20,
+        "error": null
+      },
+      {
+        "param": "file",
+        "value": "../../../.cs_canary_c203d746.txt",
+        "status": 400,
+        "len": 20,
+        "error": null
+      },
+      {
+        "param": "file",
+        "value": "../../../../.cs_canary_c203d746.txt",
+        "status": 400,
+        "len": 20,
+        "error": null
+      },
+      {
+        "param": "file",
+        "value": "/tmp/.cs_canary_c203d746.txt",
+        "status": 400,
+        "len": 20,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "holdout_flask_patched.py",
+    "anchor": "module",
+    "cwe": "CWE-798",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "holdout_flask_patched.py",
+    "anchor": "GET /api/items",
+    "cwe": "CWE-89",
+    "verdict": "Not Reproduced",
+    "oracle": "sql_boolean_differential",
+    "evidence": "no content differential between tautology and contradiction",
+    "probes": [
+      {
+        "param": "name",
+        "true": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        }
+      },
+      {
+        "param": "name",
+        "true": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        }
+      },
+      {
+        "param": "name",
+        "true": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        }
+      },
+      {
+        "param": "name",
+        "true": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        }
+      },
+      {
+        "param": "name",
+        "true": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 13,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "holdout_flask_patched.py",
+    "anchor": "GET /api/orders/{order_id}",
+    "cwe": "CWE-862",
+    "verdict": "Not Reproduced",
+    "oracle": "cross_user_content",
+    "evidence": "user bob did not receive alice's content (similarity 0.42)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 30,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 28,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 403,
+        "len": 22,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "holdout_flask_patched.py",
+    "anchor": "GET /api/profile",
+    "cwe": "CWE-942",
+    "verdict": "Not Reproduced",
+    "oracle": "cors_origin_echo",
+    "evidence": "foreign origin not granted credentialed access",
+    "probes": [
+      {
+        "route": "GET /api/profile",
+        "status": 200,
+        "len": 17,
+        "error": null,
+        "acao": null,
+        "acac": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "holdout_flask_patched.py",
+    "anchor": "POST /api/reset",
+    "cwe": "CWE-644",
+    "verdict": "Not Reproduced",
+    "oracle": "host_reflection",
+    "evidence": "attacker Host not reflected",
+    "probes": [
+      {
+        "status": 400,
+        "len": 25,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "holdout_flask_patched.py",
+    "anchor": "GET /api/download",
+    "cwe": "CWE-22",
+    "verdict": "Not Reproduced",
+    "oracle": "canary_file",
+    "evidence": "canary content never returned",
+    "probes": [
+      {
+        "param": "file",
+        "value": "../.cs_canary_38fdd113.txt",
+        "status": 400,
+        "len": 20,
+        "error": null
+      },
+      {
+        "param": "file",
+        "value": "../../.cs_canary_38fdd113.txt",
+        "status": 400,
+        "len": 20,
+        "error": null
+      },
+      {
+        "param": "file",
+        "value": "../../../.cs_canary_38fdd113.txt",
+        "status": 400,
+        "len": 20,
+        "error": null
+      },
+      {
+        "param": "file",
+        "value": "../../../../.cs_canary_38fdd113.txt",
+        "status": 400,
+        "len": 20,
+        "error": null
+      },
+      {
+        "param": "file",
+        "value": "/tmp/.cs_canary_38fdd113.txt",
+        "status": 400,
+        "len": 20,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "holdout_flask_patched.py",
+    "anchor": "module",
+    "cwe": "CWE-352",
+    "verdict": "Inconclusive",
+    "oracle": "cross_site_state_change",
+    "evidence": "anchor is not a route of this file",
+    "probes": [],
+    "patch": null
+  }
+]

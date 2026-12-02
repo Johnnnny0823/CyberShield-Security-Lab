@@ -58,6 +58,12 @@ def _request(msg):
         r = c.request(msg["method"], msg["path"], **kw)
         text, hdrs, status = r.text, dict(r.headers), r.status_code
     else:
+        # Werkzeug's client overwrites a raw Cookie header with its own jar, so use a fresh
+        # client per request and put cookies in its jar.
+        headers.pop("Cookie", None)
+        c = c.application.test_client()
+        for k, v in cookies.items():
+            c.set_cookie(k, v)
         kw = {"method": msg["method"], "query_string": params, "headers": headers}
         if form is not None:
             kw["data"] = form

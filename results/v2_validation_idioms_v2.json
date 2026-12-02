@@ -1,0 +1,1404 @@
+[
+  {
+    "file": "fa_injection.py",
+    "anchor": "GET /inj/sql/format",
+    "cwe": "CWE-89",
+    "verdict": "Confirmed",
+    "oracle": "sql_boolean_differential",
+    "evidence": "param 'term': tautology payload returned 29 bytes, contradiction payload 2 bytes with different content",
+    "probes": [
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 29,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "GET /inj/sql/percent",
+    "cwe": "CWE-89",
+    "verdict": "Confirmed",
+    "oracle": "sql_boolean_differential",
+    "evidence": "param 'q': tautology payload returned 9 bytes, contradiction payload 2 bytes with different content",
+    "probes": [
+      {
+        "param": "q",
+        "true": {
+          "status": 200,
+          "len": 9,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "GET /inj/sql/params",
+    "cwe": "CWE-89",
+    "verdict": "Not Reproduced",
+    "oracle": "sql_boolean_differential",
+    "evidence": "no content differential between tautology and contradiction",
+    "probes": [
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "GET /inj/sql/sort",
+    "cwe": "CWE-89",
+    "verdict": "Not Reproduced",
+    "oracle": "sql_boolean_differential",
+    "evidence": "no content differential between tautology and contradiction",
+    "probes": [
+      {
+        "param": "order",
+        "true": {
+          "status": 200,
+          "len": 11,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 11,
+          "error": null
+        }
+      },
+      {
+        "param": "order",
+        "true": {
+          "status": 200,
+          "len": 11,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 11,
+          "error": null
+        }
+      },
+      {
+        "param": "order",
+        "true": {
+          "status": 200,
+          "len": 11,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 11,
+          "error": null
+        }
+      },
+      {
+        "param": "order",
+        "true": {
+          "status": 200,
+          "len": 11,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 11,
+          "error": null
+        }
+      },
+      {
+        "param": "order",
+        "true": {
+          "status": 200,
+          "len": 11,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 11,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "GET /inj/sql/int",
+    "cwe": "CWE-89",
+    "verdict": "Inconclusive",
+    "oracle": "sql_boolean_differential",
+    "evidence": "5 payload pair(s) caused server errors; no content differential",
+    "probes": [
+      {
+        "param": "item_id",
+        "true": {
+          "status": 500,
+          "len": 21,
+          "error": null
+        },
+        "false": {
+          "status": 500,
+          "len": 21,
+          "error": null
+        }
+      },
+      {
+        "param": "item_id",
+        "true": {
+          "status": 500,
+          "len": 21,
+          "error": null
+        },
+        "false": {
+          "status": 500,
+          "len": 21,
+          "error": null
+        }
+      },
+      {
+        "param": "item_id",
+        "true": {
+          "status": 500,
+          "len": 21,
+          "error": null
+        },
+        "false": {
+          "status": 500,
+          "len": 21,
+          "error": null
+        }
+      },
+      {
+        "param": "item_id",
+        "true": {
+          "status": 500,
+          "len": 21,
+          "error": null
+        },
+        "false": {
+          "status": 500,
+          "len": 21,
+          "error": null
+        }
+      },
+      {
+        "param": "item_id",
+        "true": {
+          "status": 500,
+          "len": 21,
+          "error": null
+        },
+        "false": {
+          "status": 500,
+          "len": 21,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "GET /inj/file/open",
+    "cwe": "CWE-22",
+    "verdict": "Confirmed",
+    "oracle": "canary_file",
+    "evidence": "param 'name'='../.cs_canary_1354dcdd.txt' returned the content of a canary file planted outside the data directory",
+    "probes": [
+      {
+        "param": "name",
+        "value": "../.cs_canary_1354dcdd.txt",
+        "status": 200,
+        "len": 34,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "GET /inj/file/helper",
+    "cwe": "CWE-22",
+    "verdict": "Confirmed",
+    "oracle": "canary_file",
+    "evidence": "param 'rel'='../.cs_canary_0bc1f52d.txt' returned the content of a canary file planted outside the data directory",
+    "probes": [
+      {
+        "param": "rel",
+        "value": "../.cs_canary_0bc1f52d.txt",
+        "status": 200,
+        "len": 34,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "GET /inj/file/contained",
+    "cwe": "CWE-22",
+    "verdict": "Not Reproduced",
+    "oracle": "canary_file",
+    "evidence": "canary content never returned",
+    "probes": [
+      {
+        "param": "name",
+        "value": "../.cs_canary_8858712f.txt",
+        "status": 400,
+        "len": 21,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../.cs_canary_8858712f.txt",
+        "status": 400,
+        "len": 21,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../../.cs_canary_8858712f.txt",
+        "status": 400,
+        "len": 21,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../../../.cs_canary_8858712f.txt",
+        "status": 400,
+        "len": 21,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "/tmp/.cs_canary_8858712f.txt",
+        "status": 400,
+        "len": 21,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "GET /inj/file/basename",
+    "cwe": "CWE-22",
+    "verdict": "Not Reproduced",
+    "oracle": "canary_file",
+    "evidence": "canary content never returned",
+    "probes": [
+      {
+        "param": "name",
+        "value": "../.cs_canary_4372d5f4.txt",
+        "status": 500,
+        "len": 21,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../.cs_canary_4372d5f4.txt",
+        "status": 500,
+        "len": 21,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../../.cs_canary_4372d5f4.txt",
+        "status": 500,
+        "len": 21,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../../../.cs_canary_4372d5f4.txt",
+        "status": 500,
+        "len": 21,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "/tmp/.cs_canary_4372d5f4.txt",
+        "status": 500,
+        "len": 21,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "GET /inj/xss/echo",
+    "cwe": "CWE-79",
+    "verdict": "Confirmed",
+    "oracle": "unescaped_marker",
+    "evidence": "param 'msg': an HTML tag marker came back unescaped in a text/html; charset=utf-8 response",
+    "probes": [
+      {
+        "param": "msg",
+        "status": 200,
+        "len": 28,
+        "error": null,
+        "content_type": "text/html; charset=utf-8"
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "GET /inj/xss/escaped",
+    "cwe": "CWE-79",
+    "verdict": "Not Reproduced",
+    "oracle": "unescaped_marker",
+    "evidence": "marker was escaped, absent, or not served as HTML",
+    "probes": [
+      {
+        "param": "msg",
+        "status": 200,
+        "len": 44,
+        "error": null,
+        "content_type": "text/html; charset=utf-8"
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "POST /inj/link/reset",
+    "cwe": "CWE-644",
+    "verdict": "Confirmed",
+    "oracle": "host_reflection",
+    "evidence": "attacker Host evil-8dc333.example appears in the response body/Location",
+    "probes": [
+      {
+        "status": 200,
+        "len": 68,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_injection.py",
+    "anchor": "POST /inj/link/canonical",
+    "cwe": "CWE-644",
+    "verdict": "Not Reproduced",
+    "oracle": "host_reflection",
+    "evidence": "attacker Host not reflected",
+    "probes": [
+      {
+        "status": 200,
+        "len": 66,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_injection.py",
+    "anchor": "GET /fl/sql/values",
+    "cwe": "CWE-89",
+    "verdict": "Confirmed",
+    "oracle": "sql_boolean_differential",
+    "evidence": "param 'title': tautology payload returned 10 bytes, contradiction payload 3 bytes with different content",
+    "probes": [
+      {
+        "param": "title",
+        "true": {
+          "status": 200,
+          "len": 10,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_injection.py",
+    "anchor": "GET /fl/sql/named",
+    "cwe": "CWE-89",
+    "verdict": "Not Reproduced",
+    "oracle": "sql_boolean_differential",
+    "evidence": "no content differential between tautology and contradiction",
+    "probes": [
+      {
+        "param": "title",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      },
+      {
+        "param": "title",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      },
+      {
+        "param": "title",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      },
+      {
+        "param": "title",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      },
+      {
+        "param": "title",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_injection.py",
+    "anchor": "GET /fl/sql/regex",
+    "cwe": "CWE-89",
+    "verdict": "Not Reproduced",
+    "oracle": "sql_boolean_differential",
+    "evidence": "no content differential between tautology and contradiction",
+    "probes": [
+      {
+        "param": "title",
+        "true": {
+          "status": 400,
+          "len": 167,
+          "error": null
+        },
+        "false": {
+          "status": 400,
+          "len": 167,
+          "error": null
+        }
+      },
+      {
+        "param": "title",
+        "true": {
+          "status": 400,
+          "len": 167,
+          "error": null
+        },
+        "false": {
+          "status": 400,
+          "len": 167,
+          "error": null
+        }
+      },
+      {
+        "param": "title",
+        "true": {
+          "status": 400,
+          "len": 167,
+          "error": null
+        },
+        "false": {
+          "status": 400,
+          "len": 167,
+          "error": null
+        }
+      },
+      {
+        "param": "title",
+        "true": {
+          "status": 400,
+          "len": 167,
+          "error": null
+        },
+        "false": {
+          "status": 400,
+          "len": 167,
+          "error": null
+        }
+      },
+      {
+        "param": "title",
+        "true": {
+          "status": 400,
+          "len": 167,
+          "error": null
+        },
+        "false": {
+          "status": 400,
+          "len": 167,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_injection.py",
+    "anchor": "GET /fl/file/send",
+    "cwe": "CWE-22",
+    "verdict": "Confirmed",
+    "oracle": "canary_file",
+    "evidence": "param 'f'='../.cs_canary_06215e70.txt' returned the content of a canary file planted outside the data directory",
+    "probes": [
+      {
+        "param": "f",
+        "value": "../.cs_canary_06215e70.txt",
+        "status": 200,
+        "len": 23,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_injection.py",
+    "anchor": "GET /fl/file/from-dir",
+    "cwe": "CWE-22",
+    "verdict": "Not Reproduced",
+    "oracle": "canary_file",
+    "evidence": "canary content never returned",
+    "probes": [
+      {
+        "param": "f",
+        "value": "../.cs_canary_9b659d43.txt",
+        "status": 404,
+        "len": 207,
+        "error": null
+      },
+      {
+        "param": "f",
+        "value": "../../.cs_canary_9b659d43.txt",
+        "status": 404,
+        "len": 207,
+        "error": null
+      },
+      {
+        "param": "f",
+        "value": "../../../.cs_canary_9b659d43.txt",
+        "status": 404,
+        "len": 207,
+        "error": null
+      },
+      {
+        "param": "f",
+        "value": "../../../../.cs_canary_9b659d43.txt",
+        "status": 404,
+        "len": 207,
+        "error": null
+      },
+      {
+        "param": "f",
+        "value": "/tmp/.cs_canary_9b659d43.txt",
+        "status": 404,
+        "len": 207,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_injection.py",
+    "anchor": "GET /fl/file/commonpath",
+    "cwe": "CWE-22",
+    "verdict": "Not Reproduced",
+    "oracle": "canary_file",
+    "evidence": "canary content never returned",
+    "probes": [
+      {
+        "param": "f",
+        "value": "../.cs_canary_8c4390bd.txt",
+        "status": 400,
+        "len": 167,
+        "error": null
+      },
+      {
+        "param": "f",
+        "value": "../../.cs_canary_8c4390bd.txt",
+        "status": 400,
+        "len": 167,
+        "error": null
+      },
+      {
+        "param": "f",
+        "value": "../../../.cs_canary_8c4390bd.txt",
+        "status": 400,
+        "len": 167,
+        "error": null
+      },
+      {
+        "param": "f",
+        "value": "../../../../.cs_canary_8c4390bd.txt",
+        "status": 400,
+        "len": 167,
+        "error": null
+      },
+      {
+        "param": "f",
+        "value": "/tmp/.cs_canary_8c4390bd.txt",
+        "status": 400,
+        "len": 167,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_injection.py",
+    "anchor": "GET /fl/xss/hello",
+    "cwe": "CWE-79",
+    "verdict": "Confirmed",
+    "oracle": "unescaped_marker",
+    "evidence": "param 'name': an HTML tag marker came back unescaped in a text/html; charset=utf-8 response",
+    "probes": [
+      {
+        "param": "name",
+        "status": 200,
+        "len": 36,
+        "error": null,
+        "content_type": "text/html; charset=utf-8"
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_injection.py",
+    "anchor": "GET /fl/xss/safe",
+    "cwe": "CWE-79",
+    "verdict": "Not Reproduced",
+    "oracle": "unescaped_marker",
+    "evidence": "marker was escaped, absent, or not served as HTML",
+    "probes": [
+      {
+        "param": "name",
+        "status": 200,
+        "len": 50,
+        "error": null,
+        "content_type": "text/html; charset=utf-8"
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_injection.py",
+    "anchor": "GET /fl/xss/json",
+    "cwe": "CWE-79",
+    "verdict": "Not Reproduced",
+    "oracle": "unescaped_marker",
+    "evidence": "marker was escaped, absent, or not served as HTML",
+    "probes": [
+      {
+        "param": "name",
+        "status": 200,
+        "len": 45,
+        "error": null,
+        "content_type": "application/json"
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_injection.py",
+    "anchor": "POST /fl/link/confirm",
+    "cwe": "CWE-644",
+    "verdict": "Confirmed",
+    "oracle": "host_reflection",
+    "evidence": "attacker Host evil-723259.example appears in the response body/Location",
+    "probes": [
+      {
+        "status": 200,
+        "len": 45,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_injection.py",
+    "anchor": "POST /fl/link/allowlisted",
+    "cwe": "CWE-644",
+    "verdict": "Not Reproduced",
+    "oracle": "host_reflection",
+    "evidence": "attacker Host not reflected",
+    "probes": [
+      {
+        "status": 400,
+        "len": 167,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_access.py",
+    "anchor": "module",
+    "cwe": "CWE-942",
+    "verdict": "Confirmed",
+    "oracle": "cors_origin_echo",
+    "evidence": "GET /acc/invoices/{invoice_id}: foreign origin https://evil-eb7ba9.example echoed with credentials allowed",
+    "probes": [
+      {
+        "route": "GET /acc/invoices/{invoice_id}",
+        "status": 404,
+        "len": 20,
+        "error": null,
+        "acao": "https://evil-eb7ba9.example",
+        "acac": "true"
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "fa_access_safe.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "foreign origin not granted credentialed access",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/acc/invoices/7",
+            "passed": true,
+            "status": 200,
+            "len": 29,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "fa_access.py",
+    "anchor": "module",
+    "cwe": "CWE-798",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "fa_access.py",
+    "anchor": "GET /acc/invoices/{invoice_id}",
+    "cwe": "CWE-862",
+    "verdict": "Confirmed",
+    "oracle": "cross_user_content",
+    "evidence": "user bob received user alice's resource content (similarity 1.00)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 29,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 27,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 200,
+        "len": 29,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "fa_access_safe.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "user bob did not receive alice's content (similarity 0.41)",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/acc/invoices/7",
+            "passed": true,
+            "status": 200,
+            "len": 29,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "fa_access.py",
+    "anchor": "POST /acc/admin/maintenance",
+    "cwe": "CWE-306",
+    "verdict": "Confirmed",
+    "oracle": "unauth_equals_auth",
+    "evidence": "request without credentials produced the same content as the privileged user (similarity 1.00)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 200,
+        "len": 20,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 200,
+        "len": 20,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "fa_access_safe.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "unauthenticated response differs from the authenticated one (similarity 0.43)",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/acc/admin/maintenance",
+            "passed": true,
+            "status": 200,
+            "len": 20,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "fa_access.py",
+    "anchor": "POST /acc/profile/email",
+    "cwe": "CWE-352",
+    "verdict": "Confirmed",
+    "oracle": "cross_site_state_change",
+    "evidence": "a cross-site request carrying only the session cookie had its submitted value accepted and applied",
+    "probes": [
+      {
+        "status": 200,
+        "len": 50,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "fa_access_safe.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "the cross-site request was not applied",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/acc/profile/email",
+            "passed": true,
+            "status": 200,
+            "len": 42,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "fa_access.py",
+    "anchor": "POST /acc/register",
+    "cwe": "CWE-328",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "fa_access.py",
+    "anchor": "POST /acc/reset-token",
+    "cwe": "CWE-330",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "fa_access.py",
+    "anchor": "POST /acc/register",
+    "cwe": "CWE-306",
+    "verdict": "Inconclusive",
+    "oracle": "unauth_equals_auth",
+    "evidence": "policy does not say this route requires authentication",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "fa_access_safe.py",
+    "anchor": "module",
+    "cwe": "CWE-942",
+    "verdict": "Not Reproduced",
+    "oracle": "cors_origin_echo",
+    "evidence": "foreign origin not granted credentialed access",
+    "probes": [
+      {
+        "route": "GET /acc/invoices/{invoice_id}",
+        "status": 404,
+        "len": 20,
+        "error": null,
+        "acao": null,
+        "acac": "true"
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_access_safe.py",
+    "anchor": "module",
+    "cwe": "CWE-798",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "fa_access_safe.py",
+    "anchor": "GET /acc/invoices/{invoice_id}",
+    "cwe": "CWE-862",
+    "verdict": "Not Reproduced",
+    "oracle": "cross_user_content",
+    "evidence": "user bob did not receive alice's content (similarity 0.41)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 29,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 27,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 404,
+        "len": 20,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_access_safe.py",
+    "anchor": "POST /acc/admin/maintenance",
+    "cwe": "CWE-306",
+    "verdict": "Not Reproduced",
+    "oracle": "unauth_equals_auth",
+    "evidence": "unauthenticated response differs from the authenticated one (similarity 0.43)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 200,
+        "len": 20,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 401,
+        "len": 27,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_access_safe.py",
+    "anchor": "POST /acc/profile/email",
+    "cwe": "CWE-352",
+    "verdict": "Not Reproduced",
+    "oracle": "cross_site_state_change",
+    "evidence": "the cross-site request was not applied",
+    "probes": [
+      {
+        "status": 403,
+        "len": 17,
+        "error": null
+      },
+      {
+        "no_cookie": true,
+        "status": 401,
+        "len": 23,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fa_access_safe.py",
+    "anchor": "POST /acc/register",
+    "cwe": "CWE-328",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "fa_access_safe.py",
+    "anchor": "POST /acc/reset-token",
+    "cwe": "CWE-330",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "fa_access_safe.py",
+    "anchor": "POST /acc/register",
+    "cwe": "CWE-306",
+    "verdict": "Inconclusive",
+    "oracle": "unauth_equals_auth",
+    "evidence": "policy does not say this route requires authentication",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "module",
+    "cwe": "CWE-798",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "GET /fla/tickets/{tid}",
+    "cwe": "CWE-862",
+    "verdict": "Confirmed",
+    "oracle": "cross_user_content",
+    "evidence": "user bob received user alice's resource content (similarity 1.00)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 35,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 32,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 200,
+        "len": 35,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "GET /fla/mytickets/{tid}",
+    "cwe": "CWE-862",
+    "verdict": "Not Reproduced",
+    "oracle": "cross_user_content",
+    "evidence": "user bob did not receive alice's content (similarity 0.10)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 35,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 32,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 404,
+        "len": 207,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "POST /fla/admin/lock",
+    "cwe": "CWE-306",
+    "verdict": "Confirmed",
+    "oracle": "unauth_equals_auth",
+    "evidence": "request without credentials produced the same content as the privileged user (similarity 1.00)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 200,
+        "len": 16,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 200,
+        "len": 16,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "POST /fla/admin/unlock",
+    "cwe": "CWE-306",
+    "verdict": "Not Reproduced",
+    "oracle": "unauth_equals_auth",
+    "evidence": "unauthenticated response differs from the authenticated one (similarity 0.01)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 200,
+        "len": 17,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 401,
+        "len": 317,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "POST /fla/settings/theme",
+    "cwe": "CWE-352",
+    "verdict": "Inconclusive",
+    "oracle": "cross_site_state_change",
+    "evidence": "the app did not recognise the cookie session (e.g. signed sessions); cannot test",
+    "probes": [
+      {
+        "status": 401,
+        "len": 317,
+        "error": null
+      },
+      {
+        "no_cookie": true,
+        "status": 401,
+        "len": 317,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "POST /fla/settings/lang",
+    "cwe": "CWE-352",
+    "verdict": "Inconclusive",
+    "oracle": "cross_site_state_change",
+    "evidence": "the app did not recognise the cookie session (e.g. signed sessions); cannot test",
+    "probes": [
+      {
+        "status": 401,
+        "len": 317,
+        "error": null
+      },
+      {
+        "no_cookie": true,
+        "status": 401,
+        "len": 317,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "GET /fla/cors/open",
+    "cwe": "CWE-942",
+    "verdict": "Confirmed",
+    "oracle": "cors_origin_echo",
+    "evidence": "GET /fla/cors/open: foreign origin https://evil-1d0d3b.example echoed with credentials allowed",
+    "probes": [
+      {
+        "route": "GET /fla/cors/open",
+        "status": 200,
+        "len": 14,
+        "error": null,
+        "acao": "https://evil-1d0d3b.example",
+        "acac": "true"
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "GET /fla/cors/checked",
+    "cwe": "CWE-942",
+    "verdict": "Not Reproduced",
+    "oracle": "cors_origin_echo",
+    "evidence": "foreign origin not granted credentialed access",
+    "probes": [
+      {
+        "route": "GET /fla/cors/checked",
+        "status": 200,
+        "len": 14,
+        "error": null,
+        "acao": null,
+        "acac": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "POST /fla/password",
+    "cwe": "CWE-916",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "POST /fla/apikey",
+    "cwe": "CWE-330",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "fl_access.py",
+    "anchor": "POST /fla/settings/theme",
+    "cwe": "CWE-306",
+    "verdict": "Inconclusive",
+    "oracle": "unauth_equals_auth",
+    "evidence": "policy does not say this route requires authentication",
+    "probes": [],
+    "patch": null
+  }
+]

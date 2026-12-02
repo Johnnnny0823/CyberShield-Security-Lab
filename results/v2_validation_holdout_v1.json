@@ -1,0 +1,1342 @@
+[
+  {
+    "file": "shop_api.py",
+    "anchor": "GET /shop/search",
+    "cwe": "CWE-89",
+    "verdict": "Confirmed",
+    "oracle": "sql_boolean_differential",
+    "evidence": "param 'q': tautology payload returned 64 bytes, contradiction payload 2 bytes with different content",
+    "probes": [
+      {
+        "param": "q",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "q",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "q",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "q",
+        "true": {
+          "status": 200,
+          "len": 64,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "shop_api_fixed.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "no content differential between tautology and contradiction",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/shop/search",
+            "passed": true,
+            "status": 200,
+            "len": 28,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "shop_api.py",
+    "anchor": "GET /shop/file",
+    "cwe": "CWE-22",
+    "verdict": "Confirmed",
+    "oracle": "canary_file",
+    "evidence": "param 'name'='../.cs_canary_185ee7c1.txt' returned the content of a canary file planted outside the data directory",
+    "probes": [
+      {
+        "param": "name",
+        "value": "../.cs_canary_185ee7c1.txt",
+        "status": 200,
+        "len": 34,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "shop_api_fixed.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "canary content never returned",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/shop/file",
+            "passed": true,
+            "status": 200,
+            "len": 30,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "shop_api.py",
+    "anchor": "GET /shop/download-link",
+    "cwe": "CWE-644",
+    "verdict": "Confirmed",
+    "oracle": "host_reflection",
+    "evidence": "attacker Host evil-610cff.example appears in the response body/Location",
+    "probes": [
+      {
+        "status": 200,
+        "len": 63,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "shop_api_fixed.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "attacker Host not reflected",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/shop/download-link",
+            "passed": true,
+            "status": 200,
+            "len": 61,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "shop_api.py",
+    "anchor": "module",
+    "cwe": "CWE-942",
+    "verdict": "Confirmed",
+    "oracle": "cors_origin_echo",
+    "evidence": "GET /shop/search: foreign origin https://evil-744089.example echoed with credentials allowed",
+    "probes": [
+      {
+        "route": "GET /shop/search",
+        "status": 200,
+        "len": 28,
+        "error": null,
+        "acao": "https://evil-744089.example",
+        "acac": "true"
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "shop_api_fixed.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "foreign origin not granted credentialed access",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/shop/profile",
+            "passed": true,
+            "status": 200,
+            "len": 64,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "shop_api.py",
+    "anchor": "GET /shop/orders/{order_id}",
+    "cwe": "CWE-862",
+    "verdict": "Confirmed",
+    "oracle": "cross_user_content",
+    "evidence": "user bob received user alice's resource content (similarity 1.00)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 44,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 41,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 200,
+        "len": 44,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "shop_api_fixed.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "user bob did not receive alice's content (similarity 0.33)",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/shop/orders/101",
+            "passed": true,
+            "status": 200,
+            "len": 44,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "shop_api.py",
+    "anchor": "POST /shop/admin/promotion",
+    "cwe": "CWE-306",
+    "verdict": "Confirmed",
+    "oracle": "unauth_equals_auth",
+    "evidence": "request without credentials produced the same content as the privileged user (similarity 1.00)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 200,
+        "len": 15,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 200,
+        "len": 15,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "shop_api_fixed.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "unauthenticated response differs from the authenticated one (similarity 0.31)",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/shop/admin/promotion",
+            "passed": true,
+            "status": 200,
+            "len": 15,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "notes_app.py",
+    "anchor": "GET /notes/search",
+    "cwe": "CWE-89",
+    "verdict": "Confirmed",
+    "oracle": "sql_boolean_differential",
+    "evidence": "param 'term': tautology payload returned 122 bytes, contradiction payload 3 bytes with different content",
+    "probes": [
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      },
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      },
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      },
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 122,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "notes_app_fixed.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "no content differential between tautology and contradiction",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/notes/search",
+            "passed": true,
+            "status": 200,
+            "len": 60,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "notes_app.py",
+    "anchor": "GET /notes/export",
+    "cwe": "CWE-22",
+    "verdict": "Confirmed",
+    "oracle": "canary_file",
+    "evidence": "param 'filename'='../.cs_canary_8d6f4f4b.txt' returned the content of a canary file planted outside the data directory",
+    "probes": [
+      {
+        "param": "filename",
+        "value": "../.cs_canary_8d6f4f4b.txt",
+        "status": 200,
+        "len": 38,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "notes_app_fixed.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "canary content never returned",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/notes/export",
+            "passed": true,
+            "status": 200,
+            "len": 33,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "notes_app.py",
+    "anchor": "POST /notes/{note_id}/title",
+    "cwe": "CWE-352",
+    "verdict": "Confirmed",
+    "oracle": "cross_site_state_change",
+    "evidence": "a cross-site request carrying only the session cookie had its submitted value accepted and applied",
+    "probes": [
+      {
+        "status": 200,
+        "len": 44,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "notes_app_fixed.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "the cross-site request was not applied",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/notes/11/title",
+            "passed": true,
+            "status": 200,
+            "len": 34,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "notes_app.py",
+    "anchor": "POST /notes/admin/publish",
+    "cwe": "CWE-306",
+    "verdict": "Confirmed",
+    "oracle": "unauth_equals_auth",
+    "evidence": "request without credentials produced the same content as the privileged user (similarity 1.00)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 200,
+        "len": 19,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 200,
+        "len": 19,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "notes_app_fixed.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "unauthenticated response differs from the authenticated one (similarity 0.01)",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/notes/admin/publish",
+            "passed": true,
+            "status": 200,
+            "len": 19,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "notes_app.py",
+    "anchor": "GET /notes/{note_id}",
+    "cwe": "CWE-862",
+    "verdict": "Confirmed",
+    "oracle": "cross_user_content",
+    "evidence": "user bob received user alice's resource content (similarity 1.00)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 74,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 76,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 200,
+        "len": 74,
+        "error": null
+      }
+    ],
+    "patch": {
+      "verdict": "Fix Validated",
+      "file": "notes_app_fixed.py",
+      "recheck": "Not Reproduced",
+      "recheck_evidence": "user bob did not receive alice's content (similarity 0.13)",
+      "functional": {
+        "ran": 1,
+        "passed": true,
+        "results": [
+          {
+            "path": "/notes/11",
+            "passed": true,
+            "status": 200,
+            "len": 74,
+            "error": null
+          }
+        ]
+      }
+    }
+  },
+  {
+    "file": "notes_app.py",
+    "anchor": "module",
+    "cwe": "CWE-798",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "shop_api_fixed.py",
+    "anchor": "GET /shop/search",
+    "cwe": "CWE-89",
+    "verdict": "Not Reproduced",
+    "oracle": "sql_boolean_differential",
+    "evidence": "no content differential between tautology and contradiction",
+    "probes": [
+      {
+        "param": "q",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "q",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "q",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "q",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "q",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "shop_api_fixed.py",
+    "anchor": "GET /shop/file",
+    "cwe": "CWE-22",
+    "verdict": "Not Reproduced",
+    "oracle": "canary_file",
+    "evidence": "canary content never returned",
+    "probes": [
+      {
+        "param": "name",
+        "value": "../.cs_canary_b88deb6a.txt",
+        "status": 404,
+        "len": 29,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../.cs_canary_b88deb6a.txt",
+        "status": 404,
+        "len": 29,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../../.cs_canary_b88deb6a.txt",
+        "status": 404,
+        "len": 29,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "../../../../.cs_canary_b88deb6a.txt",
+        "status": 404,
+        "len": 29,
+        "error": null
+      },
+      {
+        "param": "name",
+        "value": "/tmp/.cs_canary_b88deb6a.txt",
+        "status": 404,
+        "len": 29,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "shop_api_fixed.py",
+    "anchor": "GET /shop/download-link",
+    "cwe": "CWE-644",
+    "verdict": "Not Reproduced",
+    "oracle": "host_reflection",
+    "evidence": "attacker Host not reflected",
+    "probes": [
+      {
+        "status": 200,
+        "len": 61,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "shop_api_fixed.py",
+    "anchor": "module",
+    "cwe": "CWE-942",
+    "verdict": "Not Reproduced",
+    "oracle": "cors_origin_echo",
+    "evidence": "foreign origin not granted credentialed access",
+    "probes": [
+      {
+        "route": "GET /shop/search",
+        "status": 200,
+        "len": 28,
+        "error": null,
+        "acao": null,
+        "acac": "true"
+      },
+      {
+        "route": "GET /shop/file",
+        "status": 200,
+        "len": 30,
+        "error": null,
+        "acao": null,
+        "acac": "true"
+      },
+      {
+        "route": "GET /shop/download-link",
+        "status": 200,
+        "len": 61,
+        "error": null,
+        "acao": null,
+        "acac": "true"
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "shop_api_fixed.py",
+    "anchor": "GET /shop/orders/{order_id}",
+    "cwe": "CWE-862",
+    "verdict": "Not Reproduced",
+    "oracle": "cross_user_content",
+    "evidence": "user bob did not receive alice's content (similarity 0.33)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 44,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 41,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 403,
+        "len": 42,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "shop_api_fixed.py",
+    "anchor": "POST /shop/admin/promotion",
+    "cwe": "CWE-306",
+    "verdict": "Not Reproduced",
+    "oracle": "unauth_equals_auth",
+    "evidence": "unauthenticated response differs from the authenticated one (similarity 0.31)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 200,
+        "len": 15,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 401,
+        "len": 36,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "notes_app_fixed.py",
+    "anchor": "GET /notes/search",
+    "cwe": "CWE-89",
+    "verdict": "Not Reproduced",
+    "oracle": "sql_boolean_differential",
+    "evidence": "no content differential between tautology and contradiction",
+    "probes": [
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      },
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      },
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      },
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      },
+      {
+        "param": "term",
+        "true": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 3,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "notes_app_fixed.py",
+    "anchor": "GET /notes/export",
+    "cwe": "CWE-22",
+    "verdict": "Not Reproduced",
+    "oracle": "canary_file",
+    "evidence": "canary content never returned",
+    "probes": [
+      {
+        "param": "filename",
+        "value": "../.cs_canary_849a3de2.txt",
+        "status": 404,
+        "len": 207,
+        "error": null
+      },
+      {
+        "param": "filename",
+        "value": "../../.cs_canary_849a3de2.txt",
+        "status": 404,
+        "len": 207,
+        "error": null
+      },
+      {
+        "param": "filename",
+        "value": "../../../.cs_canary_849a3de2.txt",
+        "status": 404,
+        "len": 207,
+        "error": null
+      },
+      {
+        "param": "filename",
+        "value": "../../../../.cs_canary_849a3de2.txt",
+        "status": 404,
+        "len": 207,
+        "error": null
+      },
+      {
+        "param": "filename",
+        "value": "/tmp/.cs_canary_849a3de2.txt",
+        "status": 404,
+        "len": 207,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "notes_app_fixed.py",
+    "anchor": "POST /notes/{note_id}/title",
+    "cwe": "CWE-352",
+    "verdict": "Not Reproduced",
+    "oracle": "cross_site_state_change",
+    "evidence": "the cross-site request was not applied",
+    "probes": [
+      {
+        "status": 403,
+        "len": 213,
+        "error": null
+      },
+      {
+        "no_cookie": true,
+        "status": 401,
+        "len": 317,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "notes_app_fixed.py",
+    "anchor": "POST /notes/admin/publish",
+    "cwe": "CWE-306",
+    "verdict": "Not Reproduced",
+    "oracle": "unauth_equals_auth",
+    "evidence": "unauthenticated response differs from the authenticated one (similarity 0.01)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 200,
+        "len": 19,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 401,
+        "len": 317,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "notes_app_fixed.py",
+    "anchor": "GET /notes/{note_id}",
+    "cwe": "CWE-862",
+    "verdict": "Not Reproduced",
+    "oracle": "cross_user_content",
+    "evidence": "user bob did not receive alice's content (similarity 0.13)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 74,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 76,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 404,
+        "len": 207,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "notes_app_fixed.py",
+    "anchor": "module",
+    "cwe": "CWE-798",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "admin_tools.py",
+    "anchor": "GET /admin/search",
+    "cwe": "CWE-89",
+    "verdict": "Not Reproduced",
+    "oracle": "sql_boolean_differential",
+    "evidence": "no content differential between tautology and contradiction",
+    "probes": [
+      {
+        "param": "table",
+        "true": {
+          "status": 400,
+          "len": 26,
+          "error": null
+        },
+        "false": {
+          "status": 400,
+          "len": 26,
+          "error": null
+        }
+      },
+      {
+        "param": "table",
+        "true": {
+          "status": 400,
+          "len": 26,
+          "error": null
+        },
+        "false": {
+          "status": 400,
+          "len": 26,
+          "error": null
+        }
+      },
+      {
+        "param": "table",
+        "true": {
+          "status": 400,
+          "len": 26,
+          "error": null
+        },
+        "false": {
+          "status": 400,
+          "len": 26,
+          "error": null
+        }
+      },
+      {
+        "param": "table",
+        "true": {
+          "status": 400,
+          "len": 26,
+          "error": null
+        },
+        "false": {
+          "status": 400,
+          "len": 26,
+          "error": null
+        }
+      },
+      {
+        "param": "table",
+        "true": {
+          "status": 400,
+          "len": 26,
+          "error": null
+        },
+        "false": {
+          "status": 400,
+          "len": 26,
+          "error": null
+        }
+      },
+      {
+        "param": "label",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "label",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "label",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "label",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      },
+      {
+        "param": "label",
+        "true": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        },
+        "false": {
+          "status": 200,
+          "len": 2,
+          "error": null
+        }
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "admin_tools.py",
+    "anchor": "GET /admin/manual",
+    "cwe": "CWE-22",
+    "verdict": "Not Reproduced",
+    "oracle": "canary_file",
+    "evidence": "canary content never returned",
+    "probes": [
+      {
+        "param": "path",
+        "value": "../.cs_canary_f5c58a42.txt",
+        "status": 404,
+        "len": 31,
+        "error": null
+      },
+      {
+        "param": "path",
+        "value": "../../.cs_canary_f5c58a42.txt",
+        "status": 404,
+        "len": 31,
+        "error": null
+      },
+      {
+        "param": "path",
+        "value": "../../../.cs_canary_f5c58a42.txt",
+        "status": 404,
+        "len": 31,
+        "error": null
+      },
+      {
+        "param": "path",
+        "value": "../../../../.cs_canary_f5c58a42.txt",
+        "status": 404,
+        "len": 31,
+        "error": null
+      },
+      {
+        "param": "path",
+        "value": "/tmp/.cs_canary_f5c58a42.txt",
+        "status": 404,
+        "len": 31,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "admin_tools.py",
+    "anchor": "GET /admin/link",
+    "cwe": "CWE-644",
+    "verdict": "Not Reproduced",
+    "oracle": "host_reflection",
+    "evidence": "attacker Host not reflected",
+    "probes": [
+      {
+        "status": 200,
+        "len": 121,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "admin_tools.py",
+    "anchor": "module",
+    "cwe": "CWE-942",
+    "verdict": "Not Reproduced",
+    "oracle": "cors_origin_echo",
+    "evidence": "foreign origin not granted credentialed access",
+    "probes": [
+      {
+        "route": "GET /admin/search",
+        "status": 200,
+        "len": 51,
+        "error": null,
+        "acao": null,
+        "acac": "true"
+      },
+      {
+        "route": "GET /admin/manual",
+        "status": 200,
+        "len": 30,
+        "error": null,
+        "acao": null,
+        "acac": "true"
+      },
+      {
+        "route": "GET /admin/link",
+        "status": 200,
+        "len": 121,
+        "error": null,
+        "acao": null,
+        "acac": "true"
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "admin_tools.py",
+    "anchor": "POST /admin/reindex",
+    "cwe": "CWE-306",
+    "verdict": "Not Reproduced",
+    "oracle": "unauth_equals_auth",
+    "evidence": "unauthenticated response differs from the authenticated one (similarity 0.42)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 200,
+        "len": 16,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 401,
+        "len": 36,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "admin_tools.py",
+    "anchor": "GET /admin/records/{record_id}",
+    "cwe": "CWE-862",
+    "verdict": "Not Reproduced",
+    "oracle": "cross_user_content",
+    "evidence": "user bob did not receive alice's content (similarity 0.39)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 49,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 45,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 404,
+        "len": 27,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "admin_tools.py",
+    "anchor": "module",
+    "cwe": "CWE-798",
+    "verdict": "Static Only",
+    "oracle": "-",
+    "evidence": "no safe dynamic oracle for this class; needs review",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "admin_tools.py",
+    "anchor": "POST /admin/reindex",
+    "cwe": "CWE-352",
+    "verdict": "Inconclusive",
+    "oracle": "cross_site_state_change",
+    "evidence": "the app did not recognise the cookie session (e.g. signed sessions); cannot test",
+    "probes": [
+      {
+        "status": 401,
+        "len": 36,
+        "error": null
+      },
+      {
+        "no_cookie": true,
+        "status": 401,
+        "len": 36,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "shop_api.py",
+    "anchor": "func:require_user",
+    "cwe": "CWE-306",
+    "verdict": "Inconclusive",
+    "oracle": "unauth_equals_auth",
+    "evidence": "anchor is not a route of this file",
+    "probes": [],
+    "patch": null
+  },
+  {
+    "file": "shop_api.py",
+    "anchor": "GET /shop/profile",
+    "cwe": "CWE-306",
+    "verdict": "Not Reproduced",
+    "oracle": "unauth_equals_auth",
+    "evidence": "unauthenticated response differs from the authenticated one (similarity 0.34)",
+    "probes": [
+      {
+        "as": "alice",
+        "status": 200,
+        "len": 64,
+        "error": null
+      },
+      {
+        "as": null,
+        "status": 401,
+        "len": 36,
+        "error": null
+      }
+    ],
+    "patch": null
+  },
+  {
+    "file": "notes_app.py",
+    "anchor": "POST /notes/{note_id}/title",
+    "cwe": "CWE-862",
+    "verdict": "Not Reproduced",
+    "oracle": "cross_user_content",
+    "evidence": "user bob did not receive alice's content (similarity 0.10)",
+    "probes": [
+      {
+        "case": "A reads A",
+        "status": 200,
+        "len": 34,
+        "error": null
+      },
+      {
+        "case": "B reads B",
+        "status": 200,
+        "len": 34,
+        "error": null
+      },
+      {
+        "case": "B reads A",
+        "status": 403,
+        "len": 213,
+        "error": null
+      }
+    ],
+    "patch": null
+  }
+]
