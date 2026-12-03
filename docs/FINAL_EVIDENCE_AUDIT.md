@@ -275,7 +275,7 @@ E 和 B 在 17 個漏洞上互有獨得（E 獨得 4、B 獨得 3），exact McN
 | `sk-…` 命中 | 全部是誤報。`flask-corpus-hardcoded-key`、`flask-hardcoded-secret-key-holdout` 這類字串剛好含有 `sk-`，屬於刻意植入的合成 CWE-798 字面值。 |
 | `SECRET_KEY =` | 開發集合成程式中的測試字面值。 |
 | `127.0.0.1@evil.com` | 程式註解中的 SSRF 範例。 |
-| **本報告的早期版本（commit `0a2232f`、`bbdc5f7`）含本機使用者路徑和作者 email** | 這是稽核時由 AI 自己造成的外洩。目前版本已移除，但**這兩個 commit 的歷史仍保有這些內容**。只存在本機，沒有 push。清除需要改寫歷史，**必須由作者批准**（見 11.4）。 |
+| **本報告的早期版本（commit `0a2232f`、`bbdc5f7`）含本機使用者路徑和作者 email** | 這是稽核時由 AI 自己造成的外洩。目前版本已移除。**作者批准方案 B+ 後，已在公開候選副本中改寫歷史清除**（新 SHA 為 `c8e9eaf`、`7e4726b`，見 `docs/HISTORY_REWRITE_NOTE.md`）。 |
 | 作者／提交者 | 所有 commit 都使用作者的個人 email。 |
 
 **未追蹤的 LLM 快取**：171 個檔案。

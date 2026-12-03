@@ -17,6 +17,11 @@ holdout_v2, one run, 17 vulnerabilities:
 - The run used the frozen pipeline plus one documented **Freeze Exception** (Semgrep mounts).
 - Labels were cross-checked by AI (the same model as the author), not by human experts.
 
+History note: before publication, the git history was rewritten once for privacy (the author's email was replaced
+with a noreply address, and a local path was removed from two old versions of one audit document). Experiment data,
+freeze contents and evaluation results did not change, which was verified file by file. Old commit ids quoted in files
+are mapped in `docs/HISTORY_REWRITE_NOTE.md`.
+
 Recompute every number from the stored outputs, without rerunning detection:
 `.venv\Scripts\python.exe audit\recompute_holdout_v2.py`.
 

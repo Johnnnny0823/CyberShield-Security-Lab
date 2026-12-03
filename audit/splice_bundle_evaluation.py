@@ -15,8 +15,9 @@ sys.path.insert(0, str(LAB))
 from build_bundle import evaluation_section  # noqa: E402
 
 p = LAB / "results" / "integration_bundle.json"
+# Base commit b24334f is the pre-rewrite a3665b5 (see docs/HISTORY_REWRITE_NOTE.md).
 committed = subprocess.run(["git", "-c", f"safe.directory={LAB.as_posix()}", "-C", str(LAB), "show",
-                            "a3665b5:results/integration_bundle.json"], capture_output=True, text=True,
+                            "b24334f:results/integration_bundle.json"], capture_output=True, text=True,
                            encoding="utf-8", check=True).stdout
 bundle = json.loads(committed)
 bundle["studies"]["evaluation"] = evaluation_section()
