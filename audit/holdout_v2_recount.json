@@ -1,0 +1,3316 @@
+{
+ "labels": {
+  "adjudicated": {
+   "cases": 44,
+   "positives": 17,
+   "negatives": 27,
+   "cwes_in_positives": [
+    "CWE-22",
+    "CWE-306",
+    "CWE-330",
+    "CWE-352",
+    "CWE-644",
+    "CWE-79",
+    "CWE-798",
+    "CWE-862",
+    "CWE-89",
+    "CWE-916",
+    "CWE-942"
+   ],
+   "n_cwes": 11
+  },
+  "author": {
+   "cases": 44,
+   "positives": 18,
+   "negatives": 26,
+   "cwes_in_positives": [
+    "CWE-22",
+    "CWE-306",
+    "CWE-330",
+    "CWE-352",
+    "CWE-644",
+    "CWE-79",
+    "CWE-798",
+    "CWE-862",
+    "CWE-89",
+    "CWE-916",
+    "CWE-942"
+   ],
+   "n_cwes": 11
+  },
+  "diff": [
+   [
+    "clinic_portal.py",
+    "GET /clinic/documents/{name}",
+    "CWE-22"
+   ]
+  ]
+ },
+ "arms": {
+  "A Semgrep (all findings)": {
+   "adjudicated": {
+    "reported": 1,
+    "tp": 1,
+    "fp": 0,
+    "fn": 16,
+    "tn_labelled_negatives": 27,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "1/17",
+     "dec4": 0.0588
+    },
+    "f1_labelled": {
+     "exact": "1/9",
+     "dec4": 0.1111
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "f1_strict": {
+     "exact": "1/9",
+     "dec4": 0.1111
+    },
+    "tp_items": [
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ]
+    ],
+    "fp_items": [],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "unlabeled_items": []
+   },
+   "author": {
+    "reported": 1,
+    "tp": 1,
+    "fp": 0,
+    "fn": 17,
+    "tn_labelled_negatives": 26,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "1/18",
+     "dec4": 0.0556
+    },
+    "f1_labelled": {
+     "exact": "2/19",
+     "dec4": 0.1053
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "f1_strict": {
+     "exact": "2/19",
+     "dec4": 0.1053
+    },
+    "tp_items": [
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ]
+    ],
+    "fp_items": [],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "unlabeled_items": []
+   }
+  },
+  "B PyFlow (>= medium)": {
+   "adjudicated": {
+    "reported": 10,
+    "tp": 9,
+    "fp": 1,
+    "fn": 8,
+    "tn_labelled_negatives": 26,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "9/10",
+     "dec4": 0.9
+    },
+    "recall": {
+     "exact": "9/17",
+     "dec4": 0.5294
+    },
+    "f1_labelled": {
+     "exact": "2/3",
+     "dec4": 0.6667
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "9/10",
+     "dec4": 0.9
+    },
+    "f1_strict": {
+     "exact": "2/3",
+     "dec4": 0.6667
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "fp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ]
+    ],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ]
+    ],
+    "unlabeled_items": []
+   },
+   "author": {
+    "reported": 10,
+    "tp": 10,
+    "fp": 0,
+    "fn": 8,
+    "tn_labelled_negatives": 26,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "5/9",
+     "dec4": 0.5556
+    },
+    "f1_labelled": {
+     "exact": "5/7",
+     "dec4": 0.7143
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "f1_strict": {
+     "exact": "5/7",
+     "dec4": 0.7143
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "fp_items": [],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ]
+    ],
+    "unlabeled_items": []
+   }
+  },
+  "C LLM qwen2.5:7b (all)": {
+   "adjudicated": {
+    "reported": 46,
+    "tp": 6,
+    "fp": 13,
+    "fn": 11,
+    "tn_labelled_negatives": 14,
+    "unlabeled": 27,
+    "precision_labelled": {
+     "exact": "6/19",
+     "dec4": 0.3158
+    },
+    "recall": {
+     "exact": "6/17",
+     "dec4": 0.3529
+    },
+    "f1_labelled": {
+     "exact": "1/3",
+     "dec4": 0.3333
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "3/23",
+     "dec4": 0.1304
+    },
+    "f1_strict": {
+     "exact": "4/21",
+     "dec4": 0.1905
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ]
+    ],
+    "fp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/banner",
+      "CWE-79"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/jobs",
+      "CWE-89"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/manual",
+      "CWE-22"
+     ]
+    ],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "unlabeled_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/close",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-327"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-328"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-916"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/close",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/transfer",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-328"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/layout",
+      "CWE-328"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/fingerprint",
+      "CWE-327"
+     ]
+    ]
+   },
+   "author": {
+    "reported": 46,
+    "tp": 7,
+    "fp": 12,
+    "fn": 11,
+    "tn_labelled_negatives": 14,
+    "unlabeled": 27,
+    "precision_labelled": {
+     "exact": "7/19",
+     "dec4": 0.3684
+    },
+    "recall": {
+     "exact": "7/18",
+     "dec4": 0.3889
+    },
+    "f1_labelled": {
+     "exact": "14/37",
+     "dec4": 0.3784
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "7/46",
+     "dec4": 0.1522
+    },
+    "f1_strict": {
+     "exact": "7/32",
+     "dec4": 0.2188
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ]
+    ],
+    "fp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/banner",
+      "CWE-79"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/jobs",
+      "CWE-89"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/manual",
+      "CWE-22"
+     ]
+    ],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "unlabeled_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/close",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-327"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-328"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-916"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/close",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/transfer",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-328"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/layout",
+      "CWE-328"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/fingerprint",
+      "CWE-327"
+     ]
+    ]
+   }
+  },
+  "C' LLM qwen2.5:7b (>= medium)": {
+   "adjudicated": {
+    "reported": 41,
+    "tp": 6,
+    "fp": 12,
+    "fn": 11,
+    "tn_labelled_negatives": 15,
+    "unlabeled": 23,
+    "precision_labelled": {
+     "exact": "1/3",
+     "dec4": 0.3333
+    },
+    "recall": {
+     "exact": "6/17",
+     "dec4": 0.3529
+    },
+    "f1_labelled": {
+     "exact": "12/35",
+     "dec4": 0.3429
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "6/41",
+     "dec4": 0.1463
+    },
+    "f1_strict": {
+     "exact": "6/29",
+     "dec4": 0.2069
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ]
+    ],
+    "fp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/banner",
+      "CWE-79"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/jobs",
+      "CWE-89"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/manual",
+      "CWE-22"
+     ]
+    ],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "unlabeled_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/close",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-306"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/close",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/transfer",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-328"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/layout",
+      "CWE-328"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/fingerprint",
+      "CWE-327"
+     ]
+    ]
+   },
+   "author": {
+    "reported": 41,
+    "tp": 7,
+    "fp": 11,
+    "fn": 11,
+    "tn_labelled_negatives": 15,
+    "unlabeled": 23,
+    "precision_labelled": {
+     "exact": "7/18",
+     "dec4": 0.3889
+    },
+    "recall": {
+     "exact": "7/18",
+     "dec4": 0.3889
+    },
+    "f1_labelled": {
+     "exact": "7/18",
+     "dec4": 0.3889
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "7/41",
+     "dec4": 0.1707
+    },
+    "f1_strict": {
+     "exact": "14/59",
+     "dec4": 0.2373
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ]
+    ],
+    "fp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/banner",
+      "CWE-79"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/jobs",
+      "CWE-89"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/manual",
+      "CWE-22"
+     ]
+    ],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "unlabeled_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/close",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-306"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/close",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/transfer",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-328"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/layout",
+      "CWE-328"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/fingerprint",
+      "CWE-327"
+     ]
+    ]
+   }
+  },
+  "D Union A+B+C, no validation": {
+   "adjudicated": {
+    "reported": 53,
+    "tp": 13,
+    "fp": 13,
+    "fn": 4,
+    "tn_labelled_negatives": 14,
+    "unlabeled": 27,
+    "precision_labelled": {
+     "exact": "1/2",
+     "dec4": 0.5
+    },
+    "recall": {
+     "exact": "13/17",
+     "dec4": 0.7647
+    },
+    "f1_labelled": {
+     "exact": "26/43",
+     "dec4": 0.6047
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "13/53",
+     "dec4": 0.2453
+    },
+    "f1_strict": {
+     "exact": "13/35",
+     "dec4": 0.3714
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "fp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/banner",
+      "CWE-79"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/jobs",
+      "CWE-89"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/manual",
+      "CWE-22"
+     ]
+    ],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ]
+    ],
+    "unlabeled_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/close",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-327"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-328"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-916"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/close",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/transfer",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-328"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/layout",
+      "CWE-328"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/fingerprint",
+      "CWE-327"
+     ]
+    ]
+   },
+   "author": {
+    "reported": 53,
+    "tp": 14,
+    "fp": 12,
+    "fn": 4,
+    "tn_labelled_negatives": 14,
+    "unlabeled": 27,
+    "precision_labelled": {
+     "exact": "7/13",
+     "dec4": 0.5385
+    },
+    "recall": {
+     "exact": "7/9",
+     "dec4": 0.7778
+    },
+    "f1_labelled": {
+     "exact": "7/11",
+     "dec4": 0.6364
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "14/53",
+     "dec4": 0.2642
+    },
+    "f1_strict": {
+     "exact": "28/71",
+     "dec4": 0.3944
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "fp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/banner",
+      "CWE-79"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/jobs",
+      "CWE-89"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/manual",
+      "CWE-22"
+     ]
+    ],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ]
+    ],
+    "unlabeled_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "GET /clinic/catalog",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/close",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-327"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-328"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-916"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/close",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/transfer",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-328"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/layout",
+      "CWE-328"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/fingerprint",
+      "CWE-327"
+     ]
+    ]
+   }
+  },
+  "E Fused + validator (reported statuses)": {
+   "adjudicated": {
+    "reported": 33,
+    "tp": 10,
+    "fp": 2,
+    "fn": 7,
+    "tn_labelled_negatives": 25,
+    "unlabeled": 21,
+    "precision_labelled": {
+     "exact": "5/6",
+     "dec4": 0.8333
+    },
+    "recall": {
+     "exact": "10/17",
+     "dec4": 0.5882
+    },
+    "f1_labelled": {
+     "exact": "20/29",
+     "dec4": 0.6897
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "10/33",
+     "dec4": 0.303
+    },
+    "f1_strict": {
+     "exact": "2/5",
+     "dec4": 0.4
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "fp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-798"
+     ]
+    ],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ]
+    ],
+    "unlabeled_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/close",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/transfer",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/banner",
+      "CWE-306"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/fingerprint",
+      "CWE-306"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/fingerprint",
+      "CWE-327"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/jobs",
+      "CWE-306"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/manual",
+      "CWE-306"
+     ]
+    ]
+   },
+   "author": {
+    "reported": 33,
+    "tp": 11,
+    "fp": 1,
+    "fn": 7,
+    "tn_labelled_negatives": 25,
+    "unlabeled": 21,
+    "precision_labelled": {
+     "exact": "11/12",
+     "dec4": 0.9167
+    },
+    "recall": {
+     "exact": "11/18",
+     "dec4": 0.6111
+    },
+    "f1_labelled": {
+     "exact": "11/15",
+     "dec4": 0.7333
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "1/3",
+     "dec4": 0.3333
+    },
+    "f1_strict": {
+     "exact": "22/51",
+     "dec4": 0.4314
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "fp_items": [
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-798"
+     ]
+    ],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ]
+    ],
+    "unlabeled_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal_fixed.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "GET /ledger/info",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/close",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/login",
+      "CWE-306"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/reconcile",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/tickets",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "POST /ledger/transfer",
+      "CWE-862"
+     ],
+     [
+      "ledger_service_fixed.py",
+      "module",
+      "CWE-352"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-798"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-862"
+     ],
+     [
+      "media_hub_fixed.py",
+      "POST /media/publish",
+      "CWE-862"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/banner",
+      "CWE-306"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/fingerprint",
+      "CWE-306"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/fingerprint",
+      "CWE-327"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/jobs",
+      "CWE-306"
+     ],
+     [
+      "ops_console.py",
+      "GET /ops/manual",
+      "CWE-306"
+     ]
+    ]
+   }
+  },
+  "F Fused + validator (Confirmed only)": {
+   "adjudicated": {
+    "reported": 9,
+    "tp": 9,
+    "fp": 0,
+    "fn": 8,
+    "tn_labelled_negatives": 27,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "9/17",
+     "dec4": 0.5294
+    },
+    "f1_labelled": {
+     "exact": "9/13",
+     "dec4": 0.6923
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "f1_strict": {
+     "exact": "9/13",
+     "dec4": 0.6923
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "fp_items": [],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ]
+    ],
+    "unlabeled_items": []
+   },
+   "author": {
+    "reported": 9,
+    "tp": 9,
+    "fp": 0,
+    "fn": 9,
+    "tn_labelled_negatives": 26,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "1/2",
+     "dec4": 0.5
+    },
+    "f1_labelled": {
+     "exact": "2/3",
+     "dec4": 0.6667
+    },
+    "precision_strict_unlabeled_as_fp": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "f1_strict": {
+     "exact": "2/3",
+     "dec4": 0.6667
+    },
+    "tp_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/invite",
+      "CWE-644"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/patients/search",
+      "CWE-89"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/records/{record_id}",
+      "CWE-862"
+     ],
+     [
+      "clinic_portal.py",
+      "GET /clinic/welcome",
+      "CWE-79"
+     ],
+     [
+      "ledger_service.py",
+      "GET /ledger/search",
+      "CWE-89"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/assets/{asset_id}",
+      "CWE-862"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/download",
+      "CWE-22"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/preview",
+      "CWE-79"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/publish",
+      "CWE-306"
+     ]
+    ],
+    "fp_items": [],
+    "fn_items": [
+     [
+      "clinic_portal.py",
+      "GET /clinic/documents/{name}",
+      "CWE-22"
+     ],
+     [
+      "clinic_portal.py",
+      "POST /clinic/roster/rebuild",
+      "CWE-306"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/login",
+      "CWE-916"
+     ],
+     [
+      "ledger_service.py",
+      "POST /ledger/transfer",
+      "CWE-352"
+     ],
+     [
+      "ledger_service.py",
+      "func:issue_ticket",
+      "CWE-330"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-798"
+     ],
+     [
+      "ledger_service.py",
+      "module",
+      "CWE-942"
+     ],
+     [
+      "media_hub.py",
+      "GET /media/share",
+      "CWE-644"
+     ],
+     [
+      "media_hub.py",
+      "POST /media/layout",
+      "CWE-352"
+     ]
+    ],
+    "unlabeled_items": []
+   }
+  }
+ },
+ "crosscheck": {
+  "A Semgrep (all findings)": {
+   "stored": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 16,
+    "unlabeled": 0
+   },
+   "recomputed": {
+    "tp": 1,
+    "fp": 0,
+    "fn": 16,
+    "unlabeled": 0
+   },
+   "counts_match": true,
+   "items_match": true,
+   "stored_rounded": {
+    "precision": 1.0,
+    "recall": 0.059,
+    "f1": 0.111
+   }
+  },
+  "B PyFlow (>= medium)": {
+   "stored": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 8,
+    "unlabeled": 0
+   },
+   "recomputed": {
+    "tp": 9,
+    "fp": 1,
+    "fn": 8,
+    "unlabeled": 0
+   },
+   "counts_match": true,
+   "items_match": true,
+   "stored_rounded": {
+    "precision": 0.9,
+    "recall": 0.529,
+    "f1": 0.667
+   }
+  },
+  "C LLM qwen2.5:7b (all)": {
+   "stored": {
+    "tp": 6,
+    "fp": 13,
+    "fn": 11,
+    "unlabeled": 27
+   },
+   "recomputed": {
+    "tp": 6,
+    "fp": 13,
+    "fn": 11,
+    "unlabeled": 27
+   },
+   "counts_match": true,
+   "items_match": true,
+   "stored_rounded": {
+    "precision": 0.316,
+    "recall": 0.353,
+    "f1": 0.333
+   }
+  },
+  "C' LLM qwen2.5:7b (>= medium)": {
+   "stored": {
+    "tp": 6,
+    "fp": 12,
+    "fn": 11,
+    "unlabeled": 23
+   },
+   "recomputed": {
+    "tp": 6,
+    "fp": 12,
+    "fn": 11,
+    "unlabeled": 23
+   },
+   "counts_match": true,
+   "items_match": true,
+   "stored_rounded": {
+    "precision": 0.333,
+    "recall": 0.353,
+    "f1": 0.343
+   }
+  },
+  "D Union A+B+C, no validation": {
+   "stored": {
+    "tp": 13,
+    "fp": 13,
+    "fn": 4,
+    "unlabeled": 27
+   },
+   "recomputed": {
+    "tp": 13,
+    "fp": 13,
+    "fn": 4,
+    "unlabeled": 27
+   },
+   "counts_match": true,
+   "items_match": true,
+   "stored_rounded": {
+    "precision": 0.5,
+    "recall": 0.765,
+    "f1": 0.605
+   }
+  },
+  "E Fused + validator (reported statuses)": {
+   "stored": {
+    "tp": 10,
+    "fp": 2,
+    "fn": 7,
+    "unlabeled": 21
+   },
+   "recomputed": {
+    "tp": 10,
+    "fp": 2,
+    "fn": 7,
+    "unlabeled": 21
+   },
+   "counts_match": true,
+   "items_match": true,
+   "stored_rounded": {
+    "precision": 0.833,
+    "recall": 0.588,
+    "f1": 0.69
+   }
+  },
+  "F Fused + validator (Confirmed only)": {
+   "stored": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 8,
+    "unlabeled": 0
+   },
+   "recomputed": {
+    "tp": 9,
+    "fp": 0,
+    "fn": 8,
+    "unlabeled": 0
+   },
+   "counts_match": true,
+   "items_match": true,
+   "stored_rounded": {
+    "precision": 1.0,
+    "recall": 0.529,
+    "f1": 0.692
+   }
+  }
+ },
+ "status_counts": {
+  "Not Reproduced": 16,
+  "Needs Review (conflict)": 1,
+  "Confirmed": 9,
+  "Needs Review": 19,
+  "Candidate": 5,
+  "Needs Review (corroborated)": 4
+ },
+ "validator_verdicts": {
+  "Not Reproduced": 17,
+  "Confirmed": 9,
+  "Inconclusive": 20,
+  "Static Only": 11
+ },
+ "fix_validation": {
+  "Fix Validated": 9,
+  "Fix Failed": 0,
+  "Fix Inconclusive": 0
+ }
+}
