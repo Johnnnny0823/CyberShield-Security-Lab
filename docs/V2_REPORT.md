@@ -59,7 +59,7 @@ Assets: the analyst's machine, its credentials and private data, and the integri
 | Malicious target code runs during analysis | Static modules only parse it (AST/tokens). Dynamic code runs only inside the sandbox: `--network none`, `--read-only` plus a tmpfs `/work`, `--user 65534`, `--cap-drop ALL`, `no-new-privileges`, memory, pids and CPU limits, and a session deadline. A test asserts that PyFlow never imports the target. | A container escape via a kernel or Docker bug is out of scope. Docker Desktop on Windows runs in a WSL2 VM, which adds one boundary. |
 | Target exfiltrates data | No network in the sandbox. The LLM endpoint is restricted to loopback in code (`check_loopback`). | Ollama itself is trusted. |
 | Prompt injection through the code under review | Comments and docstrings are removed before prompting (v2.2). The code is wrapped as data, the model has no tools, the output must match a JSON schema, and items with an unknown CWE or a line outside the unit are dropped and counted. | Injection through string literals or identifiers can still bias the *candidates*; candidates never become Confirmed without a sandbox oracle. |
-| Label leakage / overfitting | The analyzer is tested to contain no dataset names. Labels are read only in scoring. The pipeline was frozen (sha256 of the files, model digest, image ids) before holdout_v2 existed. holdout_v2 has a different author, is technically isolated, and has an independent label review. | The dev idioms were written by the same team as PyFlow (documented). |
+| Label leakage / overfitting | The analyzer is tested to contain no dataset names. Labels are read only in scoring. The pipeline was frozen (sha256 of the files, model digest, image ids) before holdout_v2 existed. holdout_v2 has a different author, is technically isolated, and has an AI label cross-check (same model as the author). | The dev idioms were written by the same team as PyFlow (documented). The validator reads the author's policy (label-adjacent). One Freeze Exception (Semgrep mounts) before the run. |
 | Untrusted holdout author (Codex) | Ran in a throwaway container that mounts only its work folder and a read-only auth file. Its output is parsed as JSON and written as text. It runs only inside the sandbox. | — |
 | Federation participant misbehaviour | See `V2_FEDERATION_REVIEW.md`: replay blocked, n-of-n privacy against m−1 nodes. **Not** resistant to inflated inputs or dropout. | One shared client token; no TLS; no range proofs. |
 
@@ -114,16 +114,26 @@ sequenceDiagram
 ### 6.1 Code Lab (dev data — not a generalisation claim)
 Full table: `results/v2_experiment.md` (LLM prompt v2.2, comments stripped). Exact (file, anchor, CWE) scoring:
 
-| Dataset | A Semgrep P/R | B PyFlow P/R | C LLM P/R | D Union P/R | E Fused P/R | F Confirmed P/R |
+Cells without unlabeled reports show labeled-only P / R. Cells with unlabeled reports show **labeled-only P /
+conservative P / R (number of unlabeled reports)**, where conservative P counts every unlabeled report as wrong.
+Overall precision is unknown wherever unlabeled reports exist (see "unlabeled reports" in
+`docs/HOLDOUT_V2_RESULTS.md`). Values come from integer counts (`audit/holdout_v2_recount.json →
+dev_sets_from_stored_counts`) and are rounded once, half-up.
+
+| Dataset | A Semgrep | B PyFlow | C LLM | D Union | E Fused | F Confirmed |
 |---|---|---|---|---|---|---|
-| dev_fastapi | 0.83 / 0.63 | 1.00 / 1.00 | 0.50 / 0.50 | 0.62 / 1.00 | 0.89 / 1.00 | 1.00 / 0.88 |
-| dev_flask | 1.00 / 0.57 | 1.00 / 0.71 | 0.46 / 0.71 | 0.54 / 1.00 | 0.88 / 1.00 | 1.00 / 0.71 |
-| holdout_v1 (now dev) | 0.40 / 0.17 | 1.00 / 1.00 | 0.47 / 0.67 | 0.52 / 1.00 | 0.92 / 1.00 | 1.00 / 0.92 |
-| idioms_v2 | 0.63 / 0.22 | 1.00 / 1.00 | 0.47 / 0.61 | 0.56 / 1.00 | 0.75 / 0.91 | 1.00 / 0.74 |
+| dev_fastapi | 0.83 / 0.63 | 1.00 / 0.89 / 1.00 (1) | 0.50 / 0.20 / 0.50 (12) | 0.62 / 0.31 / 1.00 (13) | 0.89 / 0.44 / 1.00 (9) | 1.00 / 0.88 |
+| dev_flask | 1.00 / 0.57 | 1.00 / 0.71 | 0.45 / 0.31 / 0.71 (5) | 0.54 / 0.39 / 1.00 (5) | 0.88 / 0.64 / 1.00 (3) | 1.00 / 0.71 |
+| holdout_v1 (now dev) | 0.40 / 0.17 | 1.00 / 1.00 | 0.47 / 0.21 / 0.67 (21) | 0.52 / 0.27 / 1.00 (21) | 0.92 / 0.43 / 1.00 (15) | 1.00 / 0.92 |
+| idioms_v2 | 0.63 / 0.22 | 1.00 / 1.00 | 0.47 / 0.26 / 0.61 (24) | 0.56 / 0.35 / 1.00 (24) | 0.75 / 0.49 / 0.91 (15) | 1.00 / 0.94 / 0.74 (1) |
+
+(The previous version of this table listed dev_flask C as 0.46. That was double-rounded: 5/11 = 0.4545 → 0.455 →
+0.46. The correct value is 0.45.)
 
 Reading: PyFlow was developed against these sets, so its 1.0 values are **fit to dev data**, not evidence of
-generalisation. The validator raises precision from the union's 0.52–0.62 to 0.75–0.92, and Confirmed-only
-gives 1.0 precision at a recall cost. The LLM alone stays near 0.5 precision. Fix validation: 27 Fix Validated,
+generalisation. The validator raises labeled-only precision from the union's 0.52–0.62 to 0.75–0.92. Conservative
+precision rises from 0.27–0.39 to 0.43–0.64. Confirmed-only gives labeled-only precision 1.0 (one unlabeled report
+on idioms_v2) at a recall cost. The LLM alone stays near 0.5 labeled-only precision. Fix validation: 27 Fix Validated,
 0 Fix Failed, 1 Fix Inconclusive. Cost per dataset: Semgrep 9–13 s, PyFlow < 0.1 s, LLM 255–949 s, validator 7–10 s.
 
 ### 6.2 Binary
@@ -156,17 +166,30 @@ privacy, not detection. n-of-n is fragile under dropout. Inflated inputs are not
 ### 6.6 Holdouts
 `docs/HOLDOUT_RESULTS.md` (V1) and `docs/HOLDOUT_V2_RESULTS.md` (V2, one run). holdout_v2, exact scoring, adjudicated labels:
 
-| Arm | P | R | F1 |
-|---|---|---|---|
-| A Semgrep | 1.00 | 0.06 | 0.11 |
-| B PyFlow | 0.90 | 0.53 | 0.67 |
-| C LLM | 0.32 | 0.35 | 0.33 |
-| D Union | 0.50 | 0.77 | 0.61 |
-| E Fused + validator | 0.83 | 0.59 | 0.69 |
-| F Confirmed only | 1.00 | 0.53 | 0.69 |
+| Arm | Reports | TP | FP | Unlabeled | Labeled-only P | Conservative P | Overall P | R | F1 |
+|---|---|---|---|---|---|---|---|---|---|
+| A Semgrep | 1 | 1 | 0 | 0 | 1.00 | 1.00 | 1.00 | 1/17 = 0.06 | 0.11 |
+| B PyFlow | 10 | 9 | 1 | 0 | 0.90 | 0.90 | 0.90 | 9/17 = 0.53 | 0.67 |
+| C LLM | 46 | 6 | 13 | 27 | 6/19 = 0.32 | 6/46 = 0.13 | unknown | 6/17 = 0.35 | 0.33 |
+| D Union | 53 | 13 | 13 | 27 | 13/26 = 0.50 | 13/53 = 0.25 | unknown | 13/17 = 0.76 | 0.60 |
+| E Fused + validator | 33 | 10 | 2 | 21 | 10/12 = 83.33% | 10/33 = 30.30% | unknown | 10/17 = 0.59 | 0.69 |
+| F Confirmed only | 9 | 9 | 0 | 0 | 9/9 = 1.00 | 1.00 | 1.00 (9 items) | 9/17 = 0.53 | 0.69 |
 
-The dev-set values do not carry over. Validation buys precision, and its Not Reproduced verdict also removed two
-true CSRFs. Against the author's original labels E is 0.92 / 0.61 (`results/holdout_v2_sensitivity.json`).
+**Method E:**
+- Evaluation coverage 12/33 = 36.36%; unlabeled rate 21/33 = 63.64%.
+- Where the 21 unlabeled reports are: 9 in patched files, 5 in the safe decoy file, 7 elsewhere.
+- 83.33% is the precision over labelled reports only, not an overall precision.
+- 30.30% is a lower bound that assumes every unlabeled report is wrong, not a confirmed precision.
+- Overall precision is unknown.
+
+Other points:
+- D's recall and F1 were previously shown as 0.77 and 0.61 (double-rounded). They are 0.76 and 0.60.
+- The dev-set values do not carry over.
+- Validation buys labelled precision, but its Not Reproduced verdict also removed two real CSRFs.
+- F's 9/9 has a Wilson 95% interval of 0.70–1.00.
+- E vs PyFlow: McNemar p = 1.0, so no significant advantage was established.
+- Against the author's original labels E is labeled-only 0.92 / conservative 0.33 / recall 0.61
+  (`results/holdout_v2_sensitivity.json`, `audit/holdout_v2_recount.json`).
 
 ## 7. Withdrawn conclusions
 1. "Collaboration raised detection recall from 0.2": an artefact of a fixed ≥3 threshold; at ≥2 everything is detected.
@@ -182,13 +205,38 @@ true CSRFs. Against the author's original labels E is 0.92 / 0.61 (`results/hold
 - Rolling baselines absorb sustained attacks.
 - Flask signed sessions cannot be minted by the validator, so related CSRF checks end Inconclusive.
 - PyFlow on idioms_v2: the idioms were written after PyFlow existed, and route names hint at the class.
-- The frozen pipeline needed one amendment before the holdout run. Semgrep exceeded its 180 s timeout because the
-  whole lab root was bind-mounted. The fix mounts only the rules and the target. Findings were shown identical on
-  all 4 dev sets, and the change is recorded in `holdout_v2_freeze.json → amendments`.
+- **Freeze Exception:** the frozen pipeline was modified once before the holdout run.
+  - What and when: `semgrep_runner.py`, commit `5b04104`, 05:18:28, about two minutes before the run.
+  - Hashes: `811ea0d6…b974` → `4becb6aa…8455`.
+  - Why: Semgrep exceeded its frozen 180 s timeout because the whole lab root was bind-mounted.
+  - The change: only the rules and the target are mounted now. Rules, flags, image and timeout are unchanged.
+  - Regression evidence: findings were identical on 4 dev sets (`results/semgrep_mount_equivalence.json`). That is
+    a limited regression test, not a proof of equivalence for all inputs.
+  - The formal evaluation therefore did not use the unmodified original freeze. Record:
+    `holdout_v2_freeze.json → amendments`.
+- holdout_v2: two real CSRF vulnerabilities were not reproduced by the validator (SameSite=None session). Not
+  Reproduced is not evidence of safety.
+- holdout_v2: 21 of the fused arm's 33 reports are unlabeled, 14 of them in patched or decoy files. Its overall
+  precision is unknown (30.30%–83.33%).
 
 ## 9. Limitations
 - Python web code (Flask/FastAPI) only, small single-file apps. Taint is intra-module.
-- Every dataset is synthetic and LLM-authored. holdout_v2 is only one independent sample (18 vulnerabilities).
+- Every dataset is synthetic and LLM-authored. holdout_v2 is only one sample: 17 vulnerabilities after adjudication
+  (18 under the author's labels), 44 labelled cases.
+- Ground truth is incomplete. The labels do not enumerate every route × CWE, so unlabeled reports exist in every arm
+  that reports outside the 44 cases, and no population TN or FPR can be computed.
+- The holdout author and the label reviewer are the same AI model (Codex gpt-6.1-sol), so their errors may be
+  correlated. The one disagreement (H2-02) was adjudicated automatically by the AI assistant, without human expert
+  review. The adjudication is uncertain: non-reproduction plus a framework-routing argument is not proof of absence.
+  Both label sets are therefore reported.
+- The validator reads the author-provided policy (`protected_routes`, `owned_resources`). This is label-adjacent
+  information: it reveals which routes are privileged or owned, though not which are vulnerable. That creates a risk
+  of evaluation bias for access-control checks.
+- The author prompt was written by the pipeline developer and fixes the CWE list and policy schema to the pipeline's
+  scope. Results only describe performance inside that scope.
+- Statistics: E vs PyFlow McNemar p = 1.0. F's 9/9 Confirmed-only precision has a Wilson 95% interval of
+  0.70–1.00, computed on labelled reports (F has none unlabeled). No general generalisation, zero-day or real-world
+  protection claim follows from this sample.
 - The CWE set is limited to 13 ids. Business-logic flaws are out of scope.
 - The local LLM costs about 44 s per unit on an RTX 3050 4 GB.
 - The federation study uses Poisson counts. Real campaign structure may differ.
@@ -196,9 +244,10 @@ true CSRFs. Against the author's original labels E is 0.92 / 0.61 (`results/hold
 ## 10. Contribution and AI-collaboration statement
 - V1 was implemented by Google Antigravity (an AI agent) and audited by Claude Code. V2 was designed and implemented by
   Claude Code (Anthropic) under the project owner's goals, which GPT helped formulate.
-- holdout_v2 was written by OpenAI Codex (gpt-6.1-sol) in an isolated container. Its labels were reviewed by a second,
-  separate Codex session that saw only the code and the policy. Disagreements are recorded in
-  `docs/holdout_provenance/holdout_v2_label_review.json`.
+- holdout_v2 was written by OpenAI Codex (gpt-6.1-sol) in an isolated container. Its labels were cross-checked by a
+  second, separate Codex session (the same model) that saw only the code, the policy and the unlabelled candidates.
+  The one disagreement was adjudicated automatically by Claude Code. No human expert reviewed the labels.
+  Disagreements are recorded in `docs/holdout_provenance/v2/holdout_v2_label_review.json`.
 - All "Confirmed"/"Validated" statements are automatic oracle results. The project owner has not independently
   re-verified each finding, unless a section explicitly says so.
 

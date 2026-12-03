@@ -54,9 +54,14 @@ def count(pred, lab):
     Ps = Fraction(len(tp), len(pred)) if pred else None  # strict: unlabeled counted as wrong
     F1s = 2 * Ps * Rr / (Ps + Rr) if Ps and (Ps + Rr) else Fraction(0)
     f = lambda x: None if x is None else {"exact": f"{x.numerator}/{x.denominator}", "dec4": round(float(x), 4)}
-    return {"reported": len(pred), "tp": len(tp), "fp": len(fp), "fn": len(fn), "tn_labelled_negatives": len(tn),
-            "unlabeled": len(unl), "precision_labelled": f(P), "recall": f(Rr), "f1_labelled": f(F1),
-            "precision_strict_unlabeled_as_fp": f(Ps), "f1_strict": f(F1s),
+    # Ratios of counts are written unreduced (e.g. 12/33, not 4/11) so the counts stay visible.
+    raw = lambda a, b: {"exact": f"{a}/{b}", "dec4": round(a / b, 4)} if b else None
+    nt, nf, nu, nr = len(tp), len(fp), len(unl), len(pred)
+    return {"reported": nr, "tp": nt, "fp": nf, "fn": len(fn), "tn_labelled_negatives": len(tn),
+            "unlabeled": nu, "precision_labelled": raw(nt, nt + nf), "recall": raw(nt, len(pos)), "f1_labelled": f(F1),
+            "precision_strict_unlabeled_as_fp": raw(nt, nr), "f1_strict": f(F1s),
+            "evaluation_coverage": raw(nt + nf, nr), "unlabeled_rate": raw(nu, nr),
+            "overall_precision": "unknown" if nu else raw(nt, nt + nf),
             "tp_items": sorted(map(list, tp)), "fp_items": sorted(map(list, fp)), "fn_items": sorted(map(list, fn)),
             "unlabeled_items": sorted(map(list, unl))}
 
@@ -83,6 +88,27 @@ def main():
         out["crosscheck"][arm] = {"stored": stored, "recomputed": mine, "counts_match": stored == mine,
                                   "items_match": items_ok, "stored_rounded": {x: s[x] for x in
                                                                               ("precision", "recall", "f1")}}
+    # Family mode: sets are not rebuilt (the family map lives in the pipeline); fractions are recomputed from the
+    # stored integer counts so that rounding happens once.
+    fr = lambda a, b: {"exact": f"{a}/{b}", "dec4": round(a / b, 4)} if b else None
+    out["family_from_stored_counts"] = {
+        arm: {"tp": s["family"]["tp"], "fp": s["family"]["fp"], "fn": s["family"]["fn"],
+              "unlabeled": s["family"]["unlabeled"],
+              "precision_labelled": fr(s["family"]["tp"], s["family"]["tp"] + s["family"]["fp"]),
+              "precision_strict": fr(s["family"]["tp"], s["family"]["tp"] + s["family"]["fp"] + s["family"]["unlabeled"]),
+              "recall": fr(s["family"]["tp"], s["family"]["tp"] + s["family"]["fn"]),
+              "stored_rounded": {x: s["family"][x] for x in ("precision", "recall", "f1")}}
+        for arm, s in R["arms"].items()}
+    # Dev sets (results/v2_experiment.json): same disclosure from stored integer counts.
+    dev = json.loads((LAB / "results" / "v2_experiment.json").read_text(encoding="utf-8"))
+    out["dev_sets_from_stored_counts"] = {
+        d["dataset"]: {arm: {"tp": v["exact"]["tp"], "fp": v["exact"]["fp"], "fn": v["exact"]["fn"],
+                             "unlabeled": v["exact"]["unlabeled"],
+                             "precision_labelled": fr(v["exact"]["tp"], v["exact"]["tp"] + v["exact"]["fp"]),
+                             "precision_strict": fr(v["exact"]["tp"], v["exact"]["tp"] + v["exact"]["fp"]
+                                                    + v["exact"]["unlabeled"]),
+                             "recall": fr(v["exact"]["tp"], v["exact"]["tp"] + v["exact"]["fn"])}
+                       for arm, v in d["arms"].items()} for d in dev}
     out["status_counts"] = Counter(f["status"] for f in R["fused"])
     out["validator_verdicts"] = Counter(v["verdict"] for v in R["verdicts"])
     out["fix_validation"] = R["fix_validation"]
@@ -102,6 +128,19 @@ def main():
               f" R={d['author']['recall']['dec4']} | match={out['crosscheck'][arm]['counts_match']}"
               f"/{out['crosscheck'][arm]['items_match']}")
     print("statuses:", dict(out["status_counts"]), "verdicts:", dict(out["validator_verdicts"]))
+    for arm, a in out["arms"].items():
+        a = a["adjudicated"]
+        if a["unlabeled"]:
+            print(f"  {arm[:40]:40} coverage={a['evaluation_coverage']['exact']} ({a['evaluation_coverage']['dec4']}) "
+                  f"unlabeled_rate={a['unlabeled_rate']['dec4']} overall_precision={a['overall_precision']}")
+    for arm, a in out["family_from_stored_counts"].items():
+        print(f"  family {arm[:30]:30} P={a['precision_labelled']['exact']}({a['precision_labelled']['dec4']}) "
+              f"Pstrict={a['precision_strict']['dec4']} R={a['recall']['exact']}({a['recall']['dec4']}) "
+              f"stored={a['stored_rounded']}")
+    u = out["arms"]["E Fused + validator (reported statuses)"]["adjudicated"]["unlabeled_items"]
+    print("E unlabeled by location:", {"patched (_fixed)": sum("_fixed" in x[0] for x in u),
+                                       "decoy (ops_console.py)": sum(x[0] == "ops_console.py" for x in u),
+                                       "other": sum("_fixed" not in x[0] and x[0] != "ops_console.py" for x in u)})
 
 
 if __name__ == "__main__":

@@ -75,6 +75,18 @@
      "exact": "1/9",
      "dec4": 0.1111
     },
+    "evaluation_coverage": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "unlabeled_rate": {
+     "exact": "0/1",
+     "dec4": 0.0
+    },
+    "overall_precision": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
     "tp_items": [
      [
       "ledger_service.py",
@@ -193,6 +205,18 @@
     "f1_strict": {
      "exact": "2/19",
      "dec4": 0.1053
+    },
+    "evaluation_coverage": {
+     "exact": "1/1",
+     "dec4": 1.0
+    },
+    "unlabeled_rate": {
+     "exact": "0/1",
+     "dec4": 0.0
+    },
+    "overall_precision": {
+     "exact": "1/1",
+     "dec4": 1.0
     },
     "tp_items": [
      [
@@ -320,6 +344,18 @@
      "exact": "2/3",
      "dec4": 0.6667
     },
+    "evaluation_coverage": {
+     "exact": "10/10",
+     "dec4": 1.0
+    },
+    "unlabeled_rate": {
+     "exact": "0/10",
+     "dec4": 0.0
+    },
+    "overall_precision": {
+     "exact": "9/10",
+     "dec4": 0.9
+    },
     "tp_items": [
      [
       "clinic_portal.py",
@@ -426,11 +462,11 @@
     "tn_labelled_negatives": 26,
     "unlabeled": 0,
     "precision_labelled": {
-     "exact": "1/1",
+     "exact": "10/10",
      "dec4": 1.0
     },
     "recall": {
-     "exact": "5/9",
+     "exact": "10/18",
      "dec4": 0.5556
     },
     "f1_labelled": {
@@ -438,12 +474,24 @@
      "dec4": 0.7143
     },
     "precision_strict_unlabeled_as_fp": {
-     "exact": "1/1",
+     "exact": "10/10",
      "dec4": 1.0
     },
     "f1_strict": {
      "exact": "5/7",
      "dec4": 0.7143
+    },
+    "evaluation_coverage": {
+     "exact": "10/10",
+     "dec4": 1.0
+    },
+    "unlabeled_rate": {
+     "exact": "0/10",
+     "dec4": 0.0
+    },
+    "overall_precision": {
+     "exact": "10/10",
+     "dec4": 1.0
     },
     "tp_items": [
      [
@@ -564,13 +612,22 @@
      "dec4": 0.3333
     },
     "precision_strict_unlabeled_as_fp": {
-     "exact": "3/23",
+     "exact": "6/46",
      "dec4": 0.1304
     },
     "f1_strict": {
      "exact": "4/21",
      "dec4": 0.1905
     },
+    "evaluation_coverage": {
+     "exact": "19/46",
+     "dec4": 0.413
+    },
+    "unlabeled_rate": {
+     "exact": "27/46",
+     "dec4": 0.587
+    },
+    "overall_precision": "unknown",
     "tp_items": [
      [
       "clinic_portal.py",
@@ -892,6 +949,15 @@
      "exact": "7/32",
      "dec4": 0.2188
     },
+    "evaluation_coverage": {
+     "exact": "19/46",
+     "dec4": 0.413
+    },
+    "unlabeled_rate": {
+     "exact": "27/46",
+     "dec4": 0.587
+    },
+    "overall_precision": "unknown",
     "tp_items": [
      [
       "clinic_portal.py",
@@ -1196,7 +1262,7 @@
     "tn_labelled_negatives": 15,
     "unlabeled": 23,
     "precision_labelled": {
-     "exact": "1/3",
+     "exact": "6/18",
      "dec4": 0.3333
     },
     "recall": {
@@ -1215,6 +1281,15 @@
      "exact": "6/29",
      "dec4": 0.2069
     },
+    "evaluation_coverage": {
+     "exact": "18/41",
+     "dec4": 0.439
+    },
+    "unlabeled_rate": {
+     "exact": "23/41",
+     "dec4": 0.561
+    },
+    "overall_precision": "unknown",
     "tp_items": [
      [
       "clinic_portal.py",
@@ -1511,6 +1586,15 @@
      "exact": "14/59",
      "dec4": 0.2373
     },
+    "evaluation_coverage": {
+     "exact": "18/41",
+     "dec4": 0.439
+    },
+    "unlabeled_rate": {
+     "exact": "23/41",
+     "dec4": 0.561
+    },
+    "overall_precision": "unknown",
     "tp_items": [
      [
       "clinic_portal.py",
@@ -1790,7 +1874,7 @@
     "tn_labelled_negatives": 14,
     "unlabeled": 27,
     "precision_labelled": {
-     "exact": "1/2",
+     "exact": "13/26",
      "dec4": 0.5
     },
     "recall": {
@@ -1809,6 +1893,15 @@
      "exact": "13/35",
      "dec4": 0.3714
     },
+    "evaluation_coverage": {
+     "exact": "26/53",
+     "dec4": 0.4906
+    },
+    "unlabeled_rate": {
+     "exact": "27/53",
+     "dec4": 0.5094
+    },
+    "overall_precision": "unknown",
     "tp_items": [
      [
       "clinic_portal.py",
@@ -2111,11 +2204,11 @@
     "tn_labelled_negatives": 14,
     "unlabeled": 27,
     "precision_labelled": {
-     "exact": "7/13",
+     "exact": "14/26",
      "dec4": 0.5385
     },
     "recall": {
-     "exact": "7/9",
+     "exact": "14/18",
      "dec4": 0.7778
     },
     "f1_labelled": {
@@ -2130,6 +2223,15 @@
      "exact": "28/71",
      "dec4": 0.3944
     },
+    "evaluation_coverage": {
+     "exact": "26/53",
+     "dec4": 0.4906
+    },
+    "unlabeled_rate": {
+     "exact": "27/53",
+     "dec4": 0.5094
+    },
+    "overall_precision": "unknown",
     "tp_items": [
      [
       "clinic_portal.py",
@@ -2434,7 +2536,7 @@
     "tn_labelled_negatives": 25,
     "unlabeled": 21,
     "precision_labelled": {
-     "exact": "5/6",
+     "exact": "10/12",
      "dec4": 0.8333
     },
     "recall": {
@@ -2453,6 +2555,15 @@
      "exact": "2/5",
      "dec4": 0.4
     },
+    "evaluation_coverage": {
+     "exact": "12/33",
+     "dec4": 0.3636
+    },
+    "unlabeled_rate": {
+     "exact": "21/33",
+     "dec4": 0.6364
+    },
+    "overall_precision": "unknown",
     "tp_items": [
      [
       "clinic_portal.py",
@@ -2682,13 +2793,22 @@
      "dec4": 0.7333
     },
     "precision_strict_unlabeled_as_fp": {
-     "exact": "1/3",
+     "exact": "11/33",
      "dec4": 0.3333
     },
     "f1_strict": {
      "exact": "22/51",
      "dec4": 0.4314
     },
+    "evaluation_coverage": {
+     "exact": "12/33",
+     "dec4": 0.3636
+    },
+    "unlabeled_rate": {
+     "exact": "21/33",
+     "dec4": 0.6364
+    },
+    "overall_precision": "unknown",
     "tp_items": [
      [
       "clinic_portal.py",
@@ -2908,7 +3028,7 @@
     "tn_labelled_negatives": 27,
     "unlabeled": 0,
     "precision_labelled": {
-     "exact": "1/1",
+     "exact": "9/9",
      "dec4": 1.0
     },
     "recall": {
@@ -2920,12 +3040,24 @@
      "dec4": 0.6923
     },
     "precision_strict_unlabeled_as_fp": {
-     "exact": "1/1",
+     "exact": "9/9",
      "dec4": 1.0
     },
     "f1_strict": {
      "exact": "9/13",
      "dec4": 0.6923
+    },
+    "evaluation_coverage": {
+     "exact": "9/9",
+     "dec4": 1.0
+    },
+    "unlabeled_rate": {
+     "exact": "0/9",
+     "dec4": 0.0
+    },
+    "overall_precision": {
+     "exact": "9/9",
+     "dec4": 1.0
     },
     "tp_items": [
      [
@@ -3027,11 +3159,11 @@
     "tn_labelled_negatives": 26,
     "unlabeled": 0,
     "precision_labelled": {
-     "exact": "1/1",
+     "exact": "9/9",
      "dec4": 1.0
     },
     "recall": {
-     "exact": "1/2",
+     "exact": "9/18",
      "dec4": 0.5
     },
     "f1_labelled": {
@@ -3039,12 +3171,24 @@
      "dec4": 0.6667
     },
     "precision_strict_unlabeled_as_fp": {
-     "exact": "1/1",
+     "exact": "9/9",
      "dec4": 1.0
     },
     "f1_strict": {
      "exact": "2/3",
      "dec4": 0.6667
+    },
+    "evaluation_coverage": {
+     "exact": "9/9",
+     "dec4": 1.0
+    },
+    "unlabeled_rate": {
+     "exact": "0/9",
+     "dec4": 0.0
+    },
+    "overall_precision": {
+     "exact": "9/9",
+     "dec4": 1.0
     },
     "tp_items": [
      [
@@ -3291,6 +3435,683 @@
     "precision": 1.0,
     "recall": 0.529,
     "f1": 0.692
+   }
+  }
+ },
+ "family_from_stored_counts": {
+  "A Semgrep (all findings)": {
+   "tp": 1,
+   "fp": 0,
+   "fn": 16,
+   "unlabeled": 0,
+   "precision_labelled": {
+    "exact": "1/1",
+    "dec4": 1.0
+   },
+   "precision_strict": {
+    "exact": "1/1",
+    "dec4": 1.0
+   },
+   "recall": {
+    "exact": "1/17",
+    "dec4": 0.0588
+   },
+   "stored_rounded": {
+    "precision": 1.0,
+    "recall": 0.059,
+    "f1": 0.111
+   }
+  },
+  "B PyFlow (>= medium)": {
+   "tp": 9,
+   "fp": 1,
+   "fn": 8,
+   "unlabeled": 0,
+   "precision_labelled": {
+    "exact": "9/10",
+    "dec4": 0.9
+   },
+   "precision_strict": {
+    "exact": "9/10",
+    "dec4": 0.9
+   },
+   "recall": {
+    "exact": "9/17",
+    "dec4": 0.5294
+   },
+   "stored_rounded": {
+    "precision": 0.9,
+    "recall": 0.529,
+    "f1": 0.667
+   }
+  },
+  "C LLM qwen2.5:7b (all)": {
+   "tp": 7,
+   "fp": 17,
+   "fn": 10,
+   "unlabeled": 20,
+   "precision_labelled": {
+    "exact": "7/24",
+    "dec4": 0.2917
+   },
+   "precision_strict": {
+    "exact": "7/44",
+    "dec4": 0.1591
+   },
+   "recall": {
+    "exact": "7/17",
+    "dec4": 0.4118
+   },
+   "stored_rounded": {
+    "precision": 0.292,
+    "recall": 0.412,
+    "f1": 0.341
+   }
+  },
+  "C' LLM qwen2.5:7b (>= medium)": {
+   "tp": 7,
+   "fp": 16,
+   "fn": 10,
+   "unlabeled": 18,
+   "precision_labelled": {
+    "exact": "7/23",
+    "dec4": 0.3043
+   },
+   "precision_strict": {
+    "exact": "7/41",
+    "dec4": 0.1707
+   },
+   "recall": {
+    "exact": "7/17",
+    "dec4": 0.4118
+   },
+   "stored_rounded": {
+    "precision": 0.304,
+    "recall": 0.412,
+    "f1": 0.35
+   }
+  },
+  "D Union A+B+C, no validation": {
+   "tp": 13,
+   "fp": 17,
+   "fn": 4,
+   "unlabeled": 20,
+   "precision_labelled": {
+    "exact": "13/30",
+    "dec4": 0.4333
+   },
+   "precision_strict": {
+    "exact": "13/50",
+    "dec4": 0.26
+   },
+   "recall": {
+    "exact": "13/17",
+    "dec4": 0.7647
+   },
+   "stored_rounded": {
+    "precision": 0.433,
+    "recall": 0.765,
+    "f1": 0.553
+   }
+  },
+  "E Fused + validator (reported statuses)": {
+   "tp": 10,
+   "fp": 6,
+   "fn": 7,
+   "unlabeled": 17,
+   "precision_labelled": {
+    "exact": "10/16",
+    "dec4": 0.625
+   },
+   "precision_strict": {
+    "exact": "10/33",
+    "dec4": 0.303
+   },
+   "recall": {
+    "exact": "10/17",
+    "dec4": 0.5882
+   },
+   "stored_rounded": {
+    "precision": 0.625,
+    "recall": 0.588,
+    "f1": 0.606
+   }
+  },
+  "F Fused + validator (Confirmed only)": {
+   "tp": 9,
+   "fp": 0,
+   "fn": 8,
+   "unlabeled": 0,
+   "precision_labelled": {
+    "exact": "9/9",
+    "dec4": 1.0
+   },
+   "precision_strict": {
+    "exact": "9/9",
+    "dec4": 1.0
+   },
+   "recall": {
+    "exact": "9/17",
+    "dec4": 0.5294
+   },
+   "stored_rounded": {
+    "precision": 1.0,
+    "recall": 0.529,
+    "f1": 0.692
+   }
+  }
+ },
+ "dev_sets_from_stored_counts": {
+  "dev_fastapi": {
+   "A Semgrep (all findings)": {
+    "tp": 5,
+    "fp": 1,
+    "fn": 3,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "5/6",
+     "dec4": 0.8333
+    },
+    "precision_strict": {
+     "exact": "5/6",
+     "dec4": 0.8333
+    },
+    "recall": {
+     "exact": "5/8",
+     "dec4": 0.625
+    }
+   },
+   "B PyFlow (>= medium)": {
+    "tp": 8,
+    "fp": 0,
+    "fn": 0,
+    "unlabeled": 1,
+    "precision_labelled": {
+     "exact": "8/8",
+     "dec4": 1.0
+    },
+    "precision_strict": {
+     "exact": "8/9",
+     "dec4": 0.8889
+    },
+    "recall": {
+     "exact": "8/8",
+     "dec4": 1.0
+    }
+   },
+   "C LLM qwen2.5:7b (all)": {
+    "tp": 4,
+    "fp": 4,
+    "fn": 4,
+    "unlabeled": 12,
+    "precision_labelled": {
+     "exact": "4/8",
+     "dec4": 0.5
+    },
+    "precision_strict": {
+     "exact": "4/20",
+     "dec4": 0.2
+    },
+    "recall": {
+     "exact": "4/8",
+     "dec4": 0.5
+    }
+   },
+   "C' LLM qwen2.5:7b (>= medium)": {
+    "tp": 4,
+    "fp": 4,
+    "fn": 4,
+    "unlabeled": 11,
+    "precision_labelled": {
+     "exact": "4/8",
+     "dec4": 0.5
+    },
+    "precision_strict": {
+     "exact": "4/19",
+     "dec4": 0.2105
+    },
+    "recall": {
+     "exact": "4/8",
+     "dec4": 0.5
+    }
+   },
+   "D Union A+B+C, no validation": {
+    "tp": 8,
+    "fp": 5,
+    "fn": 0,
+    "unlabeled": 13,
+    "precision_labelled": {
+     "exact": "8/13",
+     "dec4": 0.6154
+    },
+    "precision_strict": {
+     "exact": "8/26",
+     "dec4": 0.3077
+    },
+    "recall": {
+     "exact": "8/8",
+     "dec4": 1.0
+    }
+   },
+   "E Fused + validator (reported statuses)": {
+    "tp": 8,
+    "fp": 1,
+    "fn": 0,
+    "unlabeled": 9,
+    "precision_labelled": {
+     "exact": "8/9",
+     "dec4": 0.8889
+    },
+    "precision_strict": {
+     "exact": "8/18",
+     "dec4": 0.4444
+    },
+    "recall": {
+     "exact": "8/8",
+     "dec4": 1.0
+    }
+   },
+   "F Fused + validator (Confirmed only)": {
+    "tp": 7,
+    "fp": 0,
+    "fn": 1,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "7/7",
+     "dec4": 1.0
+    },
+    "precision_strict": {
+     "exact": "7/7",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "7/8",
+     "dec4": 0.875
+    }
+   }
+  },
+  "dev_flask": {
+   "A Semgrep (all findings)": {
+    "tp": 4,
+    "fp": 0,
+    "fn": 3,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "4/4",
+     "dec4": 1.0
+    },
+    "precision_strict": {
+     "exact": "4/4",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "4/7",
+     "dec4": 0.5714
+    }
+   },
+   "B PyFlow (>= medium)": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "5/5",
+     "dec4": 1.0
+    },
+    "precision_strict": {
+     "exact": "5/5",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "5/7",
+     "dec4": 0.7143
+    }
+   },
+   "C LLM qwen2.5:7b (all)": {
+    "tp": 5,
+    "fp": 6,
+    "fn": 2,
+    "unlabeled": 5,
+    "precision_labelled": {
+     "exact": "5/11",
+     "dec4": 0.4545
+    },
+    "precision_strict": {
+     "exact": "5/16",
+     "dec4": 0.3125
+    },
+    "recall": {
+     "exact": "5/7",
+     "dec4": 0.7143
+    }
+   },
+   "C' LLM qwen2.5:7b (>= medium)": {
+    "tp": 5,
+    "fp": 4,
+    "fn": 2,
+    "unlabeled": 3,
+    "precision_labelled": {
+     "exact": "5/9",
+     "dec4": 0.5556
+    },
+    "precision_strict": {
+     "exact": "5/12",
+     "dec4": 0.4167
+    },
+    "recall": {
+     "exact": "5/7",
+     "dec4": 0.7143
+    }
+   },
+   "D Union A+B+C, no validation": {
+    "tp": 7,
+    "fp": 6,
+    "fn": 0,
+    "unlabeled": 5,
+    "precision_labelled": {
+     "exact": "7/13",
+     "dec4": 0.5385
+    },
+    "precision_strict": {
+     "exact": "7/18",
+     "dec4": 0.3889
+    },
+    "recall": {
+     "exact": "7/7",
+     "dec4": 1.0
+    }
+   },
+   "E Fused + validator (reported statuses)": {
+    "tp": 7,
+    "fp": 1,
+    "fn": 0,
+    "unlabeled": 3,
+    "precision_labelled": {
+     "exact": "7/8",
+     "dec4": 0.875
+    },
+    "precision_strict": {
+     "exact": "7/11",
+     "dec4": 0.6364
+    },
+    "recall": {
+     "exact": "7/7",
+     "dec4": 1.0
+    }
+   },
+   "F Fused + validator (Confirmed only)": {
+    "tp": 5,
+    "fp": 0,
+    "fn": 2,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "5/5",
+     "dec4": 1.0
+    },
+    "precision_strict": {
+     "exact": "5/5",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "5/7",
+     "dec4": 0.7143
+    }
+   }
+  },
+  "holdout_v1": {
+   "A Semgrep (all findings)": {
+    "tp": 2,
+    "fp": 3,
+    "fn": 10,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "2/5",
+     "dec4": 0.4
+    },
+    "precision_strict": {
+     "exact": "2/5",
+     "dec4": 0.4
+    },
+    "recall": {
+     "exact": "2/12",
+     "dec4": 0.1667
+    }
+   },
+   "B PyFlow (>= medium)": {
+    "tp": 12,
+    "fp": 0,
+    "fn": 0,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "12/12",
+     "dec4": 1.0
+    },
+    "precision_strict": {
+     "exact": "12/12",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "12/12",
+     "dec4": 1.0
+    }
+   },
+   "C LLM qwen2.5:7b (all)": {
+    "tp": 8,
+    "fp": 9,
+    "fn": 4,
+    "unlabeled": 21,
+    "precision_labelled": {
+     "exact": "8/17",
+     "dec4": 0.4706
+    },
+    "precision_strict": {
+     "exact": "8/38",
+     "dec4": 0.2105
+    },
+    "recall": {
+     "exact": "8/12",
+     "dec4": 0.6667
+    }
+   },
+   "C' LLM qwen2.5:7b (>= medium)": {
+    "tp": 8,
+    "fp": 8,
+    "fn": 4,
+    "unlabeled": 16,
+    "precision_labelled": {
+     "exact": "8/16",
+     "dec4": 0.5
+    },
+    "precision_strict": {
+     "exact": "8/32",
+     "dec4": 0.25
+    },
+    "recall": {
+     "exact": "8/12",
+     "dec4": 0.6667
+    }
+   },
+   "D Union A+B+C, no validation": {
+    "tp": 12,
+    "fp": 11,
+    "fn": 0,
+    "unlabeled": 21,
+    "precision_labelled": {
+     "exact": "12/23",
+     "dec4": 0.5217
+    },
+    "precision_strict": {
+     "exact": "12/44",
+     "dec4": 0.2727
+    },
+    "recall": {
+     "exact": "12/12",
+     "dec4": 1.0
+    }
+   },
+   "E Fused + validator (reported statuses)": {
+    "tp": 12,
+    "fp": 1,
+    "fn": 0,
+    "unlabeled": 15,
+    "precision_labelled": {
+     "exact": "12/13",
+     "dec4": 0.9231
+    },
+    "precision_strict": {
+     "exact": "12/28",
+     "dec4": 0.4286
+    },
+    "recall": {
+     "exact": "12/12",
+     "dec4": 1.0
+    }
+   },
+   "F Fused + validator (Confirmed only)": {
+    "tp": 11,
+    "fp": 0,
+    "fn": 1,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "11/11",
+     "dec4": 1.0
+    },
+    "precision_strict": {
+     "exact": "11/11",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "11/12",
+     "dec4": 0.9167
+    }
+   }
+  },
+  "idioms_v2": {
+   "A Semgrep (all findings)": {
+    "tp": 5,
+    "fp": 3,
+    "fn": 18,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "5/8",
+     "dec4": 0.625
+    },
+    "precision_strict": {
+     "exact": "5/8",
+     "dec4": 0.625
+    },
+    "recall": {
+     "exact": "5/23",
+     "dec4": 0.2174
+    }
+   },
+   "B PyFlow (>= medium)": {
+    "tp": 23,
+    "fp": 0,
+    "fn": 0,
+    "unlabeled": 0,
+    "precision_labelled": {
+     "exact": "23/23",
+     "dec4": 1.0
+    },
+    "precision_strict": {
+     "exact": "23/23",
+     "dec4": 1.0
+    },
+    "recall": {
+     "exact": "23/23",
+     "dec4": 1.0
+    }
+   },
+   "C LLM qwen2.5:7b (all)": {
+    "tp": 14,
+    "fp": 16,
+    "fn": 9,
+    "unlabeled": 24,
+    "precision_labelled": {
+     "exact": "14/30",
+     "dec4": 0.4667
+    },
+    "precision_strict": {
+     "exact": "14/54",
+     "dec4": 0.2593
+    },
+    "recall": {
+     "exact": "14/23",
+     "dec4": 0.6087
+    }
+   },
+   "C' LLM qwen2.5:7b (>= medium)": {
+    "tp": 14,
+    "fp": 16,
+    "fn": 9,
+    "unlabeled": 23,
+    "precision_labelled": {
+     "exact": "14/30",
+     "dec4": 0.4667
+    },
+    "precision_strict": {
+     "exact": "14/53",
+     "dec4": 0.2642
+    },
+    "recall": {
+     "exact": "14/23",
+     "dec4": 0.6087
+    }
+   },
+   "D Union A+B+C, no validation": {
+    "tp": 23,
+    "fp": 18,
+    "fn": 0,
+    "unlabeled": 24,
+    "precision_labelled": {
+     "exact": "23/41",
+     "dec4": 0.561
+    },
+    "precision_strict": {
+     "exact": "23/65",
+     "dec4": 0.3538
+    },
+    "recall": {
+     "exact": "23/23",
+     "dec4": 1.0
+    }
+   },
+   "E Fused + validator (reported statuses)": {
+    "tp": 21,
+    "fp": 7,
+    "fn": 2,
+    "unlabeled": 15,
+    "precision_labelled": {
+     "exact": "21/28",
+     "dec4": 0.75
+    },
+    "precision_strict": {
+     "exact": "21/43",
+     "dec4": 0.4884
+    },
+    "recall": {
+     "exact": "21/23",
+     "dec4": 0.913
+    }
+   },
+   "F Fused + validator (Confirmed only)": {
+    "tp": 17,
+    "fp": 0,
+    "fn": 6,
+    "unlabeled": 1,
+    "precision_labelled": {
+     "exact": "17/17",
+     "dec4": 1.0
+    },
+    "precision_strict": {
+     "exact": "17/18",
+     "dec4": 0.9444
+    },
+    "recall": {
+     "exact": "17/23",
+     "dec4": 0.7391
+    }
    }
   }
  },

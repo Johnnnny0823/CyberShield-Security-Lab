@@ -7,7 +7,15 @@
 
 ---
 
-## 1. 判定：**CONDITIONAL GO**
+> **修訂紀錄（同日，Documentation Correction & Research Integrity Closure）：** C1–C5 與 C7(b)(c) 已在文件中修正，C6 已加入限制。
+> 修正過程中另外發現三項：
+> 1. 開發集表格有一處二次取整：dev_flask 的 LLM 原寫 0.46，正確為 0.45。
+> 2. 開發集同樣有未標註回報。
+> 3. 本報告的早期版本寫入了本機使用者路徑和作者 email。
+>
+> 結果見 §11。判定更新見 §11.5。§1–§10 保留稽核當時的原文，只移除了個人資訊。
+
+## 1. 判定：**CONDITIONAL GO**（稽核當時；更新後判定見 §11.5）
 
 支持 GO 的證據：
 - 所有計數都能從儲存的原始證據獨立重現：7 個方法的 TP/FP/FN/未標註數量與項目清單，和評分器的輸出逐項一致。
@@ -110,7 +118,7 @@ E 和 B 在 17 個漏洞上互有獨得（E 獨得 4、B 獨得 3），exact McN
 - 防重跑只靠「結果檔已存在就拒絕」，不是防竄改機制。可信度依賴 git 歷史。
 
 ### 3.2 Freeze Exception：Semgrep 掛載範圍
-- 修改前後的 SHA-256：`811ea0d6…b974` → `4becb6aa…8455`，兩者都記在凍結檔的 `amendments`。備份在 `[local-user-dir]\.claude\backups\2026-12-03\semgrep_runner.py.bak`。
+- 修改前後的 SHA-256：`811ea0d6…b974` → `4becb6aa…8455`，兩者都記在凍結檔的 `amendments`。修改前的檔案也另存了一份本機備份（不在 repo 內）。
 - 影響分析：
   - **跨檔分析**：Semgrep OSS 只做單檔分析，規則檔也沒有 interfile 設定，所以沒有跨檔分析可受影響。
   - **規則載入**：只有一個規則檔，掛在與原本相同的容器路徑，所以規則 ID（`workspace.rules.*`）不變。規則檔沒有 `paths`、`include`、`exclude`。
@@ -211,11 +219,11 @@ E 和 B 在 17 個漏洞上互有獨得（E 獨得 4、B 獨得 3），exact McN
 **排除或需決定**
 - `results/llm_cache/`（289 個檔案，其中 118 個已追蹤、171 個未追蹤）：要嘛全部提交以利重現，要嘛只附雜湊清單。
 - `docs/holdout_provenance/` 中提到本機路徑的說明要再檢查一次。
-- **commit metadata 含個人 email（[redacted-email]）**：公開前決定是否改用 noreply。
+- **commit metadata 含作者的個人 email**：公開前決定是否改用 GitHub noreply（見 §11）。
 - Dashboard（`lab/v2-dashboard`）建議以截圖或靜態匯出呈現，不要公開整個 CyberShield 前端分支。
 
 **已查核**
-- 已追蹤的檔案中沒有找到 API 金鑰、token、私鑰、`.env`，也沒有 [local-user] 等本機帳號路徑。
+- 已追蹤的檔案中沒有找到 API 金鑰、token、私鑰、`.env`，也沒有本機帳號路徑（但本報告的早期版本有，見 §11）。
 - Dashboard 的 Lab 頁面沒有登入密碼或個人資訊；其資料檔與 lab 的 `results/integration_bundle.json` 雜湊相同。
 - Dashboard 各頁都標示合成或模擬（5 個頁面有明確字樣，加上全站共用的頁首說明）。
 
@@ -230,3 +238,96 @@ E 和 B 在 17 個漏洞上互有獨得（E 獨得 4、B 獨得 3），exact McN
   - `lab/v2` 位於 `a3665b5`。工作區唯一未提交的是 `results/llm_cache/` 中 171 個新快取，加上本次稽核新增的檔案。
   - `lab/v2-dashboard` 位於 `10fe8f7`，工作區乾淨，相對 main 改動 13 個檔案。
 - `D:\CyberSC` main 位於 `416f1d8`，工作區 0 個變更，功能凍結維持。
+
+---
+
+## 11. 收尾：文件修正與研究誠信結案（2026-12-03）
+
+範圍：只修正文件、指標呈現、失效路徑與說明文字。**沒有修改偵測規則、融合邏輯、評分邏輯、Ground Truth、凍結證據或任何原始輸出，也沒有重新執行 holdout_v2。**
+
+### 11.1 修正清單
+| 項目 | 處理 | 位置 |
+|---|---|---|
+| C1 未標註回報 | 所有引用精確率的地方都改為同時列出：回報數、TP、FP、未標註、評估覆蓋率、有標籤精確率、保守精確率、整體精確率（有未標註時為「未知」）。適用於**每一個**有未標註回報的方法（holdout_v2 的 C、C′、D、E，各開發集的 B、C、D、E、F），不只 E。E 的 21 個未標註回報依位置拆分為：修補版 9、誘餌檔 5、其他 7。 | `HOLDOUT_V2_RESULTS.md`、`V2_REPORT.md` §6.1／§6.6／§8／§9、`README.md`、bundle 評估文字、Dashboard 表格 |
+| C2 取整 | 所有比值改由整數計數計算，只在顯示時四捨五入一次（half-up）。修正內容：D Recall 0.77 → 0.76，D F1 0.61 → 0.60，family 模式 D Recall 0.77 → 0.76，dev_flask C 精確率 0.46 → 0.45。原作者標籤版的數值全部重新核對，沒有發現錯誤。 | 同上；Dashboard 的 `ratio()` 以整數運算計算 |
+| C3 Freeze Exception | 全部改稱 Freeze Exception。保留時間序、修改前後雜湊、diff 位置、修改理由與 4 個開發集的回歸證據，並明寫「4 組回歸測試不等於全面等價證明」以及「正式評估並非使用未經修改的原始凍結管線」。 | `HOLDOUT_V2_RESULTS.md`、`V2_REPORT.md` §8、bundle |
+| C4 等價性用語 | 文件改寫為「規則、旗標、映像檔未變；掃描環境縮小；等價性只在 4 個開發集上實測」。`holdout_v2_freeze.json` 是凍結證據，維持不動。 | 同上 |
+| C5 獨立性 | 「independent label review」全部改為「AI 交叉複核（與作者同一模型）、AI 自動裁決、無人類專家」。 | `V2_REPORT.md` §3／§9／§10、bundle |
+| C6 policy | 揭露驗證器讀取作者提供的 policy，屬於與標籤相鄰的資訊，有評估偏差風險。 | `HOLDOUT_V2_RESULTS.md` 限制、`V2_REPORT.md` §9 |
+| C7(b) bundle 來源 | 不重建 bundle。完整重建會重新量測聯防耗時與位元組數，並更新 STIX 時間戳，等於改動證據。改為只替換 `studies.evaluation`，並加上 `evaluation_text_corrected` 欄位說明。其餘事件與研究資料逐位元組不變，SARIF 和 STIX 與修正前完全相同。 | `audit/splice_bundle_evaluation.py` |
+| C7(c) 失效路徑 | 改為 `docs/holdout_provenance/v2/holdout_v2_label_review.json`。 | `V2_REPORT.md` §10 |
+| 新增：H2-02、CSRF、ledger 標籤爭議 | 明確寫出 H2-02 的裁決不確定性，兩組標籤都保留；兩個 CSRF 未重現，寫明「未重現 ≠ 安全」；ledger 修補版寫死密碼的標籤爭議記錄在案，Ground Truth 不修改。 | `HOLDOUT_V2_RESULTS.md` |
+| 新增：統計 | 寫出 McNemar p = 1.0；F 的 9/9 附上 Wilson 95% 區間 0.70–1.00，計算時不含未標註回報，而 F 本身沒有未標註回報。 | 同上、`V2_REPORT.md` §6.6／§9 |
+| README | V2 狀態與揭露口徑，並說明快速開始段落是 V1 指令。 | `README.md` |
+
+### 11.2 Dashboard（只在 `lab/v2-dashboard` 修改呈現方式）
+- `MetricTable` 改為由 TP/FP/FN/未標註計數計算：回報數、評估覆蓋率、有標籤精確率、保守精確率、整體精確率（有未標註時為「未知」）、Recall、F1。表格下方加上口徑說明，標題不換行，並可水平捲動。
+- 替換為修正後的 bundle。偵測、融合、評分邏輯都沒有改動。
+- `tsc --noEmit` 結束碼 0，`eslint` 結束碼 0。
+- 實際以本機 E2E 環境逐頁檢查 `/lab/evaluation` 與 `/lab/code`。holdout_v2 表格逐列與 `audit/holdout_v2_recount.json` 相符，例如 E 列為 33 | 10 | 2 | 7 | 21 | 12/33 (36.36%) | 10/12 = 0.83 | 10/33 = 0.30 | 未知 | 10/17 = 0.59 | 0.69。
+- 未修改：`/lab/analytics` 的精確率與 Recall 仍顯示原本存的三位小數值。該研究不是保留集評估，也沒有未標註的概念，所以不在這次的範圍內。
+
+### 11.3 公開前隱私查核（`audit/privacy_scan.py`）
+**Git 完整歷史**：所有分支共 26 個 commit、326 個不重複 blob。
+
+| 發現 | 判斷 |
+|---|---|
+| `sk-…` 命中 | 全部是誤報。`flask-corpus-hardcoded-key`、`flask-hardcoded-secret-key-holdout` 這類字串剛好含有 `sk-`，屬於刻意植入的合成 CWE-798 字面值。 |
+| `SECRET_KEY =` | 開發集合成程式中的測試字面值。 |
+| `127.0.0.1@evil.com` | 程式註解中的 SSRF 範例。 |
+| **本報告的早期版本（commit `0a2232f`、`bbdc5f7`）含本機使用者路徑和作者 email** | 這是稽核時由 AI 自己造成的外洩。目前版本已移除，但**這兩個 commit 的歷史仍保有這些內容**。只存在本機，沒有 push。清除需要改寫歷史，**必須由作者批准**（見 11.4）。 |
+| 作者／提交者 | 所有 commit 都使用作者的個人 email。 |
+
+**未追蹤的 LLM 快取**：171 個檔案。
+- 欄位只有 Ollama 的回應 metadata 和模型輸出（`message`、`model`、`created_at`、token 數與耗時），模型一律是 `qwen2.5:7b`。
+- 沒有 token、金鑰、使用者路徑或 email。唯一的兩個命中同樣是 `flask-…` 誤報。
+- 內容是模型對合成程式的回覆，沒有資料洩漏風險。
+- 這些檔案依規定**保留，不刪除，也不提交**。是否提交由作者決定；提交可以讓 LLM 結果完全重現。
+
+**Dashboard 分支**：只新增 1 個 commit，沒有新的敏感內容。其餘命中都是 CyberShield main 既有的測試 fixture（假 token、私有網段範例 IP），而且已經在公開的 GitHub repo 上。作者 email 也已經出現在公開的 CyberShield main 歷史中。
+
+`audit/privacy_scan.json` 含遮罩後的部分個人資訊，所以**不提交**，只留在本機。
+
+### 11.4 GitHub noreply 處理方案（待作者確認；尚未執行）
+GitHub 的 noreply 格式是 `<數字ID>+<帳號>@users.noreply.github.com`，可在 GitHub Settings → Emails 查到，並可開啟「Keep my email addresses private」。
+
+| 方案 | 做法 | 是否改寫歷史 | 影響 |
+|---|---|---|---|
+| A | 只對之後的 commit 生效：`git -C D:\CyberSC-Security-Lab config user.email "<noreply>"`（repo 範圍，不改全域設定）。 | 否 | 既有 26 個 commit 仍含個人 email，§11.3 的外洩也仍在。 |
+| B（建議，且須批准） | 第一次公開前，用 `git filter-repo --mailmap` 把作者 email 換成 noreply，並用 `--replace-text` 清掉 `0a2232f`、`bbdc5f7` 中的路徑與 email。先完整備份 repo（`git bundle create ... --all`）。 | **是** | 所有 commit SHA 會改變；凍結檔中記錄的 commit `2178e76` 等文字引用要另外對照。這個 repo 沒有 remote，影響範圍最小。 |
+| C | 不改寫現有歷史。公開時建立一個 orphan 分支，放入最新版本的單一快照，以 noreply 提交；完整歷史只保留在本機。 | 否 | 公開版看不到逐步的 commit 證據（凍結先於資料集的時間序），可信度會降低。可附上本機歷史的 `git bundle` 雜湊作為佐證。 |
+
+CyberShield 主 repo 的公開歷史已經含有這個 email。即使 lab repo 改用 noreply，也無法撤回那邊的紀錄，只能在 GitHub 設定中隱藏之後的 email。
+
+### 11.5 最終驗收與更新後判定
+- 重算腳本：7/7 計數與項目和儲存的評分器輸出一致。沒有執行 holdout_v2 管線。
+- 凍結檔 13/13 雜湊相符。`src/`、`rules/`、`sandbox/`、`targets/`、`tests/`、`docs/holdout_provenance/`，以及 `results/` 中的執行結果、敏感度分析、開發實驗、等價性證據、SARIF 和 STIX，都沒有任何改動。
+- `pytest tests/test_v2.py`：7 passed。
+- `D:\CyberSC` main 沒有改動；沒有 push、merge、Release 或 remote。
+
+**更新後判定：GO（限備審與研究原型展示，必須使用本節口徑）／公開發布：CONDITIONAL**
+- 研究誠信方面：數字可以追溯，負面結果與限制都已揭露，用語也已修正，可以用於研究所備審。
+- 公開發布仍有兩個前提條件：
+  - (1) 作者在 §11.4 選定處理方案。§11.3 的外洩就在 lab repo 的歷史中。
+  - (2) 決定是否提交 LLM 快取。
+- 未解決的研究限制（不影響判定，但必須隨結果一起揭露）：
+  - 樣本小（17 個漏洞）。
+  - Ground Truth 不完整：E 的整體精確率未知，落在 30.30%–83.33%。
+  - 作者與複核者是同一模型，裁決由 AI 自動完成。
+  - 驗證器使用作者提供的 policy。
+  - 只有一次 Freeze Exception，但只在 4 組輸入上做過回歸測試。
+  - 2 個 CSRF 未重現。
+  - H2-02 的裁決不確定。
+  - 沒有統計顯著性。
+  - holdout_v2 已經用掉。
+
+### 11.6 可直接寫入研究所備審的研究成果摘要
+> 我設計並實作了一個 Python Web 應用程式漏洞分析研究原型（CyberShield Security Lab V2），整合了跨函式污點分析、本機大型語言模型候選證據，以及在隔離 Docker 沙箱中執行、依回應內容判定的動態驗證。我更重視的是評估方法本身：先凍結管線並記錄雜湊，再由另一個 AI 系統在隔離環境中產生保留測試集，由同模型的另一個 session 交叉複核標籤，最後只執行一次正式評估。正式評估前，因為掃描逾時，我修改過一次管線，這次修改已記錄為 Freeze Exception。
+>
+> 在這個小型合成保留集（17 個漏洞、11 種 CWE）上：
+> - 只採用沙箱已確認的結果時，9 項全部正確（Wilson 95% 信賴區間 0.70–1.00），召回率 0.53。
+> - 融合輸出共 33 項回報，其中 21 項不在標籤範圍內。有標籤部分的精確率為 83.33%，若把未標註回報全部視為誤報則為 30.30%，整體精確率無法確定。
+> - 與單一靜態分析工具相比，沒有統計上顯著的差異（McNemar p = 1.0）。
+> - 開發集上的高分沒有延續到保留集。動態驗證雖然提升了精確度，卻也把 2 個真實的 CSRF 判為「未重現」。
+>
+> 我把這些負面結果、標籤不完整、AI 自動標註與裁決、驗證器依賴規格文件等限制完整寫入報告，並提供腳本，讓所有數字都能從原始輸出重新計算。這個經驗讓我理解，可重現且誠實的評估設計，與偵測技術本身同樣重要。本研究的程式實作與文件主要由 AI 程式助理在我的指導下完成，標籤與驗證結果皆未經人類專家逐案審查。

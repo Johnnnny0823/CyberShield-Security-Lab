@@ -62,8 +62,9 @@ def evaluation_section():
         v2 = json.loads(v2p.read_text(encoding="utf-8"))
         keys = ("precision", "recall", "f1", "tp", "fp", "fn", "unlabeled")
         holdouts.append({"name": "holdout_v2（V2 凍結管線，2026-12-03 執行一次）",
-                         "note": "不同作者（隔離容器中的 Codex）產生；標籤經另一個獨立 session 複核，44 筆中 43 筆一致，"
-                                 "1 筆分歧已裁決；17 個漏洞、11 種 CWE",
+                         "note": "不同作者（隔離容器中的 Codex）產生；標籤由另一個同模型的 Codex session 交叉複核，"
+                                 "44 筆中 43 筆一致，1 筆分歧由 AI 自動裁決（非人類專家）；17 個漏洞、11 種 CWE。"
+                                 "凍結管線加一次已記錄的 Freeze Exception（Semgrep 掛載範圍）。",
                          "rows": [{"name": k, "m": {x: s["exact"][x] for x in keys}}
                                   for k, s in v2["result"]["arms"].items()]})
     else:
@@ -85,13 +86,20 @@ def evaluation_section():
             "V1「協作讓偵測召回從 0.2 提升」：來自固定閾值 ≥3；閾值 ≥2 即全部偵測，不是協作的證據。",
             "V1「LLM 分析」：實際是關鍵字／AST 啟發式，已改名並由 V2 真正的本機 LLM 取代。",
             "V1 開發集上的高分不代表泛化：holdout_v1 的一次性結果顯示發現能力才是瓶頸。",
-            "V2 開發集上的 PyFlow 1.0/1.0 與融合 0.9/1.0：holdout_v2 顯示這些數字是對開發資料的擬合，不是泛化表現。",
+            "V2 開發集上的 PyFlow 1.0/1.0 與融合（有標籤精確率 0.75–0.92／Recall 0.91–1.0，且有未標註回報）："
+            "holdout_v2 顯示這些數字是對開發資料的擬合，不是泛化表現。",
             "V1 ASan 案例的結束碼：wsl bash -c 讓 $? 被外層 shell 展開，記錄值一律為 0。",
         ],
         "negative": [
-            "holdout_v2（V2 管線，一次性）：融合結果 P 0.83／R 0.59，只確認者 P 1.00／R 0.53；開發集上的 1.0 是擬合結果。",
-            "holdout_v2：PyFlow 從開發集的 1.0/1.0 降到 0.90/0.53；本機 LLM P 0.32；Semgrep 只找到 17 個中的 1 個。",
-            "holdout_v2：驗證器的跨站判準重現不出 SameSite=None 的 session，把 2 個真實 CSRF 判成未重現；未重現不等於不存在。",
+            "holdout_v2（V2 管線，一次性）：融合方法 33 個回報＝TP 10、FP 2、未標註 21；有標籤精確率 10/12＝83.33%，"
+            "保守精確率（未標註全算錯）10/33＝30.30%，評估覆蓋率 12/33＝36.36%，未標註率 21/33＝63.64%，"
+            "整體精確率未知；Recall 10/17＝0.59。只取已確認 9/9（Wilson 95% 區間 "
+            "0.70–1.00），Recall 0.53。開發集上的高分是擬合結果。",
+            "holdout_v2：融合方法的 21 個未標註回報中，9 個在修補版檔案、5 個在安全誘餌檔、7 個在其他位置。",
+            "holdout_v2：融合對 PyFlow 的 McNemar p = 1.0，沒有統計顯著優勢。",
+            "holdout_v2：PyFlow 從開發集的 1.0/1.0 降到 0.90/0.53；本機 LLM 有標籤精確率 0.32（保守 0.13）；Semgrep 只找到 17 個中的 1 個。",
+            "holdout_v2：驗證器的跨站判準重現不出 SameSite=None 的 session，把 2 個真實 CSRF 判成未重現；未重現不等於安全。",
+            "Freeze Exception：正式評估前修改過 semgrep_runner.py（只掛載規則與目標）；4 個開發集回歸結果相同，但這不是對所有輸入的等價證明。",
             "holdout_v1（V1 管線）：Semgrep recall 0.17、V1 啟發式 0.33；驗證去除所有誤報，但也丟掉 2 個真陽性。",
             "本機 LLM（7B）單獨使用時 precision 約 0.5，會對已修補檔案提出候選；只適合當候選證據。",
             "秘密分享不提升偵測準確度（與明文加總完全相同），且 n-of-n 在掉線時明顯較差，也無法抵抗灌水輸入。",
