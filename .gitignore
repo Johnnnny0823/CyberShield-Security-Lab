@@ -6,3 +6,8 @@ labs/pyflow_noimport/
 labs/sandbox_probe/
 *_data/
 labs/elf/v2/build/
+# private research artefacts: never commit (tracked llm_cache files stay tracked)
+results/llm_cache/
+audit/privacy_scan.json
+.env
+.env.*

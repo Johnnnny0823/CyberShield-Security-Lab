@@ -217,7 +217,9 @@ Other points:
 - holdout_v2: two real CSRF vulnerabilities were not reproduced by the validator (SameSite=None session). Not
   Reproduced is not evidence of safety.
 - holdout_v2: 21 of the fused arm's 33 reports are unlabeled, 14 of them in patched or decoy files. Its overall
-  precision is unknown (30.30%–83.33%).
+  precision is unknown. Under the assumptions that the labels are correct, the scoring unit is consistent and each
+  unlabeled report is either right or wrong, it lies between 10/33 = 30.30% and 31/33 = 93.94%; this is not a
+  confidence interval. (An earlier version wrongly gave 30.30%–83.33%; see `docs/ERRATA.md`.)
 
 ## 9. Limitations
 - Python web code (Flask/FastAPI) only, small single-file apps. Taint is intra-module.

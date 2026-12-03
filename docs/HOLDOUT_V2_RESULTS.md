@@ -59,8 +59,15 @@ A population TN cannot be defined because the negative space is not enumerated, 
 | **F Confirmed only** | 9 | 9 | 0 | 8 | 27 | 0 | 9/9 | 9/9 = 1.00 | 1.00 | 1.00 (on 9 items) | 9/17 = 0.53 | 0.69 |
 
 **Method E in one line:** 33 reports = 10 TP + 2 FP + 21 unlabeled. Unlabeled rate 21/33 = 63.64%. Overall precision
-is unknown, somewhere between 30.30% (all unlabeled wrong) and 83.33% (labelled reports only). Where the 21 unlabeled
-reports are:
+is **unknown**.
+- Labeled-only precision 10/12 = 83.33% describes the 12 labelled reports only. It is not an upper bound.
+- Theoretical bounds: 10/33 = 30.30% (every unlabeled report wrong) to 31/33 = 93.94% (every unlabeled report
+  right). These bounds assume that the existing labels are correct, that every report is scored at the same unit
+  (file, route, CWE), and that each unlabeled report is either right or wrong. They are not a statistical confidence
+  interval and do not mean the true precision is known. (Errata: an earlier version of this paragraph gave the range
+  as 30.30%–83.33%; see `docs/ERRATA.md`.)
+
+Where the 21 unlabeled reports are:
 - 9 in patched (`_fixed`) files.
 - 5 in the all-safe decoy `ops_console.py`.
 - 7 elsewhere.
