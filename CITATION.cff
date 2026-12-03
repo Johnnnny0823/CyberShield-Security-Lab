@@ -1,0 +1,24 @@
+cff-version: 1.2.0
+message: "If you use this research prototype or its data, please cite it using the metadata below."
+type: software
+title: "CyberShield Security Lab V2: a research prototype for evaluating AI-assisted Python web vulnerability analysis"
+authors:
+  - alias: Johnnnny0823
+version: "2.0"
+repository-code: "https://github.com/Johnnnny0823/CyberShield-Security-Lab"
+license:
+  - MIT
+  - CC-BY-4.0
+abstract: >-
+  Research prototype that combines intra-module taint analysis, a local LLM as candidate evidence and
+  Docker-sandboxed dynamic validation for small Python (Flask/FastAPI) web applications, evaluated on a frozen,
+  one-shot, AI-authored synthetic holdout (17 vulnerabilities, 11 CWEs). Code is MIT-licensed; documentation, labels
+  and results are CC BY 4.0. All data is synthetic and contains deliberately vulnerable code. Labels were reviewed by
+  AI, not by human experts. Not peer reviewed; no DOI has been assigned.
+keywords:
+  - security research
+  - vulnerability detection
+  - taint analysis
+  - large language models
+  - sandboxed validation
+  - evaluation methodology

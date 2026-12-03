@@ -85,7 +85,31 @@ See [docs/SECURITY_ARCHITECTURE.md](docs/SECURITY_ARCHITECTURE.md) and [docs/FIN
 
 Full list: `docs/V2_REPORT.md` §9. Corrections: `docs/ERRATA.md`.
 
-## Dependencies and license
-Third-party components, their licenses and what this repository does and does not redistribute are listed in
-[THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). A license for the author's own code and data has not been chosen
-yet; until a `LICENSE` file is added, no license is granted beyond what GitHub's terms of service allow.
+## License
+This repository uses two licenses. Each applies only to material in which the author holds rights.
+
+| Material | Paths | License |
+|---|---|---|
+| Code: analyzers, validator, sandbox, fusion, scoring, scripts, tests, Semgrep rules, CLI, audit scripts | `src/`, `scripts/`, `audit/*.py`, `sandbox/`, `tests/`, `rules/`, `cli.py` | MIT ([LICENSE](LICENSE)) |
+| Synthetic vulnerable applications and lab programs (source and the two ELF samples built from that source) | `targets/**/*.py`, `labs/**/*.c`, `labs/elf/*.elf` | MIT ([LICENSE](LICENSE)) |
+| Documentation, reports, figures and tables | `README.md`, `docs/`, `THIRD_PARTY_NOTICES.md`, `results/v2_experiment.md` | CC BY 4.0 ([LICENSE-DATA](LICENSE-DATA)) |
+| Data: labels, manifests, dataset text files, freeze records, experiment results, SARIF/STIX exports, recount output, stored LLM outputs and holdout provenance | `targets/**/*.json`, `targets/**/*.txt`, `holdout_freeze.json`, `holdout_v2_freeze.json`, `results/` (other files), `audit/holdout_v2_recount.json`, `docs/holdout_provenance/` | CC BY 4.0 ([LICENSE-DATA](LICENSE-DATA)) |
+
+- Third-party material is **not** relicensed. This repository does not include third-party code, rule packs, model
+  weights or datasets. Dependencies, tools and models keep their own licenses; see
+  [THIRD_PARTY_NOTICES.md](THIRD_PARTY_NOTICES.md). Names such as Semgrep, Docker, Ollama, Qwen, OpenAI Codex, CWE,
+  SARIF and STIX belong to their owners and are used only to identify those works.
+- Much of the code, data and text was produced with AI assistants (see below). Where such output is not protected by
+  copyright in a given jurisdiction, no rights are claimed and the licenses grant nothing beyond what the law allows.
+- Attribution for CC BY 4.0 material: "CyberShield Security Lab V2, Johnnnny0823, CC BY 4.0", with a link to this
+  repository and an indication of changes. Citation metadata: [CITATION.cff](CITATION.cff) (no DOI and no peer-reviewed
+  publication exist).
+- The safety notice at the top of this README is guidance for safe handling. It is **not** an additional license term
+  and does not restrict the rights granted by MIT or CC BY 4.0. Both licenses already disclaim warranties.
+
+## AI collaboration statement
+The code and documentation were produced mainly by AI coding assistants (Claude Code; earlier V1 work with another AI
+tool) under the author's direction. The holdout_v2 dataset was authored and its labels reviewed by isolated OpenAI Codex
+sessions; one disagreement was adjudicated automatically by an AI assistant. No label or validation result was reviewed
+case by case by a human expert. The author is responsible for the research design, the decisions recorded in the
+documents and the claims made here.
